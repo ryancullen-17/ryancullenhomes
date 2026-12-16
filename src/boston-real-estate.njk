@@ -1,0 +1,50 @@
+---
+layout: page.njk
+title: Boston and Greater Boston real estate
+seoTitle: Boston & Greater Boston Real Estate Agent | Homes for Sale & Rent | Ryan Cullen Homes
+description: Ryan Cullen is a Boston real estate agent with East Coast Realty helping renters, buyers, and sellers across Boston and Greater Boston, Massachusetts. 250+ renters placed over 3 years.
+heading: Boston and Greater Boston real estate
+permalink: /boston-real-estate/
+intro: I help renters, buyers, and sellers across Boston and Greater Boston, with clear advice, real numbers, and calls and texts returned the same business day.
+---
+<section class="section">
+  <div class="wrap split">
+    <div class="prose">
+      <h2>Your Boston agent, from first apartment to first home</h2>
+      <p>I'm Ryan Cullen, a licensed Massachusetts real estate salesperson with East Coast Realty at 1020 Commonwealth Ave in Boston. Over the last three years I've placed more than 250 renters across the city, and now I help those same clients, and anyone else who's ready, buy and sell.</p>
+      <p>Most of my buyers are making the jump from renting, so I focus on the numbers: what owning would really cost each month, which <a href="/blog/massachusetts-first-time-homebuyer-programs/">first-time buyer programs</a> you might qualify for, and how to time a purchase around your lease.</p>
+      <h2>How I can help</h2>
+      <ul>
+        <li><a href="/buy/">Buying in Boston or Greater Boston</a>, including first-time buyers</li>
+        <li><a href="/sell/">Selling your home</a>, with a free price opinion</li>
+        <li><a href="/buy/#search">Renting an apartment</a>, with the broker fee rules explained in the <a href="/faq/">FAQ</a></li>
+        <li><a href="/mortgage-news/">Mortgage and market news</a> through The Morning Mortgage</li>
+      </ul>
+    </div>
+    <div class="form-card">
+      <h2 class="h-sm">Start your search</h2>
+      {% include "forms/home-search.njk" %}
+    </div>
+  </div>
+</section>
+
+{%- if collections.areas.length %}
+<section class="section tint" id="areas">
+  <div class="wrap">
+    <div class="section-head"><h2>Neighborhoods and towns</h2><p>Local guides to the places I work most.</p></div>
+    <ul class="area-list">
+      {%- for a in collections.areas %}<li><a href="{{ a.url }}">{{ a.data.title }}</a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+{%- set featured = collections.listings | limit(3) %}
+{%- if featured.length %}
+<section class="section{% if not collections.areas.length %} tint{% endif %}">
+  <div class="wrap">
+    <div class="row-head"><div><h2>Current listings</h2></div><a class="link" href="/listings/">See all listings</a></div>
+    <div class="grid-listings">{%- for item in featured %}{% include "partials/listing-card.njk" %}{% endfor %}</div>
+  </div>
+</section>
+{%- endif %}

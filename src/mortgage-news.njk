@@ -1,0 +1,29 @@
+---
+layout: page.njk
+title: Massachusetts mortgage news
+seoTitle: Massachusetts Mortgage News & Rates, Explained | The Morning Mortgage | Ryan Cullen Homes
+description: Massachusetts and Boston mortgage news, rate updates, and plain-English explainers from Ryan Cullen, Boston real estate agent and author of The Morning Mortgage newsletter.
+heading: Mortgage news, in plain English
+permalink: /mortgage-news/
+intro: Where Massachusetts mortgage rates and the Boston housing market are heading, and what it means for your monthly payment. From the author of The Morning Mortgage.
+---
+{%- set news = collections.posts | byCategory(["Mortgage news", "Market update"]) %}
+<section class="section">
+  <div class="wrap">
+    {%- if news.length %}
+    <div class="posts">
+      {%- for post in news %}{% include "partials/post-card.njk" %}{% endfor %}
+    </div>
+    {%- else %}
+    <div class="empty"><p class="muted">The first mortgage updates are coming soon. Subscribe below to get them weekly.</p></div>
+    {%- endif %}
+  </div>
+</section>
+{% include "partials/newsletter-band.njk" %}
+<section class="section">
+  <div class="wrap cols-3">
+    <div class="service"><h3>Thinking about buying?</h3><p>See the <a href="/blog/massachusetts-first-time-homebuyer-programs/">Massachusetts first-time buyer programs</a> and how to <a href="/blog/renting-vs-buying-in-boston-run-your-own-numbers/">compare renting to buying</a>.</p></div>
+    <div class="service"><h3>Have a rate question?</h3><p>Read <a href="/blog/how-mortgage-rates-are-set/">how mortgage rates are set</a>, or browse the <a href="/faq/">FAQ</a>.</p></div>
+    <div class="service"><h3>Want a real number?</h3><p><a href="/contact/">Talk to me</a> and I'll connect you with lenders for a quote based on your situation.</p></div>
+  </div>
+</section>

@@ -3,6 +3,6 @@
   { "label": "Buy", "url": "/buy/" },
   { "label": "Sell", "url": "/sell/" },
   { "label": "Blog", "url": "/blog/" },
-  { "label": "Newsletter", "url": "/newsletter/" },
+  { "label": "Mortgage News", "url": "/mortgage-news/" },
   { "label": "About", "url": "/about/" }
 ]

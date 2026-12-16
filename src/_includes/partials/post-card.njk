@@ -1,6 +1,6 @@
 <a class="post-card" href="{{ post.url }}">
   {%- if post.data.cover %}<div class="post-card-media"><img src="{{ post.data.cover }}" alt="" sizes="(max-width: 960px) 100vw, 380px"></div>{% endif %}
-  <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
+  <p class="post-meta">{% if post.data.category %}<span>{{ post.data.category }}</span>{% endif %}<time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time></p>
   <h3>{{ post.data.title }}</h3>
   {%- if post.data.summary %}<p>{{ post.data.summary }}</p>{% endif %}
   <span class="link">Read the post</span>

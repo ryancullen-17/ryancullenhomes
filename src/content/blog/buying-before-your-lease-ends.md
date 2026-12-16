@@ -1,4 +1,5 @@
 ---
+category: Buying
 title: "Your lease ends in a few months. Here's how to buy before it does."
 published: true
 date: 2026-12-09

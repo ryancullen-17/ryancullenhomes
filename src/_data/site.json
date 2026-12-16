@@ -1,8 +1,8 @@
 {
   "brand": "Ryan Cullen Homes",
   "name": "Ryan Cullen",
-  "title": "Ryan Cullen Homes | Boston Real Estate",
-  "description": "Ryan Cullen is a Boston real estate agent with East Coast Realty, helping renters, buyers, and sellers with clear advice and real numbers.",
+  "title": "Ryan Cullen | Boston Real Estate Agent for Buyers, Sellers & Renters",
+  "description": "Boston real estate agent Ryan Cullen (East Coast Realty) helps renters, buyers, and sellers across Boston and Greater Boston. 250+ renters placed.",
   "url": "https://ryancullenhomes.com",
   "email": "ryan@ryancullenhomes.com",
   "phone": "(978) 549-5253",
@@ -11,13 +11,22 @@
   "brokerage_address": "1020 Commonwealth Ave, Boston, MA 02215",
   "brokerage_phone": "(617) 855-8899",
   "hero_headline": "From renting to owning in Boston.",
-  "hero_subhead": "Clear advice and real numbers for renters, buyers, and sellers across the city.",
+  "hero_subhead": "I'm Ryan Cullen, a Boston real estate agent with East Coast Realty. I give renters, buyers, and sellers across Boston and Greater Boston clear advice and real numbers.",
   "about_short": "I'm a Boston real estate agent with East Coast Realty. Over the last three years I've placed more than 250 renters in homes across the city, and now I help clients buy and sell, too.",
   "about_long": "I started in Boston rentals, and that's still where a lot of my clients start. Over three years I've placed more than 250 renters, which taught me how this city's neighborhoods, buildings, and landlords actually work, and how fast the good places go.\n\nNow I help those same people, and anyone else ready, buy and sell. Most of my buyers are making the jump from renting, so I spend a lot of time on the numbers: what owning would really cost each month, what you can comfortably afford, and how to time a purchase around a lease.\n\nI have a master's in business analytics from UMass Amherst, so expect data behind my advice, not guesses. And when you call or text, you'll hear back the same business day.",
   "stats": [
-    { "value": "3 yrs", "label": "Boston rentals" },
-    { "value": "250+", "label": "Renters placed" },
-    { "value": "Same day", "label": "Calls and texts returned" }
+    {
+      "value": "3 yrs",
+      "label": "Boston rentals"
+    },
+    {
+      "value": "250+",
+      "label": "Renters placed"
+    },
+    {
+      "value": "Same day",
+      "label": "Calls and texts returned"
+    }
   ],
   "areas": [],
   "newsletter_name": "The Morning Mortgage",

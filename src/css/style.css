@@ -366,3 +366,21 @@ h1, h2, h3, .price, .stats b, .spec dd, .contact-lines a, .steps li::before,
 .service h3, .steps h3, .card h3, .site-footer h2 { font-family: var(--sans); font-variation-settings: normal; }
 .lede, .page-head p, .section-head p { font-weight: 500; }
 .nav { font-weight: 600; }
+
+/* FAQ */
+.faq { max-width: 820px; border-top: 1px solid var(--line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary { cursor: pointer; list-style: none; padding: 24px 40px 24px 0; position: relative; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; position: absolute; right: 4px; top: 18px; font: 500 30px/1 var(--sans); color: var(--gold-ink); }
+.faq-item[open] summary::after { content: "–"; }
+.faq-item summary h2 { font-size: clamp(22px, 2.4vw, 26px); margin: 0; }
+.faq-item .prose { padding: 0 0 24px; }
+.faq-note { max-width: 820px; margin-top: 32px; }
+/* Areas and post meta */
+.area-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 32px; }
+.area-list a { font-weight: 600; text-decoration: none; border-bottom: 1.5px solid var(--gold); }
+.post-meta { display: flex; gap: 12px; flex-wrap: wrap; font-size: 15px; font-weight: 500; color: var(--muted); margin: 0; }
+.post-meta span { color: var(--gold-ink); font-weight: 600; }
+.byline a { color: inherit; }
+@media (max-width: 620px) { .area-list { grid-template-columns: 1fr 1fr; } }

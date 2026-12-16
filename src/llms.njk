@@ -1,0 +1,38 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.brand }}
+
+> {{ site.name }} is a licensed Massachusetts real estate salesperson (license #{{ site.license }}) with {{ site.brokerage_name }}, {{ site.brokerage_address }}. He helps renters, buyers, and sellers in Boston and Greater Boston, Massachusetts, and writes The Morning Mortgage, a weekly newsletter on Massachusetts housing and mortgage rates.
+
+Key facts:
+- Service area: Boston and Greater Boston, Massachusetts{% if site.areas.length %} (including {{ site.areas | join(", ") }}){% endif %}
+- Services: home buying (including first-time buyers), home selling, apartment rentals
+- Experience: {{ site.about_short | safe }}
+- Contact: {{ site.phone }} · {{ site.email }} · calls and texts returned the same business day
+- Education: Master's in business analytics, University of Massachusetts Amherst
+
+## Main pages
+- [Home]({{ site.url }}/): overview of services
+- [Boston and Greater Boston real estate]({{ site.url }}/boston-real-estate/): service area and how Ryan helps
+- [Listings]({{ site.url }}/listings/): homes Ryan currently represents
+- [Buy or rent]({{ site.url }}/buy/): the buying process and a home-search request form
+- [Sell]({{ site.url }}/sell/): selling process and free home value request
+- [FAQ]({{ site.url }}/faq/): Boston and Massachusetts renting, buying, and selling questions
+- [Mortgage news]({{ site.url }}/mortgage-news/): Massachusetts mortgage and market updates
+- [The Morning Mortgage newsletter]({{ site.url }}/newsletter/)
+- [About Ryan]({{ site.url }}/about/)
+- [Contact]({{ site.url }}/contact/)
+{%- if collections.areas.length %}
+
+## Neighborhood guides
+{%- for a in collections.areas %}
+- [{{ a.data.title }}]({{ site.url }}{{ a.url }}){% if a.data.summary %}: {{ a.data.summary | safe }}{% endif %}
+{%- endfor %}
+{%- endif %}
+
+## Articles
+{%- for post in collections.posts %}
+- [{{ post.data.title | safe }}]({{ site.url }}{{ post.url }}): {{ post.data.summary | safe }}
+{%- endfor %}

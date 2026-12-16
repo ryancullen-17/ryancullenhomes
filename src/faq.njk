@@ -1,0 +1,32 @@
+---
+layout: page.njk
+title: Boston and Massachusetts real estate FAQ
+seoTitle: Boston & Massachusetts Real Estate FAQ | Renting, Buying, Selling | Ryan Cullen Homes
+description: Straight answers to common questions about renting, buying, and selling in Boston and Massachusetts, from broker fees and first-time buyer programs to closing and mortgage rates.
+heading: Questions I get asked a lot
+permalink: /faq/
+intro: Straight answers about renting, buying, and selling in Boston and Massachusetts. Don't see yours? Call or text me.
+---
+<script type="application/ld+json">{{ faqSchema | dump | safe }}</script>
+<section class="section">
+  <div class="wrap">
+    <div class="faq">
+      {%- for item in faq.items %}
+      <details class="faq-item"{% if loop.first %} open{% endif %}>
+        <summary><h2>{{ item.q }}</h2></summary>
+        <div class="prose">{{ item.a | markdown | safe }}</div>
+      </details>
+      {%- endfor %}
+    </div>
+    <p class="muted small faq-note">This is general information, not legal or financial advice. Rules and program terms change, so confirm details with the official source or a professional before you rely on them.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div>
+      <h2>Have a question about your own move?</h2>
+      <p>Call or text {{ site.phone }}. You'll hear back the same business day.</p>
+    </div>
+    <a class="btn btn-gold" href="/contact/">Ask me</a>
+  </div>
+</section>

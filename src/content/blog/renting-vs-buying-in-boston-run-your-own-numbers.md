@@ -1,4 +1,5 @@
 ---
+category: Buying
 title: "Renting vs. buying in Boston: how to run your own numbers"
 published: true
 date: 2026-12-16

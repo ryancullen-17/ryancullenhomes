@@ -73,9 +73,49 @@ collections:
       - { label: Title, name: title, widget: string }
       - { label: "Show on site", name: published, widget: boolean, default: true }
       - { label: "Publish date", name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - label: Category
+        name: category
+        widget: select
+        options: ["Mortgage news", "Market update", "Buying", "Selling", "Renting", "Neighborhoods"]
+        default: "Buying"
+        hint: "Mortgage news and Market update posts also appear on the Mortgage News page."
       - { label: Summary, name: summary, widget: text, hint: "One or two sentences. Shows on the blog page and in Google results." }
       - { label: "Cover image", name: cover, widget: image, required: false, choose_url: false }
       - { label: Post, name: body, widget: markdown }
+
+  - name: areas
+    label: Neighborhood guides
+    label_singular: Neighborhood guide
+    folder: src/content/areas
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { label: "Neighborhood or town", name: title, widget: string, hint: "e.g. Brighton or Somerville. Listings whose Neighborhood matches this exactly show on the page." }
+      - { label: "Show on site", name: published, widget: boolean, default: true }
+      - { label: "One-sentence summary", name: summary, widget: text, hint: "Shows under the heading and in Google results." }
+      - label: Highlights
+        name: highlights
+        widget: list
+        required: false
+        field: { label: Highlight, name: highlight, widget: string }
+      - { label: "Guide", name: body, widget: markdown, hint: "Write from your own experience: what it's like to live there, housing types, getting around, and who it suits." }
+
+  - name: faq
+    label: FAQ
+    editor: { preview: false }
+    files:
+      - name: faq
+        label: "Frequently asked questions"
+        file: src/_data/faq.json
+        fields:
+          - label: Questions
+            name: items
+            widget: list
+            summary: "{{fields.q}}"
+            fields:
+              - { label: Question, name: q, widget: string }
+              - { label: Answer, name: a, widget: markdown, buttons: [bold, italic, link, bulleted-list], editor_components: [] }
 
   - name: settings
     label: Site settings

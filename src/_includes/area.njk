@@ -1,0 +1,35 @@
+---
+layout: base.njk
+---
+{%- set areaListings = collections.listings | byNeighborhood(title) %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="/boston-real-estate/">Boston real estate</a></p>
+    <h1>{{ title }} real estate</h1>
+    {% if summary %}<p>{{ summary }}</p>{% endif %}
+  </div>
+</section>
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <div class="prose">{{ content | safe }}</div>
+      {%- if highlights and highlights.length %}
+      <h2 class="h-sm">Why people choose {{ title }}</h2>
+      <ul class="ticks">{% for h in highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+      {%- endif %}
+    </div>
+    <div class="form-card">
+      <h2 class="h-sm">Looking in {{ title }}?</h2>
+      {% include "forms/home-search.njk" %}
+    </div>
+  </div>
+</section>
+{%- if areaListings.length %}
+<section class="section tint">
+  <div class="wrap">
+    <div class="section-head"><h2>Listings in {{ title }}</h2></div>
+    <div class="grid-listings">{%- for item in areaListings %}{% include "partials/listing-card.njk" %}{% endfor %}</div>
+  </div>
+</section>
+{%- endif %}
+{% include "partials/newsletter-band.njk" %}

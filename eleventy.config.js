@@ -40,6 +40,11 @@ export default function (eleventyConfig) {
       .filter((p) => p.data.published !== false)
       .sort(byListingOrder)
   );
+  eleventyConfig.addCollection("areas", (api) =>
+    api.getFilteredByGlob("src/content/areas/*.md")
+      .filter((p) => p.data.published !== false)
+      .sort((a, b) => String(a.data.title).localeCompare(String(b.data.title)))
+  );
   eleventyConfig.addCollection("posts", (api) =>
     api.getFilteredByGlob("src/content/blog/*.md")
       .filter((p) => p.data.published !== false)
@@ -54,6 +59,11 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("tel", (s) => "+1" + String(s || "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, ""));
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
   eleventyConfig.addFilter("number", (n) => (n || n === 0 ? Number(n).toLocaleString("en-US") : ""));
+  eleventyConfig.addFilter("byCategory", (posts, cats) => (posts || []).filter((p) => cats.includes(p.data.category)));
+  eleventyConfig.addFilter("byNeighborhood", (items, name) =>
+    (items || []).filter((p) => String(p.data.neighborhood || "").toLowerCase() === String(name || "").toLowerCase()));
+  eleventyConfig.addFilter("rfc822", (d) => new Date(d).toUTCString());
+  eleventyConfig.addFilter("xmlEscape", (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"));
   eleventyConfig.addFilter("unique", (arr) => [...new Set(arr)]);
   eleventyConfig.addFilter("pluck", (arr, key) => (arr || []).map((x) => x.data[key]).filter(Boolean));
   eleventyConfig.addFilter("markdown", (s) => md.render(s || ""));

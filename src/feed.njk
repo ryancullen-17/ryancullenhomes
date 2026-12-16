@@ -1,0 +1,24 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>{{ site.brand }}: Boston real estate and mortgage news</title>
+  <link>{{ site.url }}/blog/</link>
+  <atom:link href="{{ site.url }}/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Boston and Massachusetts real estate advice and mortgage news from Ryan Cullen, Boston real estate agent with East Coast Realty.</description>
+  <language>en-us</language>
+  {%- for post in collections.posts | limit(30) %}
+  <item>
+    <title>{{ post.data.title | xmlEscape }}</title>
+    <link>{{ site.url }}{{ post.url }}</link>
+    <guid isPermaLink="true">{{ site.url }}{{ post.url }}</guid>
+    <pubDate>{{ post.date | rfc822 }}</pubDate>
+    {%- if post.data.category %}<category>{{ post.data.category | xmlEscape }}</category>{% endif %}
+    <description>{{ post.data.summary | xmlEscape }}</description>
+  </item>
+  {%- endfor %}
+</channel>
+</rss>
