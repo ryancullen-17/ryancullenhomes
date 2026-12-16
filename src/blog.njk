@@ -1,0 +1,19 @@
+---
+layout: page.njk
+title: Blog
+heading: Blog
+permalink: /blog/
+intro: Practical advice on renting, buying, and selling in Boston.
+---
+<section class="section">
+  <div class="wrap">
+    {%- if collections.posts.length %}
+    <div class="posts">
+      {%- for post in collections.posts %}{% include "partials/post-card.njk" %}{% endfor %}
+    </div>
+    {%- else %}
+    <div class="empty"><p class="muted">First posts are coming soon.</p></div>
+    {%- endif %}
+  </div>
+</section>
+{% include "partials/newsletter-band.njk" %}

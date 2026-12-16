@@ -1,0 +1,27 @@
+---
+layout: base.njk
+title: About Ryan
+permalink: /about/
+---
+<section class="section about">
+  <div class="wrap about-grid">
+    <figure class="about-photo">
+      <img src="/images/brand/headshot.jpg" alt="Ryan Cullen" loading="eager" sizes="(max-width: 960px) 360px, 380px">
+    </figure>
+    <div>
+      <h1>Meet Ryan</h1>
+      <div class="prose">{{ site.about_long | markdown | safe }}</div>
+      {%- if site.stats.length %}
+      <ul class="stats">
+        {%- for s in site.stats %}<li><b>{{ s.value }}</b><span>{{ s.label }}</span></li>{% endfor %}
+      </ul>
+      {%- endif %}
+      {%- if site.areas.length %}
+      <h2 class="h-sm">Neighborhoods I know best</h2>
+      <p>{{ site.areas | join(", ") }}</p>
+      {%- endif %}
+      <p class="muted small">{{ site.name }}, Real Estate Salesperson, MA License #{{ site.license }}. Affiliated with {{ site.brokerage_name }}.</p>
+      <div class="actions"><a class="btn" href="/contact/">Let's talk</a><a class="btn btn-ghost" href="/newsletter/">Read {{ site.newsletter_name }}</a></div>
+    </div>
+  </div>
+</section>

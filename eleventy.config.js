@@ -1,0 +1,67 @@
+import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
+import markdownIt from "markdown-it";
+
+const md = markdownIt({ html: false, linkify: true, breaks: false });
+
+const CLOSED = ["Sold", "Rented"];
+const byListingOrder = (a, b) => {
+  const ca = CLOSED.includes(a.data.status) ? 1 : 0;
+  const cb = CLOSED.includes(b.data.status) ? 1 : 0;
+  if (ca !== cb) return ca - cb; // active listings before sold/rented
+  const fa = a.data.featured ? 1 : 0;
+  const fb = b.data.featured ? 1 : 0;
+  if (fa !== fb) return fb - fa;
+  return new Date(b.data.listed_date || 0) - new Date(a.data.listed_date || 0);
+};
+
+export default function (eleventyConfig) {
+  // Files copied as-is
+  eleventyConfig.addPassthroughCopy({ "src/images": "images" });
+  eleventyConfig.addPassthroughCopy({ "src/css": "css" });
+  eleventyConfig.addPassthroughCopy({ "src/js": "js" });
+  eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
+  eleventyConfig.addPassthroughCopy({ "src/static": "/" });
+
+  // Resizes photos (including big phone photos uploaded in the editor) into fast, web-sized versions.
+  // Logos opt out with the eleventy:ignore attribute.
+  eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
+    formats: ["webp", "auto"],
+    widths: [480, 960, 1600],
+    failOnError: false,
+    htmlOptions: {
+      imgAttributes: { loading: "lazy", decoding: "async", sizes: "(max-width: 960px) 100vw, 960px" },
+    },
+  });
+
+  // Collections
+  eleventyConfig.addCollection("listings", (api) =>
+    api.getFilteredByGlob("src/content/listings/*.md")
+      .filter((p) => p.data.published !== false)
+      .sort(byListingOrder)
+  );
+  eleventyConfig.addCollection("posts", (api) =>
+    api.getFilteredByGlob("src/content/blog/*.md")
+      .filter((p) => p.data.published !== false)
+      .sort((a, b) => b.date - a.date)
+  );
+
+  // Filters
+  eleventyConfig.addFilter("readableDate", (d) =>
+    new Date(d).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
+  );
+  eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
+  eleventyConfig.addFilter("tel", (s) => "+1" + String(s || "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, ""));
+  eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
+  eleventyConfig.addFilter("number", (n) => (n || n === 0 ? Number(n).toLocaleString("en-US") : ""));
+  eleventyConfig.addFilter("unique", (arr) => [...new Set(arr)]);
+  eleventyConfig.addFilter("pluck", (arr, key) => (arr || []).map((x) => x.data[key]).filter(Boolean));
+  eleventyConfig.addFilter("markdown", (s) => md.render(s || ""));
+  eleventyConfig.addShortcode("year", () => String(new Date().getFullYear()));
+
+  return {
+    dir: { input: "src", includes: "_includes", data: "_data", output: "_site" },
+    markdownTemplateEngine: false,
+    htmlTemplateEngine: "njk",
+    templateFormats: ["njk", "md"],
+  };
+}

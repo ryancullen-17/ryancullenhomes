@@ -1,0 +1,46 @@
+---
+layout: page.njk
+title: Listings
+permalink: /listings/
+intro: Homes I'm currently representing, plus recent sales and rentals.
+---
+<section class="section">
+  <div class="wrap">
+    {%- set statuses = collections.listings | pluck("status") | unique %}
+    {%- if collections.listings.length %}
+      {%- if statuses.length > 1 %}
+      <div class="filters" data-filters role="group" aria-label="Filter listings">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        {%- for s in statuses %}<button type="button" data-filter="{{ s }}" aria-pressed="false">{{ s }}</button>{% endfor %}
+      </div>
+      {%- endif %}
+      <div class="grid-listings">
+        {%- for item in collections.listings %}{% include "partials/listing-card.njk" %}{% endfor %}
+      </div>
+    {%- else %}
+      <div class="empty">
+        <h2 class="h-sm">New listings are on the way</h2>
+        <p class="muted">Tell me what you're looking for and I'll send you matching homes as soon as they hit the market.</p>
+      </div>
+    {%- endif %}
+  </div>
+</section>
+
+{%- if site.idx_embed %}
+<section class="section tint" id="mls">
+  <div class="wrap">
+    <div class="section-head"><h2>Search all MLS listings</h2></div>
+    <div class="embed">{{ site.idx_embed | safe }}</div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section{% if not site.idx_embed %} tint{% endif %}" id="search">
+  <div class="wrap split">
+    <div>
+      <h2>Don't see the right fit?</h2>
+      <p class="lede">Send me your budget, neighborhoods, and must-haves. I'll send you matching homes, including ones that aren't on this page.</p>
+    </div>
+    <div class="form-card">{% include "forms/home-search.njk" %}</div>
+  </div>
+</section>

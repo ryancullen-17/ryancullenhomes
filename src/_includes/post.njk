@@ -1,0 +1,23 @@
+---
+layout: base.njk
+ogType: article
+---
+<article class="post">
+  <div class="wrap">
+    <header class="post-header">
+      <p class="crumb"><a href="/blog/">Blog</a></p>
+      <h1>{{ title }}</h1>
+      <p class="byline">By {{ site.name }} &middot; <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time></p>
+    </header>
+    {%- if cover %}<figure class="post-cover"><img src="{{ cover }}" alt="" loading="eager" sizes="(max-width: 960px) 100vw, 960px"></figure>{% endif %}
+    <div class="prose post-body">{{ content | safe }}</div>
+    <aside class="post-cta">
+      <div>
+        <h2>Questions about your own move?</h2>
+        <p>Call or text {{ site.phone }}. You'll hear back the same business day.</p>
+      </div>
+      <a class="btn" href="/contact/">Let's talk</a>
+    </aside>
+  </div>
+</article>
+{% include "partials/newsletter-band.njk" %}

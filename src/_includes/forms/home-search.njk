@@ -1,0 +1,24 @@
+<form class="form" name="home-search" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="home-search">
+  <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+  <div><label for="s-name">Name</label><input id="s-name" name="name" autocomplete="name" required></div>
+  <div><label for="s-phone">Phone</label><input id="s-phone" name="phone" type="tel" autocomplete="tel"></div>
+  <div class="full"><label for="s-email">Email</label><input id="s-email" name="email" type="email" autocomplete="email" required></div>
+  <div><label for="s-goal">Looking to</label>
+    <select id="s-goal" name="looking_to"><option>Buy</option><option>Rent</option><option>Not sure yet</option></select>
+  </div>
+  <div><label for="s-budget">Budget</label><input id="s-budget" name="budget" placeholder="e.g. up to $650k or $3,000/mo"></div>
+  <div><label for="s-beds">Bedrooms</label>
+    <select id="s-beds" name="bedrooms"><option>Any</option><option>Studio</option><option>1+</option><option>2+</option><option>3+</option><option>4+</option></select>
+  </div>
+  <div><label for="s-when">Move by</label>
+    <select id="s-when" name="timeline"><option>As soon as possible</option><option>1 to 3 months</option><option>3 to 6 months</option><option>6+ months</option><option>Just browsing</option></select>
+  </div>
+  <div class="full"><label for="s-areas">Neighborhoods or towns</label><input id="s-areas" name="neighborhoods"></div>
+  <div class="full"><label for="s-pre">Pre-approved for a mortgage?</label>
+    <select id="s-pre" name="preapproved"><option>Not applicable (renting)</option><option>Yes</option><option>Not yet</option><option>Paying cash</option></select>
+  </div>
+  <div class="full"><label for="s-msg">Must-haves</label><textarea id="s-msg" name="message" placeholder="Parking, laundry, near the T, outdoor space…"></textarea></div>
+  <div class="full"><button class="btn" type="submit">Start my search</button></div>
+  <p class="note full">By sending this, you agree I may contact you by phone, text, or email about your request.</p>
+</form>

@@ -1,0 +1,137 @@
+---
+layout: base.njk
+permalink: /
+---
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>{{ site.hero_headline }}</h1>
+      <p class="lede">{{ site.hero_subhead }}</p>
+      <div class="actions">
+        <a class="btn" href="/contact/">Book a free consult</a>
+        <a class="btn btn-ghost" href="/sell/#valuation">What's my home worth?</a>
+      </div>
+      {%- if site.stats.length %}
+      <ul class="stats">
+        {%- for s in site.stats %}<li><b>{{ s.value }}</b><span>{{ s.label }}</span></li>{% endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+    <figure class="hero-photo">
+      <img src="/images/brand/headshot.jpg" alt="Ryan Cullen" loading="eager" fetchpriority="high" sizes="(max-width: 960px) 360px, 440px">
+      <figcaption>{{ site.name }}, Real Estate Agent, {{ site.brokerage_name }}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How I can help</h2>
+      <p>Honest numbers, a clear plan, and calls and texts returned the same business day.</p>
+    </div>
+    <div class="cols-3">
+      <div class="service">
+        <h3>Buy</h3>
+        <p>Know what you can afford, find the right place, and make an offer that holds up in a competitive market.</p>
+        <a class="link" href="/buy/">Start a home search</a>
+      </div>
+      <div class="service">
+        <h3>Sell</h3>
+        <p>Price it right, present it well, and get it in front of serious buyers, with me handling every step to closing.</p>
+        <a class="link" href="/sell/">Plan your sale</a>
+      </div>
+      <div class="service">
+        <h3>Rent</h3>
+        <p>Three years of Boston rentals means I know the buildings, the landlords, and how fast good apartments go.</p>
+        <a class="link" href="/buy/#search">Find a rental</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- set featured = collections.listings | limit(3) %}
+{%- if featured.length %}
+<section class="section tint" id="listings">
+  <div class="wrap">
+    <div class="row-head">
+      <div><h2>Featured listings</h2></div>
+      <a class="link" href="/listings/">See all listings</a>
+    </div>
+    <div class="grid-listings">
+      {%- for item in featured %}{% include "partials/listing-card.njk" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section{% if not featured.length %} tint{% endif %}" id="path">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Ready to stop renting?</h2>
+      <p>Most of my buyers started as renters. Here's the path from lease to keys.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Run the numbers</h3><p>Your rent today vs. the true monthly cost of owning.</p></li>
+      <li><h3>Get pre-approved</h3><p>Know your budget before you fall for a place.</p></li>
+      <li><h3>Search with a plan</h3><p>Focus on homes that fit your life and budget.</p></li>
+      <li><h3>Make a strong offer</h3><p>Terms that compete without overpaying.</p></li>
+      <li><h3>Close and move in</h3><p>Timed around the end of your lease.</p></li>
+    </ol>
+    <p class="after-steps"><a class="btn" href="/buy/#search">Start my search</a></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div>
+      <h2>Thinking about selling?</h2>
+      <p>Get a free, no-obligation price opinion on your home.</p>
+    </div>
+    <a class="btn btn-gold" href="/sell/#valuation">What's my home worth?</a>
+  </div>
+</section>
+
+{%- set latest = collections.posts | limit(3) %}
+{%- if latest.length %}
+<section class="section" id="blog">
+  <div class="wrap">
+    <div class="row-head">
+      <div><h2>From the blog</h2></div>
+      <a class="link" href="/blog/">All posts</a>
+    </div>
+    <div class="posts">
+      {%- for post in latest %}{% include "partials/post-card.njk" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{% include "partials/newsletter-band.njk" %}
+
+{%- if site.testimonials.length %}
+<section class="section" id="reviews">
+  <div class="wrap">
+    <div class="section-head"><h2>What clients say</h2></div>
+    <div class="quotes">
+      {%- for t in site.testimonials %}
+      <figure class="quote"><blockquote>{{ t.quote }}</blockquote><figcaption><strong>{{ t.name }}</strong>{% if t.context %}, {{ t.context }}{% endif %}</figcaption></figure>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section tint" id="contact">
+  <div class="wrap split">
+    <div>
+      <h2>Let's talk</h2>
+      <p class="lede">A free 20-minute call about your plans. No pressure, no obligation.</p>
+      <p class="contact-lines">
+        <a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a><br>
+        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      </p>
+    </div>
+    <div class="form-card">{% include "forms/contact.njk" %}</div>
+  </div>
+</section>

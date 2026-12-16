@@ -1,0 +1,17 @@
+<form class="form" name="home-valuation" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="home-valuation">
+  <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+  <div class="full"><label for="v-address">Property address</label><input id="v-address" name="address" autocomplete="street-address" required></div>
+  <div><label for="v-type">Property type</label>
+    <select id="v-type" name="property_type"><option>Condo</option><option>Single family</option><option>Multi-family</option><option>Townhouse</option><option>Other</option></select>
+  </div>
+  <div><label for="v-when">Thinking of selling</label>
+    <select id="v-when" name="timeline"><option>In the next 3 months</option><option>3 to 6 months</option><option>6 to 12 months</option><option>Just curious</option></select>
+  </div>
+  <div><label for="v-name">Name</label><input id="v-name" name="name" autocomplete="name" required></div>
+  <div><label for="v-phone">Phone</label><input id="v-phone" name="phone" type="tel" autocomplete="tel"></div>
+  <div class="full"><label for="v-email">Email</label><input id="v-email" name="email" type="email" autocomplete="email" required></div>
+  <div class="full"><label for="v-msg">Anything I should know?</label><textarea id="v-msg" name="message" placeholder="Recent updates, parking, current tenants…"></textarea></div>
+  <div class="full"><button class="btn" type="submit">Get my home's value</button></div>
+  <p class="note full">Free and no obligation. By sending this, you agree I may contact you by phone, text, or email about your request.</p>
+</form>

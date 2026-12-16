@@ -1,0 +1,21 @@
+<a class="card" href="{{ item.url }}" data-status="{{ item.data.status }}">
+  <div class="card-media">
+    {%- if item.data.cover %}
+    <img src="{{ item.data.cover }}" alt="{{ item.data.title }}" sizes="(max-width: 620px) 100vw, (max-width: 960px) 50vw, 380px">
+    {%- else %}
+    <div class="card-ph"><img src="/images/brand/logo-stacked-light.png" alt="" eleventy:ignore></div>
+    {%- endif %}
+    {%- if item.data.status %}<span class="status{% if item.data.status in ['Sold','Rented','Under Agreement'] %} is-closed{% endif %}">{{ item.data.status }}</span>{% endif %}
+  </div>
+  <div class="card-body">
+    {%- if item.data.price %}<p class="price">{{ item.data.price }}</p>{% endif %}
+    <h3>{{ item.data.title }}</h3>
+    <p class="where">{{ [item.data.neighborhood, item.data.city] | select | join(", ") }}</p>
+    <p class="facts">
+      {%- if item.data.beds or item.data.beds === 0 %}<span>{{ "Studio" if item.data.beds === 0 else (item.data.beds + " bd") }}</span>{% endif %}
+      {%- if item.data.baths %}<span>{{ item.data.baths }} ba</span>{% endif %}
+      {%- if item.data.sqft %}<span>{{ item.data.sqft | number }} sq ft</span>{% endif %}
+      {%- if item.data.property_type %}<span>{{ item.data.property_type }}</span>{% endif %}
+    </p>
+  </div>
+</a>

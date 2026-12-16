@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Site editor | Ryan Cullen Homes</title>
+  <link rel="icon" type="image/png" href="/images/brand/favicon.png">
+</head>
+<body>
+  <script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"></script>
+  <script>
+    // Make the editor's live preview use the site's own styles and fonts.
+    CMS.registerPreviewStyle("https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Jost:wght@400..700&display=swap");
+    CMS.registerPreviewStyle("/css/style.css");
+  </script>
+</body>
+</html>

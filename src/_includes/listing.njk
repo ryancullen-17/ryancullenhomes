@@ -1,0 +1,61 @@
+---
+layout: base.njk
+---
+{%- set photos = ([cover] if cover else []).concat(gallery or []) %}
+<article class="listing">
+  <div class="wrap">
+    <p class="crumb"><a href="/listings/">All listings</a></p>
+    <header class="listing-head">
+      <div>
+        {%- if status %}<p class="status-inline{% if status in ['Sold','Rented','Under Agreement'] %} is-closed{% endif %}">{{ status }}</p>{% endif %}
+        <h1>{{ title }}</h1>
+        <p class="where">{{ [neighborhood, city] | select | join(", ") }}</p>
+      </div>
+      {%- if price %}<p class="price price-lg">{{ price }}</p>{% endif %}
+    </header>
+
+    {%- if photos.length %}
+    <div class="gallery{% if photos.length >= 3 %} gallery-mosaic{% endif %}">
+      {%- for p in photos | limit(3) %}
+      <figure class="g{{ loop.index }}"><img src="{{ p }}" alt="{{ title }}, photo {{ loop.index }}"{% if loop.first %} loading="eager" fetchpriority="high"{% else %} loading="eager"{% endif %} sizes="(max-width: 960px) 100vw, {{ '760px' if loop.first else '380px' }}"></figure>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+
+    <div class="detail-grid">
+      <div>
+        <dl class="spec">
+          {%- if beds or beds === 0 %}<div><dt>Bedrooms</dt><dd>{{ "Studio" if beds === 0 else beds }}</dd></div>{% endif %}
+          {%- if baths %}<div><dt>Bathrooms</dt><dd>{{ baths }}</dd></div>{% endif %}
+          {%- if sqft %}<div><dt>Square feet</dt><dd>{{ sqft | number }}</dd></div>{% endif %}
+          {%- if property_type %}<div><dt>Type</dt><dd>{{ property_type }}</dd></div>{% endif %}
+        </dl>
+
+        <div class="prose">{{ content | safe }}</div>
+
+        {%- if highlights and highlights.length %}
+        <h2 class="h-sm">Highlights</h2>
+        <ul class="ticks">{% for h in highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+        {%- endif %}
+
+        {%- if mls_number %}<p class="muted small">MLS #{{ mls_number }}</p>{% endif %}
+
+        {%- if photos.length > 3 %}
+        <h2 class="h-sm">All photos</h2>
+        <div class="photo-stack">
+          {%- for p in photos %}<img src="{{ p }}" alt="{{ title }}, photo {{ loop.index }}">{% endfor %}
+        </div>
+        {%- endif %}
+      </div>
+
+      <aside class="aside" aria-label="Ask about this home">
+        <div class="agent">
+          <img src="/images/brand/headshot.jpg" alt="" width="56" height="56" sizes="56px">
+          <div><strong>{{ site.name }}</strong><br><a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a></div>
+        </div>
+        <h2 class="h-sm">Interested in this home?</h2>
+        {% include "forms/listing-inquiry.njk" %}
+      </aside>
+    </div>
+  </div>
+</article>

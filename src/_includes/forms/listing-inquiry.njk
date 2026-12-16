@@ -1,0 +1,15 @@
+<form class="form" name="listing-inquiry" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="listing-inquiry">
+  <input type="hidden" name="listing" value="{{ title }}{% if mls_number %} (MLS #{{ mls_number }}){% endif %}">
+  <input type="hidden" name="listing_url" value="{{ site.url }}{{ page.url }}">
+  <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+  <div><label for="l-req">I'd like to</label>
+    <select id="l-req" name="request"><option>Schedule a showing</option><option>Ask a question</option><option>Get the disclosures</option></select>
+  </div>
+  <div><label for="l-name">Name</label><input id="l-name" name="name" autocomplete="name" required></div>
+  <div><label for="l-email">Email</label><input id="l-email" name="email" type="email" autocomplete="email" required></div>
+  <div><label for="l-phone">Phone</label><input id="l-phone" name="phone" type="tel" autocomplete="tel"></div>
+  <div><label for="l-msg">Message</label><textarea id="l-msg" name="message" placeholder="Best times for a showing, questions…"></textarea></div>
+  <div><button class="btn" type="submit">Send</button></div>
+  <p class="note">By sending this, you agree I may contact you by phone, text, or email about this home.</p>
+</form>

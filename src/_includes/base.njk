@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- set pageTitle = (title + " | " + site.brand) if title else site.title -%}
+{%- set desc = description or summary or site.description -%}
+{%- set ogImage = cover or "/images/brand/og-image.png" -%}
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ desc }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:type" content="{{ ogType or 'website' }}">
+<meta property="og:site_name" content="{{ site.brand }}">
+<meta property="og:title" content="{{ pageTitle }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}{{ ogImage }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/images/brand/favicon.png">
+<link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Jost:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+{%- set sameAs = [site.linkedin, site.instagram, site.facebook] | select %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "RealEstateAgent",
+  "name": site.name,
+  "url": site.url,
+  "image": site.url + "/images/brand/headshot.jpg",
+  "logo": site.url + "/images/brand/og-image.png",
+  "email": site.email,
+  "telephone": site.phone,
+  "areaServed": "Boston, MA",
+  "sameAs": sameAs,
+  "parentOrganization": { "@type": "RealEstateAgent", "name": site.brokerage_name, "telephone": site.brokerage_phone, "address": site.brokerage_address }
+} | dump | safe }}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/images/brand/logo-horizontal.png" alt="Ryan Cullen Homes" width="198" height="44" eleventy:ignore></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav" aria-label="Main">
+      {%- for item in nav %}
+      <a href="{{ item.url }}"{% if page.url and page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {%- endfor %}
+      <a class="btn btn-sm" href="/contact/">Let's talk</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{{ content | safe }}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <img class="footer-logo" src="/images/brand/logo-horizontal-light.png" alt="Ryan Cullen Homes" width="198" height="44" eleventy:ignore>
+      <p>{{ site.name }}, Real Estate Salesperson<br>MA License #{{ site.license }}</p>
+      <p>Affiliated with {{ site.brokerage_name }}<br>{{ site.brokerage_address }}<br><a href="tel:{{ site.brokerage_phone | tel }}">{{ site.brokerage_phone }}</a></p>
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <ul>
+        {%- for item in nav %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Get in touch</h2>
+      <ul>
+        <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+        <li><a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a></li>
+        {%- if site.linkedin %}<li><a href="{{ site.linkedin }}" rel="noopener">LinkedIn</a></li>{% endif %}
+        {%- if site.instagram %}<li><a href="{{ site.instagram }}" rel="noopener">Instagram</a></li>{% endif %}
+        {%- if site.facebook %}<li><a href="{{ site.facebook }}" rel="noopener">Facebook</a></li>{% endif %}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>Real estate services are provided through {{ site.brokerage_name }}. Equal Housing Opportunity. Listing information is deemed reliable but not guaranteed.</p>
+    <p>&copy; {% year %} {{ site.brand }}</p>
+  </div>
+</footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

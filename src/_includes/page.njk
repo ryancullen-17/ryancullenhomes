@@ -1,0 +1,10 @@
+---
+layout: base.njk
+---
+<section class="page-head">
+  <div class="wrap">
+    <h1>{{ heading or title }}</h1>
+    {% if intro %}<p>{{ intro }}</p>{% endif %}
+  </div>
+</section>
+{{ content | safe }}

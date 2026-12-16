@@ -1,0 +1,8 @@
+[
+  { "label": "Listings", "url": "/listings/" },
+  { "label": "Buy", "url": "/buy/" },
+  { "label": "Sell", "url": "/sell/" },
+  { "label": "Blog", "url": "/blog/" },
+  { "label": "Newsletter", "url": "/newsletter/" },
+  { "label": "About", "url": "/about/" }
+]

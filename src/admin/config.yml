@@ -1,0 +1,130 @@
+# Site editor (Decap CMS) settings for ryancullenhomes.com
+# GitHub repo the editor saves to.
+backend:
+  name: github
+  repo: ryancullen-17/ryancullenhomes
+  branch: main
+  commit_messages:
+    create: "Add {{collection}} “{{slug}}”"
+    update: "Update {{collection}} “{{slug}}”"
+    delete: "Delete {{collection}} “{{slug}}”"
+
+site_url: https://ryancullenhomes.com
+display_url: https://ryancullenhomes.com
+logo_url: /images/brand/rc-icon.png
+
+media_folder: src/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: listings
+    label: Listings
+    label_singular: Listing
+    folder: src/content/listings
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{status}} — {{price}}"
+    sortable_fields: [listed_date, title, status]
+    fields:
+      - { label: "Street address (headline)", name: title, widget: string, hint: "e.g. 45 Commonwealth Ave, Unit 3" }
+      - { label: "Show on site", name: published, widget: boolean, default: true }
+      - { label: "Feature on home page", name: featured, widget: boolean, default: false, required: false }
+      - label: Status
+        name: status
+        widget: select
+        options: ["Coming Soon", "For Sale", "Under Agreement", "Sold", "For Rent", "Rented"]
+        default: "For Sale"
+      - { label: Price, name: price, widget: string, hint: "Type it how it should appear: $749,000 or $3,200/mo", required: false }
+      - { label: Neighborhood, name: neighborhood, widget: string, required: false }
+      - { label: "City / town", name: city, widget: string, default: "Boston, MA", required: false }
+      - { label: Bedrooms, name: beds, widget: number, value_type: int, min: 0, hint: "0 = Studio", required: false }
+      - { label: Bathrooms, name: baths, widget: number, value_type: float, step: 0.5, min: 0, required: false }
+      - { label: "Square feet", name: sqft, widget: number, value_type: int, min: 0, required: false }
+      - label: "Property type"
+        name: property_type
+        widget: select
+        options: ["Condo", "Single family", "Multi-family", "Townhouse", "Apartment", "Land", "Commercial"]
+        required: false
+      - { label: "Main photo", name: cover, widget: image, required: false, choose_url: false }
+      - label: "More photos"
+        name: gallery
+        widget: list
+        required: false
+        field: { label: Photo, name: photo, widget: image, choose_url: false }
+      - label: Highlights
+        name: highlights
+        widget: list
+        required: false
+        hint: "Short bullet points, e.g. In-unit laundry"
+        field: { label: Highlight, name: highlight, widget: string }
+      - { label: "MLS number", name: mls_number, widget: string, required: false }
+      - { label: "Date listed", name: listed_date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: Description, name: body, widget: markdown }
+
+  - name: blog
+    label: Blog posts
+    label_singular: Blog post
+    folder: src/content/blog
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: "Show on site", name: published, widget: boolean, default: true }
+      - { label: "Publish date", name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: Summary, name: summary, widget: text, hint: "One or two sentences. Shows on the blog page and in Google results." }
+      - { label: "Cover image", name: cover, widget: image, required: false, choose_url: false }
+      - { label: Post, name: body, widget: markdown }
+
+  - name: settings
+    label: Site settings
+    editor: { preview: false }
+    files:
+      - name: site
+        label: "Your info, homepage, and newsletter"
+        file: src/_data/site.json
+        fields:
+          - { label: "Brand name", name: brand, widget: string }
+          - { label: "Your name", name: name, widget: string }
+          - { label: "Browser tab title (home page)", name: title, widget: string }
+          - { label: "Google description", name: description, widget: text }
+          - { label: "Website address", name: url, widget: string }
+          - { label: Email, name: email, widget: string }
+          - { label: Phone, name: phone, widget: string }
+          - { label: "MA license number", name: license, widget: string }
+          - { label: "Brokerage name", name: brokerage_name, widget: string }
+          - { label: "Brokerage address", name: brokerage_address, widget: string }
+          - { label: "Brokerage phone", name: brokerage_phone, widget: string }
+          - { label: "Home page headline", name: hero_headline, widget: string }
+          - { label: "Home page subheadline", name: hero_subhead, widget: text }
+          - { label: "Short bio", name: about_short, widget: text }
+          - { label: "About page bio", name: about_long, widget: markdown, buttons: [bold, italic, link, bulleted-list], editor_components: [] }
+          - label: "Stats"
+            name: stats
+            widget: list
+            fields:
+              - { label: "Number", name: value, widget: string }
+              - { label: "Label", name: label, widget: string }
+          - label: "Neighborhoods you know best"
+            name: areas
+            widget: list
+            required: false
+            field: { label: Neighborhood, name: area, widget: string }
+          - label: "Client testimonials (only real ones, with permission)"
+            name: testimonials
+            widget: list
+            required: false
+            fields:
+              - { label: Quote, name: quote, widget: text }
+              - { label: "Client name", name: name, widget: string }
+              - { label: "Context (e.g. Bought in Brighton)", name: context, widget: string, required: false }
+          - { label: "Newsletter name", name: newsletter_name, widget: string }
+          - { label: "Newsletter link (beehiiv)", name: newsletter_url, widget: string }
+          - { label: "Newsletter description", name: newsletter_blurb, widget: text }
+          - { label: "beehiiv embed code (optional)", name: newsletter_embed, widget: code, default_language: html, output_code_only: true, allow_language_selection: false, required: false, hint: "Paste beehiiv's embed code here to show a sign-up box instead of a button." }
+          - { label: "LinkedIn newsletter link (optional)", name: linkedin_newsletter_url, widget: string, required: false }
+          - { label: "IDX / MLS search embed code (optional)", name: idx_embed, widget: code, default_language: html, output_code_only: true, allow_language_selection: false, required: false, hint: "When your IDX provider gives you embed code, paste it here. It appears on the Listings page." }
+          - { label: "LinkedIn profile URL", name: linkedin, widget: string, required: false }
+          - { label: "Instagram URL", name: instagram, widget: string, required: false }
+          - { label: "Facebook URL", name: facebook, widget: string, required: false }
