@@ -1,4 +1,18 @@
 /* Ryan Cullen Homes — site styles */
+@font-face {
+  font-family: "Bodoni Moda";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/bodoni-moda.woff2") format("woff2-variations"), url("/fonts/bodoni-moda.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/jost.woff2") format("woff2-variations"), url("/fonts/jost.woff2") format("woff2");
+}
 :root {
   --navy: #0F1C2E;
   --navy-2: #1B2B44;
@@ -8,7 +22,7 @@
   --line: #E2DED6;
   --field: #CBC5BA;
   --ink: #0F1C2E;
-  --muted: #3A4350;
+  --muted: #2C3440;
   --on-dark: #DCE1E8;
   --serif: "Bodoni Moda", Didot, "Bodoni 72", Georgia, serif;
   --sans: "Jost", "Futura", "Helvetica Neue", Arial, sans-serif;
@@ -23,7 +37,7 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   font-size: 18px;
-  font-weight: 450;
+  font-weight: 500;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
@@ -37,7 +51,7 @@ a { color: inherit; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 16px; top: 16px; z-index: 100; background: #fff; padding: 10px 14px; }
 
-h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; margin: 0 0 .5em; letter-spacing: -.005em; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; margin: 0 0 .5em; letter-spacing: -.005em; }
 h1 { font-size: clamp(40px, 5.4vw, 68px); }
 h2 { font-size: clamp(30px, 3.6vw, 44px); }
 h3 { font-size: 24px; }
@@ -108,7 +122,7 @@ p { margin: 0 0 1em; }
 .hero-photo img, .about-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; background: var(--navy); }
 .hero-photo figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); }
 .stats { display: flex; flex-wrap: wrap; gap: 24px 48px; list-style: none; margin: 48px 0 0; padding: 28px 0 0; border-top: 1px solid var(--line); }
-.stats b { display: block; font-family: var(--serif); font-weight: 500; font-size: 34px; line-height: 1.15; }
+.stats b { display: block; font-family: var(--serif); font-weight: 600; font-size: 34px; line-height: 1.15; }
 .stats span { font-size: 15px; font-weight: 500; color: var(--muted); }
 
 /* Three columns */
@@ -148,7 +162,7 @@ p { margin: 0 0 1em; }
 }
 .status.is-closed { background: var(--navy); color: #fff; }
 .card-body { padding-top: 18px; }
-.price { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 1.1; margin: 0 0 6px; }
+.price { font-family: var(--serif); font-weight: 600; font-size: 28px; line-height: 1.1; margin: 0 0 6px; }
 .price-lg { font-size: clamp(30px, 3.4vw, 42px); margin: 0; }
 .card h3 { font-family: var(--sans); font-weight: 600; font-size: 18px; line-height: 1.35; margin: 0 0 2px; }
 .where { color: var(--muted); font-size: 16px; margin: 0; }
@@ -209,7 +223,7 @@ p { margin: 0 0 1em; }
 .form label { display: block; font-size: 15px; font-weight: 600; margin-bottom: 6px; }
 .form input, .form select, .form textarea {
   width: 100%; min-height: 50px; padding: 12px 14px;
-  font: 450 17px/1.4 var(--sans); color: var(--ink);
+  font: 500 17px/1.4 var(--sans); color: var(--ink);
   background: #fff; border: 1.5px solid var(--field); border-radius: 0;
 }
 .form select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--navy) 50%), linear-gradient(135deg, var(--navy) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
@@ -341,3 +355,14 @@ p { margin: 0 0 1em; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Sturdier Bodoni: a small optical size thickens the hairline strokes so headings read well on phones */
+h1, h2, h3, .price, .stats b, .spec dd, .contact-lines a, .steps li::before,
+.prose blockquote, .quote blockquote, .post-card h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-variation-settings: "opsz" 12;
+}
+.service h3, .steps h3, .card h3, .site-footer h2 { font-family: var(--sans); font-variation-settings: normal; }
+.lede, .page-head p, .section-head p { font-weight: 500; }
+.nav { font-weight: 600; }
