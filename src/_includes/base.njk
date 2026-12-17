@@ -57,6 +57,7 @@
       <a class="brand brand-light footer-logo" href="/" aria-label="Ryan Cullen Homes, home"><img class="brand-mark" src="/images/brand/rc-mark-light.png" alt="" eleventy:ignore><span class="brand-text"><span class="brand-name">Ryan Cullen</span><span class="brand-sub">Homes</span></span></a>
       <p>{{ site.name }}, Real Estate Salesperson<br>MA License #{{ site.license }}</p>
       <p>Affiliated with {{ site.brokerage_name }}<br>{{ site.brokerage_address }}<br><a href="tel:{{ site.brokerage_phone | tel }}">{{ site.brokerage_phone }}</a></p>
+      {% set socialLight = true %}{% include "partials/social.njk" %}
     </div>
     <div>
       <h2>Explore</h2>

@@ -141,6 +141,7 @@ permalink: /
         <a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a><br>
         <a href="mailto:{{ site.email }}">{{ site.email }}</a>
       </p>
+      {% set socialLight = false %}{% include "partials/social.njk" %}
     </div>
     <div class="form-card">{% include "forms/contact.njk" %}</div>
   </div>

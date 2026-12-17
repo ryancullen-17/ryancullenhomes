@@ -589,3 +589,11 @@ strong, b { font-weight: 700; }
 .nav { gap: 22px; }
 @media (max-width: 1400px) and (min-width: 961px) { .nav-phone { display: none; } }
 @media (max-width: 1120px) and (min-width: 961px) { .nav { gap: 15px; font-size: 14.5px; } .brand-name { font-size: 19px; } .bar { gap: 16px; } }
+/* Social links */
+.social { display: flex; gap: 10px; list-style: none; margin: 20px 0 0; padding: 0; }
+.social li { margin: 0 !important; }
+.social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: #fff; transition: background-color .2s, transform .2s; }
+.social a:hover { background: var(--navy-2); transform: translateY(-1px); text-decoration: none !important; }
+.social svg { width: 19px; height: 19px; fill: currentColor; }
+.social-light a { background: rgba(255,255,255,.1); color: #fff; }
+.social-light a:hover { background: var(--gold); color: var(--navy); }

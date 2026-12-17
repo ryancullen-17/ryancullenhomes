@@ -14,6 +14,7 @@ intro: A free 20-minute call about your plans. Calls and texts are returned the 
         <a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a><br>
         <a href="mailto:{{ site.email }}">{{ site.email }}</a>
       </p>
+      {% set socialLight = false %}{% include "partials/social.njk" %}
       <p class="muted">{{ site.name }}, Real Estate Salesperson<br>{{ site.brokerage_name }}<br>{{ site.brokerage_address }}<br>Office: <a href="tel:{{ site.brokerage_phone | tel }}">{{ site.brokerage_phone }}</a></p>
     </div>
     <div class="form-card">{% include "forms/contact.njk" %}</div>
