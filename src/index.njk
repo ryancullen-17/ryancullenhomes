@@ -3,49 +3,56 @@ layout: base.njk
 permalink: /
 ---
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <h1>{{ site.hero_headline }}</h1>
-      <p class="lede">{{ site.hero_subhead }}</p>
-      <div class="actions">
-        <a class="btn" href="/contact/">Book a free consult</a>
-        <a class="btn btn-ghost" href="/sell/#valuation">What's my home worth?</a>
-      </div>
+  <img class="hero-bg" src="https://images.unsplash.com/photo-1637092856722-dde87f5831c6?ixlib=rb-4.1.0&fm=jpg&q=70&w=2000&auto=format&fit=crop" alt="" loading="eager" fetchpriority="high" sizes="100vw">
+  <div class="wrap hero-inner">
+    <p class="hero-tag">Boston &amp; Greater Boston real estate</p>
+    <h1>{{ site.hero_headline }}</h1>
+    <p class="lede">Buy, sell, or rent with a local agent who gives you clear advice and real numbers.</p>
+    <div class="actions">
+      <a class="btn btn-gold" href="/contact/">Book a free consult</a>
+      <a class="btn btn-light" href="/sell/#valuation">What's my home worth?</a>
+    </div>
+  </div>
+</section>
+
+<section class="quick" aria-label="How I can help">
+  <div class="wrap">
+    <div class="quick-grid">
+      <a class="quick-item" href="/buy/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5h4v5"/></svg>
+        <span><b>Buy a home</b>Find the right place and make an offer that holds up.</span>
+      </a>
+      <a class="quick-item" href="/sell/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5z"/><circle cx="8" cy="8.5" r="1.6"/></svg>
+        <span><b>Sell your home</b>Price it right and get it in front of serious buyers.</span>
+      </a>
+      <a class="quick-item" href="/buy/#search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M16.5 6.5l2.5 2.5M14 9l2 2"/></svg>
+        <span><b>Rent an apartment</b>Three years of Boston rentals and 250+ renters placed.</span>
+      </a>
+      <a class="quick-item" href="/rent-vs-buy-calculator/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5"/></svg>
+        <span><b>Rent vs. buy</b>See what owning would really cost you each month.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="meet">
+  <div class="wrap meet">
+    <figure class="meet-photo">
+      <img src="/images/brand/headshot.jpg" alt="Ryan Cullen, Boston real estate agent" loading="eager" sizes="(max-width: 960px) 360px, 460px">
+    </figure>
+    <div>
+      <h2>Meet Ryan Cullen</h2>
+      <p class="lede">{{ site.about_short }}</p>
+      <p>Calls and texts returned the same business day, honest numbers, and a clear plan from your first showing to closing day.</p>
       {%- if site.stats.length %}
       <ul class="stats">
         {%- for s in site.stats %}<li><b>{{ s.value }}</b><span>{{ s.label }}</span></li>{% endfor %}
       </ul>
       {%- endif %}
-    </div>
-    <figure class="hero-photo">
-      <img src="/images/brand/headshot.jpg" alt="Ryan Cullen" loading="eager" fetchpriority="high" sizes="(max-width: 960px) 360px, 440px">
-      <figcaption>{{ site.name }}, Real Estate Agent, {{ site.brokerage_name }}</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="section" id="services">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>How I can help</h2>
-      <p>Honest numbers, a clear plan, and calls and texts returned the same business day.</p>
-    </div>
-    <div class="cols-3">
-      <div class="service">
-        <h3>Buy</h3>
-        <p>Know what you can afford, find the right place, and make an offer that holds up in a competitive market.</p>
-        <a class="link" href="/buy/">Start a home search</a>
-      </div>
-      <div class="service">
-        <h3>Sell</h3>
-        <p>Price it right, present it well, and get it in front of serious buyers, with me handling every step to closing.</p>
-        <a class="link" href="/sell/">Plan your sale</a>
-      </div>
-      <div class="service">
-        <h3>Rent</h3>
-        <p>Three years of Boston rentals means I know the buildings, the landlords, and how fast good apartments go.</p>
-        <a class="link" href="/buy/#search">Find a rental</a>
-      </div>
+      <div class="actions"><a class="btn" href="/about/">More about Ryan</a><a class="btn btn-ghost" href="tel:{{ site.phone | tel }}">Call {{ site.phone }}</a></div>
     </div>
   </div>
 </section>

@@ -22,8 +22,8 @@
 <meta name="robots" content="{{ 'noindex, follow' if noindex else 'index, follow, max-image-preview:large, max-snippet:-1' }}">
 <meta name="geo.region" content="US-MA">
 <meta name="geo.placename" content="Boston">
-<link rel="preload" href="/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/style.css">
 <script type="application/ld+json">{{ schema.graph | dump | safe }}</script>
 {%- if pageSchema %}
@@ -41,6 +41,7 @@
       {%- for item in nav %}
       <a href="{{ item.url }}"{% if page.url and page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>
       {%- endfor %}
+      <a class="nav-phone" href="tel:{{ site.phone | tel }}">{{ site.phone }}</a>
       <a class="btn btn-sm" href="/contact/">Let's talk</a>
     </nav>
   </div>
