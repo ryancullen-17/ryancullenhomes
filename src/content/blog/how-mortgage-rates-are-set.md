@@ -41,6 +41,6 @@ Trying to time the bottom of the market is hard, even for professionals. A bette
 
 ## Get the weekly version
 
-I track where Massachusetts rates and the Boston market are heading in [The Morning Mortgage](/newsletter/), a short weekly read. If you'd like a real quote for your situation, [reach out](/contact/) and I'll connect you with lenders I trust.
+I track where Massachusetts rates and the Boston market are heading in [The Morning Mortgage](/the-morning-mortgage/), a short weekly read. If you'd like a real quote for your situation, [reach out](/contact/) and I'll connect you with lenders I trust.
 
 *This article is general information, not financial advice. Talk to a licensed loan officer about your own situation.*

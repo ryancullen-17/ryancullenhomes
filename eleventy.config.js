@@ -45,6 +45,19 @@ export default function (eleventyConfig) {
       .filter((p) => p.data.published !== false)
       .sort((a, b) => String(a.data.title).localeCompare(String(b.data.title)))
   );
+  eleventyConfig.addCollection("issues", (api) =>
+    api.getFilteredByGlob("src/content/morning-mortgage/*.md")
+      .filter((p) => p.data.published !== false)
+      .sort((a, b) => b.date - a.date)
+  );
+  eleventyConfig.addCollection("feedItems", (api) =>
+    api.getFilteredByGlob(["src/content/blog/*.md", "src/content/morning-mortgage/*.md"])
+      .filter((p) => p.data.published !== false)
+      .sort((a, b) => b.date - a.date)
+  );
+  eleventyConfig.addFilter("longDate", (d) =>
+    new Date(d).toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
+  );
   eleventyConfig.addCollection("posts", (api) =>
     api.getFilteredByGlob("src/content/blog/*.md")
       .filter((p) => p.data.published !== false)

@@ -61,6 +61,45 @@ collections:
       - { label: "Date listed", name: listed_date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
       - { label: Description, name: body, widget: markdown }
 
+  - name: morning_mortgage
+    label: The Morning Mortgage
+    label_singular: Issue
+    description: "Weekly issues. Claude saves a draft here every Tuesday morning with Show on site switched off. Read it, edit anything, switch Show on site on, and click Publish."
+    folder: src/content/morning-mortgage
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{date}} · {{title}} · {{published}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: "Headline", name: title, widget: string }
+      - { label: "Show on site", name: published, widget: boolean, default: false, hint: "Switch on and click Publish to put this issue live." }
+      - { label: "Issue date", name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: "Small label above the headline", name: kicker, widget: string, default: "Massachusetts real estate & mortgage update" }
+      - { label: "Line under the headline", name: dek, widget: string, default: "A clear, honest weekly read on Massachusetts and Boston housing and mortgage rates." }
+      - { label: "Summary (for Google and the issue list)", name: summary, widget: text }
+      - label: Sections
+        name: sections
+        widget: list
+        summary: "{{fields.tag}}: {{fields.heading}}"
+        fields:
+          - { label: "Tag (e.g. Mortgage rates, Massachusetts, Boston, Neighborhood of the week)", name: tag, widget: string }
+          - { label: Heading, name: heading, widget: string }
+          - { label: "Text", name: body, widget: markdown, required: false }
+          - label: "Number boxes"
+            name: stats
+            widget: list
+            required: false
+            fields:
+              - { label: Number, name: value, widget: string }
+              - { label: Label, name: label, widget: string }
+          - { label: "Number box style", name: stats_style, widget: select, options: [{ label: "Row of cards", value: cards }, { label: "2 by 2 grid", value: grid }], default: cards, required: false }
+          - { label: "Small source note", name: note, widget: text, required: false }
+          - { label: "Text after the numbers", name: body_after, widget: markdown, required: false }
+          - { label: "Bottom line box", name: bottom_line, widget: text, required: false }
+      - { label: "Closing box heading", name: cta_heading, widget: string, required: false }
+      - { label: "Closing box text", name: cta_body, widget: text, required: false }
+      - { label: "Sources & methodology", name: sources, widget: markdown, required: false }
+
   - name: blog
     label: Blog posts
     label_singular: Blog post
@@ -78,7 +117,7 @@ collections:
         widget: select
         options: ["Mortgage news", "Market update", "Buying", "Selling", "Renting", "Neighborhoods"]
         default: "Buying"
-        hint: "Mortgage news and Market update posts also appear on the Mortgage News page."
+        hint: "Mortgage news and Market update posts also appear on The Morning Mortgage page under Mortgage explainers."
       - { label: Summary, name: summary, widget: text, hint: "One or two sentences. Shows on the blog page and in Google results." }
       - { label: "Cover image", name: cover, widget: image, required: false, choose_url: true, hint: "Upload a photo, or paste an image link from a free site like Unsplash." }
       - { label: "Cover image description (for accessibility and Google)", name: cover_alt, widget: string, required: false }

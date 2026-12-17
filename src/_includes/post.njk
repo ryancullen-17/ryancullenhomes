@@ -5,7 +5,7 @@ ogType: article
 <article class="post">
   <div class="wrap">
     <header class="post-header">
-      <p class="crumb">{% if category in ["Mortgage news","Market update"] %}<a href="/mortgage-news/">Mortgage news</a>{% else %}<a href="/blog/">Blog</a>{% endif %}</p>
+      <p class="crumb">{% if category in ["Mortgage news","Market update"] %}<a href="/the-morning-mortgage/">Mortgage news</a>{% else %}<a href="/blog/">Blog</a>{% endif %}</p>
       <h1>{{ title }}</h1>
       <p class="byline">{% if category %}{{ category }} · {% endif %}By <a href="/about/" rel="author">{{ site.name }}</a>, Boston real estate agent · <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time></p>
     </header>

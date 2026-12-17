@@ -1,0 +1,61 @@
+---
+layout: base.njk
+---
+<div class="tmm-page">
+  <article class="tmm-issue">
+    <p class="tmm-crumb"><a href="/the-morning-mortgage/">All issues</a></p>
+    <div class="tmm-paper">
+      <header class="tmm-masthead">
+        <a href="/the-morning-mortgage/"><img src="/images/brand/tmm-logo.png" alt="The Morning Mortgage" width="420" eleventy:ignore></a>
+      </header>
+      <div class="tmm-dateline"><time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time><span>MA &amp; Boston weekly</span></div>
+      <div class="tmm-hero">
+        {%- if kicker %}<p class="tmm-kicker">{{ kicker }}</p>{% endif %}
+        <h1>{{ title }}</h1>
+        {%- if dek %}<p class="tmm-dek">{{ dek }}</p>{% endif %}
+      </div>
+      <div class="tmm-body">
+        {%- for s in sections %}
+        <section class="tmm-section">
+          {%- if s.tag %}<p class="tmm-tag">{{ s.tag }}</p>{% endif %}
+          {%- if s.heading %}<h2>{{ s.heading }}</h2>{% endif %}
+          {%- if s.body %}<div class="tmm-prose">{{ s.body | markdown | safe }}</div>{% endif %}
+          {%- if s.stats and s.stats.length %}
+          <dl class="tmm-stats tmm-stats-{{ s.stats_style or 'cards' }}">
+            {%- for st in s.stats %}<div><dt>{{ st.label }}</dt><dd>{{ st.value }}</dd></div>{% endfor %}
+          </dl>
+          {%- endif %}
+          {%- if s.note %}<p class="tmm-note">{{ s.note }}</p>{% endif %}
+          {%- if s.body_after %}<div class="tmm-prose">{{ s.body_after | markdown | safe }}</div>{% endif %}
+          {%- if s.bottom_line %}<aside class="tmm-bottom"><p class="tmm-bottom-label">Bottom line</p><p>{{ s.bottom_line }}</p></aside>{% endif %}
+        </section>
+        {%- endfor %}
+      </div>
+      <aside class="tmm-cta">
+        <p class="tmm-cta-who">{{ site.name }}, MSBA · Real estate professional</p>
+        <h2>{{ cta_heading or "Thinking about a move?" }}</h2>
+        <p>{{ cta_body or "Whether you're buying, selling, or just watching the market, I'm here as a resource. Reach out any time to talk through your goals." }}</p>
+        <p class="tmm-cta-links"><a href="mailto:{{ site.email }}">{{ site.email }}</a><a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a></p>
+      </aside>
+      <footer class="tmm-sources">
+        {%- if sources %}{{ sources | markdown | safe }}{% endif %}
+        <p>The Morning Mortgage · Published weekly by {{ site.name }}.</p>
+      </footer>
+    </div>
+    <div class="tmm-subscribe">
+      <div>
+        <h2>Get The Morning Mortgage every week</h2>
+        <p>{{ site.newsletter_blurb }}</p>
+      </div>
+      <a class="tmm-btn" href="{{ site.newsletter_url }}" rel="noopener">Subscribe free</a>
+    </div>
+    {%- if collections.issues.length > 1 %}
+    <nav class="tmm-more" aria-label="More issues">
+      <h2>More issues</h2>
+      <ul class="tmm-archive">
+        {%- for i in collections.issues | limit(7) %}{% if i.url != page.url %}<li><a href="{{ i.url }}"><time>{{ i.date | readableDate }}</time><span>{{ i.data.title }}</span></a></li>{% endif %}{% endfor %}
+      </ul>
+    </nav>
+    {%- endif %}
+  </article>
+</div>

@@ -15,3 +15,13 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Mortgage News and the newsletter page became The Morning Mortgage
+[[redirects]]
+  from = "/mortgage-news/*"
+  to = "/the-morning-mortgage/"
+  status = 301
+[[redirects]]
+  from = "/newsletter/*"
+  to = "/the-morning-mortgage/"
+  status = 301

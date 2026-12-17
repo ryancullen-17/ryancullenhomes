@@ -24,13 +24,17 @@
 <meta name="geo.placename" content="Boston">
 <link rel="preload" href="/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+{%- if bodyClass == "tmm" %}
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
+{%- endif %}
 <link rel="stylesheet" href="/css/style.css">
 <script type="application/ld+json">{{ schema.graph | dump | safe }}</script>
 {%- if pageSchema %}
 <script type="application/ld+json">{{ pageSchema | dump | safe }}</script>
 {%- endif %}
 </head>
-<body>
+<body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -65,9 +69,7 @@
         {%- for item in nav %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}
         <li><a href="/contact/">Contact</a></li>
         <li><a href="/boston-real-estate/">Boston real estate</a></li>
-        <li><a href="/mortgage-news/">Mortgage news</a></li>
         <li><a href="/faq/">FAQ</a></li>
-        <li><a href="/newsletter/">The Morning Mortgage</a></li>
       </ul>
     </div>
     <div>

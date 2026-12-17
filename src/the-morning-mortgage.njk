@@ -1,0 +1,62 @@
+---
+layout: base.njk
+title: The Morning Mortgage
+bodyClass: tmm
+seoTitle: "The Morning Mortgage | Weekly Massachusetts & Boston Mortgage Rates and Housing News"
+description: "The Morning Mortgage is Ryan Cullen's free weekly read on Massachusetts and Boston mortgage rates and housing. New issues every Tuesday: rates, the MA and Boston market, and a neighborhood of the week."
+permalink: /the-morning-mortgage/
+cover: /images/brand/tmm-social.png
+---
+{%- set latest = collections.issues[0] %}
+<div class="tmm-page">
+  <section class="tmm-hub-head">
+    <div class="wrap">
+      <img class="tmm-hub-logo" src="/images/brand/tmm-logo.png" alt="The Morning Mortgage" eleventy:ignore>
+      <p class="tmm-hub-dek">A clear, honest weekly read on Massachusetts and Boston housing and mortgage rates. New issues every Tuesday morning.</p>
+      <div class="tmm-hub-actions">
+        <a class="tmm-btn" href="{{ site.newsletter_url }}" rel="noopener">Subscribe free</a>
+        {%- if latest %}<a class="tmm-btn tmm-btn-ghost" href="{{ latest.url }}">Read the latest issue</a>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="tmm-hub-list">
+    <div class="wrap">
+      {%- if latest %}
+      <a class="tmm-latest" href="{{ latest.url }}">
+        <div class="tmm-latest-top"><span>Latest issue</span><time datetime="{{ latest.date | isoDate }}">{{ latest.date | longDate }}</time></div>
+        <h2>{{ latest.data.title }}</h2>
+        <p>{{ latest.data.summary }}</p>
+        {%- set rate = latest.data.sections[0].stats %}
+        {%- if rate and rate.length %}
+        <dl class="tmm-stats tmm-stats-cards">{% for st in rate %}<div><dt>{{ st.label }}</dt><dd>{{ st.value }}</dd></div>{% endfor %}</dl>
+        {%- endif %}
+        <span class="tmm-readmore">Read the issue →</span>
+      </a>
+      {%- endif %}
+
+      {%- if collections.issues.length > 1 %}
+      <h2 class="tmm-h">Past issues</h2>
+      <ul class="tmm-archive">
+        {%- for i in collections.issues %}{% if not loop.first %}<li><a href="{{ i.url }}"><time>{{ i.date | readableDate }}</time><span>{{ i.data.title }}</span></a></li>{% endif %}{% endfor %}
+      </ul>
+      {%- endif %}
+
+      {%- set news = collections.posts | byCategory(["Mortgage news", "Market update"]) %}
+      {%- if news.length %}
+      <h2 class="tmm-h">Mortgage explainers</h2>
+      <ul class="tmm-archive">
+        {%- for post in news %}<li><a href="{{ post.url }}"><time>{{ post.date | readableDate }}</time><span>{{ post.data.title }}</span></a></li>{% endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+  </section>
+
+  <section class="tmm-hub-about">
+    <div class="wrap tmm-hub-cols">
+      <div><h3>Rates, explained</h3><p>Where mortgage rates are heading, what's driving them, and what it means for your monthly payment.</p></div>
+      <div><h3>The local market</h3><p>Massachusetts and Boston prices, inventory, and competition, with sources and honest ranges.</p></div>
+      <div><h3>Neighborhood of the week</h3><p>A close look at one Greater Boston neighborhood: who it suits, how it's priced, and how it's moving.</p></div>
+    </div>
+  </section>
+</div>

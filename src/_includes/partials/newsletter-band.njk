@@ -1,6 +1,6 @@
 <section class="section tint" id="newsletter">
   <div class="wrap nl">
-    <img src="/images/brand/morning-mortgage.jpg" alt="{{ site.newsletter_name }} logo" width="200" height="200" eleventy:ignore>
+    <img src="/images/brand/tmm-icon.jpg" alt="{{ site.newsletter_name }} logo" width="200" height="200" eleventy:ignore>
     <div>
       <h2>{{ site.newsletter_name }}</h2>
       <p class="lede">{{ site.newsletter_blurb }} Free, and you can unsubscribe anytime.</p>
@@ -9,6 +9,7 @@
       {%- else %}
       <div class="actions">
         <a class="btn" href="{{ site.newsletter_url }}" target="_blank" rel="noopener">Subscribe free</a>
+        {%- if collections.issues.length %}<a class="btn btn-ghost" href="{{ collections.issues[0].url }}">Read the latest issue</a>{% endif %}
         {%- if site.linkedin_newsletter_url %}<a class="btn btn-ghost" href="{{ site.linkedin_newsletter_url }}" target="_blank" rel="noopener">Read it on LinkedIn</a>{% endif %}
       </div>
       {%- endif %}
