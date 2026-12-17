@@ -1,7 +1,7 @@
-<a class="card" href="{{ item.url }}" data-status="{{ item.data.status }}">
+<a class="card" href="{{ item.url }}" data-status="{{ item.data.status }}" data-area="{{ item.data.neighborhood }}" data-beds="{{ '0' if item.data.beds === 0 else ('3' if item.data.beds >= 3 else (item.data.beds | int)) }}" data-price="{{ item.data.price | replace('$','') | replace(',','') | replace('/mo','') }}">
   <div class="card-media">
     {%- if item.data.cover %}
-    <img src="{{ item.data.cover }}" alt="{{ item.data.title }}" sizes="(max-width: 620px) 100vw, (max-width: 960px) 50vw, 380px">
+    <img{% if item.data.cover.startsWith('http') %} eleventy:ignore loading="lazy"{% endif %} src="{{ item.data.cover }}" alt="{{ item.data.title }}" sizes="(max-width: 620px) 100vw, (max-width: 960px) 50vw, 380px">
     {%- else %}
     <div class="card-ph"><img src="/images/brand/logo-stacked-light.png" alt="" eleventy:ignore></div>
     {%- endif %}
@@ -9,6 +9,7 @@
   </div>
   <div class="card-body">
     {%- if item.data.price %}<p class="price">{{ item.data.price }}</p>{% endif %}
+    {%- if item.data.available %}<p class="avail">Available {{ item.data.available }}</p>{% endif %}
     <h3>{{ item.data.title }}</h3>
     <p class="where">{{ [item.data.neighborhood, item.data.city] | select | join(", ") }}</p>
     <p class="facts">

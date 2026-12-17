@@ -17,7 +17,7 @@ layout: base.njk
     {%- if photos.length %}
     <div class="gallery{% if photos.length >= 3 %} gallery-mosaic{% endif %}">
       {%- for p in photos | limit(3) %}
-      <figure class="g{{ loop.index }}"><img src="{{ p }}" alt="{{ title }}, photo {{ loop.index }}"{% if loop.first %} loading="eager" fetchpriority="high"{% else %} loading="eager"{% endif %} sizes="(max-width: 960px) 100vw, {{ '760px' if loop.first else '380px' }}"></figure>
+      <figure class="g{{ loop.index }}"><img{% if p.startsWith('http') %} eleventy:ignore{% endif %} src="{{ p }}" alt="{{ title }}, photo {{ loop.index }}"{% if loop.first %} loading="eager" fetchpriority="high"{% else %} loading="eager"{% endif %} sizes="(max-width: 960px) 100vw, {{ '760px' if loop.first else '380px' }}"></figure>
       {%- endfor %}
     </div>
     {%- endif %}
@@ -29,6 +29,7 @@ layout: base.njk
           {%- if baths %}<div><dt>Bathrooms</dt><dd>{{ baths }}</dd></div>{% endif %}
           {%- if sqft %}<div><dt>Square feet</dt><dd>{{ sqft | number }}</dd></div>{% endif %}
           {%- if property_type %}<div><dt>Type</dt><dd>{{ property_type }}</dd></div>{% endif %}
+          {%- if available %}<div><dt>Available</dt><dd>{{ available }}</dd></div>{% endif %}
         </dl>
 
         <div class="prose">{{ content | safe }}</div>
@@ -38,12 +39,19 @@ layout: base.njk
         <ul class="ticks">{% for h in highlights %}<li>{{ h }}</li>{% endfor %}</ul>
         {%- endif %}
 
+        {%- if fees and fees.length %}
+        <h2 class="h-sm">Move-in costs and fees</h2>
+        <ul class="ticks ticks-1">{% for f in fees %}<li>{{ f }}</li>{% endfor %}</ul>
+        {%- endif %}
+
+        {%- if status == "For Rent" %}<p class="muted small">Rent, fees, and availability can change. Last checked {{ (checked_date or listed_date) | readableDate }}. Contact me to confirm before you apply.</p>{% endif %}
+
         {%- if mls_number %}<p class="muted small">MLS #{{ mls_number }}</p>{% endif %}
 
         {%- if photos.length > 3 %}
         <h2 class="h-sm">All photos</h2>
         <div class="photo-stack">
-          {%- for p in photos %}<img src="{{ p }}" alt="{{ title }}, photo {{ loop.index }}">{% endfor %}
+          {%- for p in photos %}<img{% if p.startsWith('http') %} eleventy:ignore{% endif %} src="{{ p }}" alt="{{ title }}, photo {{ loop.index }}" loading="lazy">{% endfor %}
         </div>
         {%- endif %}
       </div>
@@ -53,7 +61,7 @@ layout: base.njk
           <img src="/images/brand/headshot.jpg" alt="" width="56" height="56" sizes="56px">
           <div><strong>{{ site.name }}</strong><br><a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a></div>
         </div>
-        <h2 class="h-sm">Interested in this home?</h2>
+        <h2 class="h-sm">{{ "Want to see this apartment?" if status == "For Rent" else "Interested in this home?" }}</h2>
         {% include "forms/listing-inquiry.njk" %}
       </aside>
     </div>

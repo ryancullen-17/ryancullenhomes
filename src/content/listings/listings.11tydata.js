@@ -34,7 +34,7 @@ export default {
             url,
             description: data.description,
             datePosted: data.listed_date ? new Date(data.listed_date).toISOString().slice(0, 10) : undefined,
-            image: [data.cover, ...(data.gallery || [])].filter(Boolean).map((p) => `${data.site.url}${p}`),
+            image: [data.cover, ...(data.gallery || [])].filter(Boolean).map((p) => (/^https?:/.test(p) ? p : `${data.site.url}${p}`)),
             offers: numericPrice
               ? {
                   "@type": "Offer",
@@ -52,8 +52,8 @@ export default {
               floorSize: data.sqft ? { "@type": "QuantitativeValue", value: data.sqft, unitCode: "FTK" } : undefined,
               address: {
                 "@type": "PostalAddress",
-                streetAddress: data.title,
-                addressLocality: data.neighborhood || "Boston",
+                streetAddress: data.address || data.title,
+                addressLocality: data.locality || data.neighborhood || "Boston",
                 addressRegion: "MA",
                 addressCountry: "US",
               },

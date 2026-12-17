@@ -23,3 +23,30 @@
     cards.forEach(function (c) { c.hidden = !(f === "all" || c.getAttribute("data-status") === f); });
   });
 })();
+
+// Listing filters: neighborhood, bedrooms, type, and price sort
+(function () {
+  var bar = document.querySelector("[data-filterbar]");
+  if (!bar) return;
+  var grid = document.querySelector(".grid-listings");
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
+  var original = cards.slice();
+  var count = bar.querySelector("[data-count]");
+  function apply() {
+    var f = {};
+    bar.querySelectorAll("select[data-key]").forEach(function (s) { f[s.getAttribute("data-key")] = s.value; });
+    var shown = 0;
+    cards.forEach(function (c) {
+      var ok = Object.keys(f).every(function (k) { return !f[k] || c.getAttribute("data-" + k) === f[k]; });
+      c.hidden = !ok; if (ok) shown++;
+    });
+    var dir = bar.querySelector("[data-sort]").value;
+    var list = dir ? cards.slice().sort(function (a, b) {
+      var d = Number(a.getAttribute("data-price")) - Number(b.getAttribute("data-price"));
+      return dir === "asc" ? d : -d;
+    }) : original;
+    list.forEach(function (c) { grid.appendChild(c); });
+    if (count) count.textContent = shown;
+  }
+  bar.addEventListener("change", apply);
+})();

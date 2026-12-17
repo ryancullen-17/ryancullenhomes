@@ -4,18 +4,22 @@ description: "Boston homes for sale and apartments for rent from Ryan Cullen, Bo
 layout: page.njk
 title: Listings
 permalink: /listings/
-intro: Homes I'm currently representing, plus recent sales and rentals.
+intro: Apartments for rent across Boston, Brookline, and Greater Boston, plus homes I'm representing. Ask me about any of them, or tell me what you need and I'll find more.
 ---
 <section class="section">
   <div class="wrap">
     {%- set statuses = collections.listings | pluck("status") | unique %}
     {%- if collections.listings.length %}
-      {%- if statuses.length > 1 %}
-      <div class="filters" data-filters role="group" aria-label="Filter listings">
-        <button type="button" data-filter="all" aria-pressed="true">All</button>
-        {%- for s in statuses %}<button type="button" data-filter="{{ s }}" aria-pressed="false">{{ s }}</button>{% endfor %}
+      {%- set areas = collections.listings | pluck("neighborhood") | unique | sort %}
+      <div class="filterbar" data-filterbar>
+        {%- if statuses.length > 1 %}
+        <label>Type<select data-key="status"><option value="">All</option>{% for s in statuses %}<option>{{ s }}</option>{% endfor %}</select></label>
+        {%- endif %}
+        <label>Neighborhood<select data-key="area"><option value="">All neighborhoods</option>{% for a in areas %}<option>{{ a }}</option>{% endfor %}</select></label>
+        <label>Bedrooms<select data-key="beds"><option value="">Any</option><option value="0">Studio</option><option value="1">1 bed</option><option value="2">2 beds</option><option value="3">3+ beds</option></select></label>
+        <label>Sort<select data-sort><option value="">Featured</option><option value="asc">Price: low to high</option><option value="desc">Price: high to low</option></select></label>
+        <p class="filter-count" aria-live="polite"><span data-count>{{ collections.listings.length }}</span> listings</p>
       </div>
-      {%- endif %}
       <div class="grid-listings">
         {%- for item in collections.listings %}{% include "partials/listing-card.njk" %}{% endfor %}
       </div>

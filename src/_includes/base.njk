@@ -35,7 +35,7 @@
 
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="/"><img src="/images/brand/logo-horizontal.png" alt="Ryan Cullen Homes" width="198" height="44" eleventy:ignore></a>
+    <a class="brand" href="/" aria-label="Ryan Cullen Homes, home"><img class="brand-mark" src="/images/brand/rc-mark.png" alt="" eleventy:ignore><span class="brand-text"><span class="brand-name">Ryan Cullen</span><span class="brand-sub">Homes</span></span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" class="nav" aria-label="Main">
       {%- for item in nav %}
@@ -54,7 +54,7 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <img class="footer-logo" src="/images/brand/logo-horizontal-light.png" alt="Ryan Cullen Homes" width="198" height="44" eleventy:ignore>
+      <a class="brand brand-light footer-logo" href="/" aria-label="Ryan Cullen Homes, home"><img class="brand-mark" src="/images/brand/rc-mark-light.png" alt="" eleventy:ignore><span class="brand-text"><span class="brand-name">Ryan Cullen</span><span class="brand-sub">Homes</span></span></a>
       <p>{{ site.name }}, Real Estate Salesperson<br>MA License #{{ site.license }}</p>
       <p>Affiliated with {{ site.brokerage_name }}<br>{{ site.brokerage_address }}<br><a href="tel:{{ site.brokerage_phone | tel }}">{{ site.brokerage_phone }}</a></p>
     </div>
