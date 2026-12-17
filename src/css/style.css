@@ -791,3 +791,4 @@ strong, b { font-weight: 700; }
 .rev-cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 40px 0 0; }
 @media (max-width: 960px) { .reviews { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 620px) { .reviews { grid-template-columns: 1fr; } .review { padding: 22px; } }
+.tmm-hub-h1 { margin: 0; line-height: 0; }

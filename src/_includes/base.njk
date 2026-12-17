@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{%- set pageTitle = seoTitle or ((title + " | " + site.brand) if title else site.title) -%}
-{%- set desc = description or summary or site.description -%}
+{%- set pageTitle = (seoTitle or ((title + " | " + site.brand) if title else site.title)) | seoTitle -%}
+{%- set desc = (description or summary or site.description) | seoDesc -%}
 {%- set ogImage = cover or "/images/brand/og-image.png" -%}
 <title>{{ pageTitle }}</title>
 <meta name="description" content="{{ desc }}">

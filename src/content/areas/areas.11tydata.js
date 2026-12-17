@@ -2,7 +2,7 @@ export default {
   layout: "area.njk",
   eleventyComputed: {
     permalink: (data) => (data.published === false ? false : `/areas/${data.page.fileSlug}/`),
-    seoTitle: (data) => `${data.title} Real Estate Agent | Homes for Sale & Rent in ${data.title}, MA | Ryan Cullen Homes`,
+    seoTitle: (data) => `${data.title} Real Estate: Homes & Apartments | Ryan Cullen`,
     description: (data) =>
       data.summary || `Buying, selling, or renting in ${data.title}, MA? Ryan Cullen, Boston real estate agent with East Coast Realty, can help.`,
     pageSchema: (data) =>

@@ -56,6 +56,18 @@ export default function (eleventyConfig) {
       .filter((p) => p.data.published !== false)
       .sort((a, b) => b.date - a.date)
   );
+  // Search-friendly lengths: drop trailing " | ..." parts of long titles, and trim descriptions on a word boundary.
+  eleventyConfig.addFilter("seoTitle", (t, max = 62) => {
+    let parts = String(t || "").split(" | ");
+    while (parts.join(" | ").length > max && parts.length > 1) parts.pop();
+    return parts.join(" | ");
+  });
+  eleventyConfig.addFilter("seoDesc", (d, max = 158) => {
+    d = String(d || "").replace(/\s+/g, " ").trim();
+    if (d.length <= max) return d;
+    const cut = d.slice(0, max - 1);
+    return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:.\s-]+$/, "") + "…";
+  });
   eleventyConfig.addFilter("longDate", (d) =>
     new Date(d).toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
   );
