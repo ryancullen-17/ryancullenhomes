@@ -50,3 +50,24 @@
   }
   bar.addEventListener("change", apply);
 })();
+
+// Resources drop-down
+(function () {
+  var groups = Array.prototype.slice.call(document.querySelectorAll(".nav-group"));
+  if (!groups.length) return;
+  function closeAll(except) {
+    groups.forEach(function (g) { if (g !== except) { g.classList.remove("open"); g.querySelector(".nav-drop").setAttribute("aria-expanded", "false"); } });
+  }
+  groups.forEach(function (g) {
+    var b = g.querySelector(".nav-drop");
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = !g.classList.contains("open");
+      closeAll(g);
+      g.classList.toggle("open", open);
+      b.setAttribute("aria-expanded", String(open));
+    });
+  });
+  document.addEventListener("click", function (e) { if (!e.target.closest(".nav-group")) closeAll(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
+})();

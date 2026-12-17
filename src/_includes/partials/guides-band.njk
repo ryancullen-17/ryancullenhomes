@@ -1,0 +1,10 @@
+<section class="section" id="guides">
+  <div class="wrap">
+    <div class="row-head"><div><h2>Free {{ "buyer" if guideGroup == "Buying" else "seller" }} guides</h2></div><a class="link" href="/guides/">All guides</a></div>
+    <div class="guide-mini">
+      {%- for g in guides %}{% if g.group == guideGroup %}
+      <a href="{{ g.file }}" target="_blank" rel="noopener"><img src="{{ g.cover }}" alt="" loading="lazy" sizes="90px"><span><b>{{ g.title }}</b><small>PDF · {{ g.pages }} pages</small></span></a>
+      {%- endif %}{% endfor %}
+    </div>
+  </div>
+</section>

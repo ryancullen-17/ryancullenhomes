@@ -1,9 +1,42 @@
 [
-  { "label": "Listings", "url": "/listings/" },
-  { "label": "Buy", "url": "/buy/" },
-  { "label": "Sell", "url": "/sell/" },
-  { "label": "Rent vs. Buy", "url": "/rent-vs-buy-calculator/" },
-  { "label": "Blog", "url": "/blog/" },
-  { "label": "The Morning Mortgage", "url": "/the-morning-mortgage/" },
-  { "label": "About", "url": "/about/" }
+  {
+    "label": "Listings",
+    "url": "/listings/"
+  },
+  {
+    "label": "Buy",
+    "url": "/buy/"
+  },
+  {
+    "label": "Sell",
+    "url": "/sell/"
+  },
+  {
+    "label": "Rent vs. Buy",
+    "url": "/rent-vs-buy-calculator/"
+  },
+  {
+    "label": "Resources",
+    "url": "/guides/",
+    "children": [
+      {
+        "label": "Guides",
+        "url": "/guides/",
+        "note": "Free buyer and seller guides"
+      },
+      {
+        "label": "Blog",
+        "url": "/blog/",
+        "note": "Advice on renting, buying, and selling"
+      }
+    ]
+  },
+  {
+    "label": "The Morning Mortgage",
+    "url": "/the-morning-mortgage/"
+  },
+  {
+    "label": "About",
+    "url": "/about/"
+  }
 ]

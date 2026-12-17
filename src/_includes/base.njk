@@ -43,7 +43,19 @@
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" class="nav" aria-label="Main">
       {%- for item in nav %}
+      {%- if item.children %}
+      {%- set groupActive = false %}{% for c in item.children %}{% if page.url and page.url.startsWith(c.url) %}{% set groupActive = true %}{% endif %}{% endfor %}
+      <div class="nav-group{% if groupActive %} is-active{% endif %}">
+        <button class="nav-drop" type="button" aria-expanded="false" aria-controls="sub-{{ loop.index }}">{{ item.label }}<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></button>
+        <div class="nav-sub" id="sub-{{ loop.index }}">
+          {%- for c in item.children %}
+          <a href="{{ c.url }}"{% if page.url and page.url.startsWith(c.url) %} aria-current="page"{% endif %}><b>{{ c.label }}</b>{% if c.note %}<span>{{ c.note }}</span>{% endif %}</a>
+          {%- endfor %}
+        </div>
+      </div>
+      {%- else %}
       <a href="{{ item.url }}"{% if page.url and page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {%- endif %}
       {%- endfor %}
       <a class="nav-phone" href="tel:{{ site.phone | tel }}">{{ site.phone }}</a>
       <a class="btn btn-sm" href="/contact/">Let's talk</a>
@@ -66,7 +78,7 @@
     <div>
       <h2>Explore</h2>
       <ul>
-        {%- for item in nav %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}
+        {%- for item in nav %}{% if item.children %}{% for c in item.children %}<li><a href="{{ c.url }}">{{ c.label }}</a></li>{% endfor %}{% else %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endif %}{% endfor %}
         <li><a href="/contact/">Contact</a></li>
         <li><a href="/boston-real-estate/">Boston real estate</a></li>
         <li><a href="/faq/">FAQ</a></li>

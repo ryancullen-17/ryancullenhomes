@@ -1,0 +1,38 @@
+---
+layout: page.njk
+title: Guides
+heading: Free home buying and selling guides
+seoTitle: "Free Massachusetts Home Buying & Selling Guides (PDF) | Ryan Cullen Homes"
+description: "Free PDF guides for Boston and Massachusetts home buyers and sellers from Ryan Cullen, East Coast Realty: a first-time homebuyer guide, a seller guide and handbook, and Fall 2026 buying and selling market guides."
+permalink: /guides/
+intro: Download any of these free guides for buying or selling in Boston and Greater Boston. Questions about anything in them? Call or text me any time.
+---
+{%- for group in ["Buying", "Selling"] %}
+<section class="section{% if loop.index == 2 %} tint{% endif %}" id="{{ group | lower }}">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ "Buyer guides" if group == "Buying" else "Seller guides" }}</h2></div>
+    <div class="guides">
+      {%- for g in guides %}{% if g.group == group %}
+      <article class="guide-card">
+        <a class="guide-cover" href="{{ g.file }}" target="_blank" rel="noopener" aria-label="Open {{ g.title }} (PDF)"><img src="{{ g.cover }}" alt="Cover of {{ g.title }}" loading="lazy" sizes="(max-width: 620px) 40vw, 200px"></a>
+        <div class="guide-body">
+          <p class="guide-meta">{{ g.group }} · PDF · {{ g.pages }} pages · {{ g.size_mb }} MB</p>
+          <h3>{{ g.title }}</h3>
+          <p>{{ g.description }}</p>
+          <div class="actions"><a class="btn" href="{{ g.file }}" target="_blank" rel="noopener">Open the guide</a><a class="btn btn-ghost" href="{{ g.file }}" download>Download PDF</a></div>
+        </div>
+      </article>
+      {%- endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+{%- endfor %}
+<section class="band">
+  <div class="wrap">
+    <div>
+      <h2>Want to talk it through?</h2>
+      <p>A free 20-minute call about buying or selling. No pressure, no obligation.</p>
+    </div>
+    <a class="btn btn-gold" href="/contact/">Let's talk</a>
+  </div>
+</section>
