@@ -4,7 +4,10 @@ title: "Your lease ends in a few months. Here's how to buy before it does."
 published: true
 date: 2026-12-09
 summary: "A simple timeline for renters who want to move straight from their lease into a home they own, without paying double."
-cover: ""
+cover: "https://images.unsplash.com/photo-1722487631997-cf1e0f92c2c4?ixlib=rb-4.1.0&fm=jpg&q=70&w=1600&auto=format&fit=crop"
+cover_alt: "Hand holding the keys to a new home"
+cover_credit: "Jakub Żerdzicki"
+cover_credit_url: "https://unsplash.com/photos/a-person-holding-a-bunch-of-keys-in-their-hand-Ebj87ehFNNU"
 ---
 The most common worry I hear from renters who want to buy: *"What if my lease ends before I close?"* or the opposite, *"What if I end up paying rent and a mortgage at the same time?"*
 

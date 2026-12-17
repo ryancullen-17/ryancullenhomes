@@ -21,7 +21,7 @@ export default {
             datePublished: new Date(data.page.date).toISOString(),
             dateModified: new Date(data.updated || data.page.date).toISOString(),
             articleSection: data.category,
-            image: data.cover ? `${data.site.url}${data.cover}` : `${data.site.url}/images/brand/og-image.png`,
+            image: data.cover ? (/^https?:/.test(data.cover) ? data.cover : `${data.site.url}${data.cover}`) : `${data.site.url}/images/brand/og-image.png`,
             author: { "@id": `${data.site.url}/#ryan` },
             publisher: { "@id": `${data.site.url}/#agent` },
             inLanguage: "en-US",

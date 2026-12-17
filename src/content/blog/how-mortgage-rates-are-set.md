@@ -4,7 +4,10 @@ published: true
 date: 2026-12-16
 category: Mortgage news
 summary: "Why mortgage rates don't simply follow the Fed, what really drives them, and the parts of your rate you can control as a Massachusetts buyer."
-cover: ""
+cover: "https://images.unsplash.com/photo-1728825445493-1a6e89164511?ixlib=rb-4.1.0&fm=jpg&q=70&w=1600&auto=format&fit=crop"
+cover_alt: "Calculator, house keys, and a small house model on a table"
+cover_credit: "Jakub Żerdzicki"
+cover_credit_url: "https://unsplash.com/photos/a-calculator-keychain-and-house-model-on-a-table-R2mMFDpe1eM"
 ---
 Every week someone asks me some version of: *"The Fed cut rates, so why didn't mortgage rates drop?"* It's a fair question, and the answer explains a lot about how home loans are priced.
 

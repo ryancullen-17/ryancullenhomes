@@ -4,7 +4,10 @@ title: "Renting vs. buying in Boston: how to run your own numbers"
 published: true
 date: 2026-12-16
 summary: "Comparing rent to a mortgage payment isn't the whole picture. Here's how I help renters compare the real monthly cost of owning."
-cover: ""
+cover: "https://images.unsplash.com/photo-1708311847367-111add28ef29?ixlib=rb-4.1.0&fm=jpg&q=70&w=1600&auto=format&fit=crop"
+cover_alt: "Brick apartment building in Cambridge, Massachusetts"
+cover_credit: "Andrea Lacasse"
+cover_credit_url: "https://unsplash.com/photos/a-tall-brick-building-with-lots-of-windows-ja2JVgvYiH8"
 ---
 One question comes up in almost every conversation I have with renters: *"Would I be better off buying?"*
 

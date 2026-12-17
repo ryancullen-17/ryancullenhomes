@@ -4,7 +4,10 @@ published: true
 date: 2026-12-15
 category: Buying
 summary: "A plain-English map of the main first-time buyer programs in Massachusetts and Boston: MassHousing, the ONE Mortgage, ONE+Boston, and the Boston Home Center."
-cover: ""
+cover: "https://images.unsplash.com/photo-1637092856722-dde87f5831c6?ixlib=rb-4.1.0&fm=jpg&q=70&w=1600&auto=format&fit=crop"
+cover_alt: "Boston skyline at sunset in the fall"
+cover_credit: "Nicole Keller"
+cover_credit_url: "https://unsplash.com/photos/3DfxSL5nYio"
 ---
 If you're renting in Boston and wondering whether you can afford to buy, start by looking at the state and city programs built for first-time buyers. Many renters I work with don't realize they qualify.
 

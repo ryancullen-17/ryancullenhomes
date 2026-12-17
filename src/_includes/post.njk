@@ -9,7 +9,7 @@ ogType: article
       <h1>{{ title }}</h1>
       <p class="byline">{% if category %}{{ category }} · {% endif %}By <a href="/about/" rel="author">{{ site.name }}</a>, Boston real estate agent · <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time></p>
     </header>
-    {%- if cover %}<figure class="post-cover"><img src="{{ cover }}" alt="" loading="eager" sizes="(max-width: 960px) 100vw, 960px"></figure>{% endif %}
+    {%- if cover %}<figure class="post-cover"><img src="{{ cover }}" alt="{{ cover_alt }}" loading="eager" fetchpriority="high" sizes="(max-width: 960px) 100vw, 1000px">{% if cover_credit %}<figcaption>Photo: {% if cover_credit_url %}<a href="{{ cover_credit_url }}" rel="noopener">{{ cover_credit }}</a>{% else %}{{ cover_credit }}{% endif %} on Unsplash</figcaption>{% endif %}</figure>{% endif %}
     <div class="prose post-body">{{ content | safe }}</div>
     <aside class="post-cta">
       <div>

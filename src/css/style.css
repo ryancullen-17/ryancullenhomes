@@ -440,3 +440,14 @@ h1, h2, h3, .price, .stats b, .spec dd, .contact-lines a, .steps li::before,
 
 .calc-jump { margin: 8px 0 16px; }
 @media (min-width: 961px) { .calc-jump { display: none; } }
+
+.post-cover figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.post-cover figcaption a { color: inherit; }
+/* RentWise section */
+.rw { display: grid; grid-template-columns: 160px 1fr; gap: 48px; align-items: start; }
+.rw-logo { width: 160px; height: 160px; }
+.rw .kicker-role { font-weight: 600; color: var(--gold-ink); margin: 0 0 8px; font-size: 17px; }
+.rw h2 { margin-bottom: 16px; }
+.rw p { max-width: 62ch; }
+.rw-links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 20px; }
+@media (max-width: 620px) { .rw { grid-template-columns: 1fr; gap: 24px; } .rw-logo { width: 120px; height: 120px; } }

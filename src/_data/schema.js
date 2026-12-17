@@ -76,7 +76,20 @@ export default {
         url: `${site.url}/about/`,
         email: site.email,
         telephone: site.phone,
-        worksFor: { "@id": agentId },
+        worksFor: [
+          { "@id": agentId },
+          {
+            "@type": "Organization",
+            name: "RentWise Boston",
+            url: "https://rentwiseboston.com",
+            description: "Boston apartment rental platform and a subsidiary of East Coast Realty.",
+            parentOrganization: { "@type": "RealEstateAgent", name: site.brokerage_name },
+          },
+        ],
+        hasOccupation: [
+          { "@type": "Occupation", name: "Real Estate Salesperson", occupationLocation: { "@type": "City", name: "Boston" } },
+          { "@type": "Occupation", name: "Director of Platform Sales, RentWise Boston" },
+        ],
         alumniOf: { "@type": "CollegeOrUniversity", name: "University of Massachusetts Amherst" },
         hasCredential: {
           "@type": "EducationalOccupationalCredential",

@@ -80,7 +80,10 @@ collections:
         default: "Buying"
         hint: "Mortgage news and Market update posts also appear on the Mortgage News page."
       - { label: Summary, name: summary, widget: text, hint: "One or two sentences. Shows on the blog page and in Google results." }
-      - { label: "Cover image", name: cover, widget: image, required: false, choose_url: false }
+      - { label: "Cover image", name: cover, widget: image, required: false, choose_url: true, hint: "Upload a photo, or paste an image link from a free site like Unsplash." }
+      - { label: "Cover image description (for accessibility and Google)", name: cover_alt, widget: string, required: false }
+      - { label: "Photo credit (photographer name)", name: cover_credit, widget: string, required: false }
+      - { label: "Photo credit link", name: cover_credit_url, widget: string, required: false }
       - { label: Post, name: body, widget: markdown }
 
   - name: areas

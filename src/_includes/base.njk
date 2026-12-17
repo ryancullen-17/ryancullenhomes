@@ -14,7 +14,7 @@
 <meta property="og:title" content="{{ pageTitle }}">
 <meta property="og:description" content="{{ desc }}">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-<meta property="og:image" content="{{ site.url }}{{ ogImage }}">
+<meta property="og:image" content="{{ ogImage if ogImage.startsWith('http') else site.url + ogImage }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/images/brand/favicon.png">
 <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
