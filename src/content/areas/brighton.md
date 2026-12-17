@@ -1,0 +1,37 @@
+---
+title: "Brighton"
+published: true
+summary: "A large, varied neighborhood on Boston's western edge with Green Line access, Boston Landing commuter rail, and some of the city's more attainable condos and multi-family homes."
+highlights:
+  - "Green Line B branch along Commonwealth Avenue"
+  - "Commuter rail at Boston Landing"
+  - "Chestnut Hill Reservoir and Rogers Park"
+  - "Condos, two- and three-families, and single-family streets near Oak Square"
+---
+Brighton covers a lot of ground: Commonwealth Avenue's apartment buildings, Brighton Center, Cleveland Circle, Oak Square, and quieter side streets of two-families and single-family homes. It's where I've placed a big share of my rental clients, and it's often where they look first when they're ready to buy.
+
+## Housing
+
+Lots of condo buildings along Comm Ave and Chestnut Hill Avenue, plus two- and three-family homes throughout. Single-family homes are more common toward Oak Square and the Newton line. Brighton typically offers more space for the money than neighborhoods closer to downtown.
+
+## Getting around
+
+- **Green Line B branch** along Commonwealth Avenue; the C and D branches are nearby at Cleveland Circle and Reservoir
+- **Commuter rail** at Boston Landing, a short ride to Back Bay and South Station
+- Bus routes 57 and 86, and easy access to the Mass Pike
+
+## Things to know
+
+- Lots of rental buildings, so September 1 lease turnover is a big deal here
+- Some buildings don't rent to undergraduates; check before you apply
+- Parking varies a lot from building to building, so ask early
+
+## Prices
+
+Zillow's typical home value for Brighton was **$664,012** as of August 31, 2026, based on the [Zillow Home Value Index](https://www.zillow.com/brighton-ma/home-values/). That's a smoothed estimate across condos and houses, so individual homes vary a lot by size, condition, parking, and outdoor space. For a real number on a specific home, [ask me for recent comparable sales](/contact/).
+
+## Renting or buying in Brighton
+
+I've placed more than 250 renters across Boston, and I help many of them buy their first home. See [current listings](/listings/), compare costs with the [rent vs. buy calculator](/rent-vs-buy-calculator/), or [tell me what you're looking for](/contact/) and I'll send you matches.
+
+<small>Source: [Zillow Home Value Index for Brighton](https://www.zillow.com/brighton-ma/home-values/), data as of August 31, 2026. Neighborhood details are general information and may change; confirm specifics before you buy or rent.</small>

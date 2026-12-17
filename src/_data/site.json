@@ -28,7 +28,18 @@
       "label": "Calls and texts returned"
     }
   ],
-  "areas": [],
+  "areas": [
+    "South Boston",
+    "North End",
+    "South End",
+    "Brighton",
+    "Allston",
+    "Cambridge",
+    "Beacon Hill",
+    "Back Bay",
+    "Fenway–Kenmore",
+    "Quincy"
+  ],
   "newsletter_name": "The Morning Mortgage",
   "newsletter_url": "https://themorningmortgage.beehiiv.com/",
   "newsletter_blurb": "A short weekly read on Massachusetts housing and mortgage rates, written for people deciding whether and when to buy.",
