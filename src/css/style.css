@@ -481,7 +481,6 @@ strong, b { font-weight: 700; }
 .nav a[aria-current="page"] { box-shadow: inset 0 -2.5px 0 var(--navy); }
 .nav-phone { font-weight: 700 !important; color: var(--navy) !important; }
 .menu-btn { border-radius: 8px; }
-@media (max-width: 1180px) and (min-width: 961px) { .nav-phone { display: none; } }
 
 /* Full-bleed photo hero */
 .hero { position: relative; padding: 0; min-height: min(78vh, 720px); display: flex; align-items: center; background: var(--navy); color: #fff; overflow: hidden; isolation: isolate; }
@@ -587,8 +586,6 @@ strong, b { font-weight: 700; }
 @media (max-width: 620px) { .filterbar label { flex: 1 1 140px; } .filterbar select { min-width: 0; width: 100%; } .filter-count { margin: 0; } }
 .nav a { white-space: nowrap; }
 .nav { gap: 22px; }
-@media (max-width: 1400px) and (min-width: 961px) { .nav-phone { display: none; } }
-@media (max-width: 1120px) and (min-width: 961px) { .nav { gap: 15px; font-size: 14.5px; } .brand-name { font-size: 19px; } .bar { gap: 16px; } }
 /* Social links */
 .social { display: flex; gap: 10px; list-style: none; margin: 20px 0 0; padding: 0; }
 .social li { margin: 0 !important; }
@@ -711,3 +708,29 @@ strong, b { font-weight: 700; }
   .tmm-hub-head { padding: 44px 0 40px; }
   .tmm-hub-dek { font-size: 19px; }
 }
+
+/* Header spacing: wider bar, more breathing room, menu button below 1200px */
+.site-header .wrap { max-width: 1380px; }
+.bar { gap: 64px; height: 84px; }
+.brand { flex-shrink: 0; }
+.nav { gap: 34px; }
+.nav .btn { margin-left: 6px; }
+.nav-phone { display: none; }
+@media (min-width: 1640px) { .nav-phone { display: inline; } }
+@media (max-width: 1440px) and (min-width: 1201px) { .nav { gap: 26px; } .bar { gap: 48px; } }
+@media (max-width: 1200px) {
+  .bar { height: 80px; gap: 24px; }
+  .menu-btn { display: inline-block; }
+  .nav {
+    display: none; position: absolute; left: 0; right: 0; top: 80px;
+    flex-direction: column; align-items: stretch; gap: 0; font-size: 18px;
+    padding: 8px 32px 24px; background: #fff; border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 24px rgba(15,28,46,.08);
+  }
+  .nav.open { display: flex; }
+  .nav a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .nav a[aria-current="page"] { box-shadow: none; color: var(--ink); font-weight: 700; }
+  .nav .nav-phone { display: block; }
+  .nav .btn { margin: 16px 0 0; }
+}
+@media (max-width: 620px) { .bar { height: 72px; } .nav { top: 72px; padding: 8px 16px 20px; } }
