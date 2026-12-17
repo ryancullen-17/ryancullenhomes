@@ -9,7 +9,7 @@ layout: base.njk
       <div>
         {%- if status %}<p class="status-inline{% if status in ['Sold','Rented','Under Agreement'] %} is-closed{% endif %}">{{ status }}</p>{% endif %}
         <h1>{{ title }}</h1>
-        <p class="where">{{ [neighborhood, city] | select | join(", ") }}</p>
+        <p class="where">{{ city if (city and neighborhood and city.startsWith(neighborhood)) else ([neighborhood, city] | select | join(", ")) }}</p>
       </div>
       {%- if price %}<p class="price price-lg">{{ price }}</p>{% endif %}
     </header>

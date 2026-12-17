@@ -11,7 +11,7 @@
     {%- if item.data.price %}<p class="price">{{ item.data.price }}</p>{% endif %}
     {%- if item.data.available %}<p class="avail">Available {{ item.data.available }}</p>{% endif %}
     <h3>{{ item.data.title }}</h3>
-    <p class="where">{{ [item.data.neighborhood, item.data.city] | select | join(", ") }}</p>
+    <p class="where">{{ item.data.city if (item.data.city and item.data.neighborhood and item.data.city.startsWith(item.data.neighborhood)) else ([item.data.neighborhood, item.data.city] | select | join(", ")) }}</p>
     <p class="facts">
       {%- if item.data.beds or item.data.beds === 0 %}<span>{{ "Studio" if item.data.beds === 0 else (item.data.beds + " bd") }}</span>{% endif %}
       {%- if item.data.baths %}<span>{{ item.data.baths }} ba</span>{% endif %}

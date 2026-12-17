@@ -4,7 +4,7 @@ export default {
     // Listings switched off in the editor ("Show on site" unticked) get no page.
     permalink: (data) => (data.published === false ? false : `/listings/${data.page.fileSlug}/`),
     seoTitle: (data) => {
-      const where = [data.neighborhood, data.city].filter(Boolean).join(", ");
+      const where = data.city && data.neighborhood && data.city.startsWith(data.neighborhood) ? data.city : [data.neighborhood, data.city].filter(Boolean).join(", ");
       return `${data.title}${where ? ", " + where : ""} | ${data.status || "Listing"} | Ryan Cullen Homes`;
     },
     description: (data) =>
