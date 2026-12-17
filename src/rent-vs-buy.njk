@@ -1,0 +1,129 @@
+---
+layout: page.njk
+title: Rent vs. buy calculator
+seoTitle: Rent vs. Buy Calculator for Boston & Massachusetts | Ryan Cullen Homes
+description: Free Boston rent vs. buy calculator. Compare your rent to the true monthly cost of owning, see cash needed up front, and find your break-even year.
+heading: Should you keep renting, or buy?
+permalink: /rent-vs-buy-calculator/
+intro: Compare your rent to the true monthly cost of owning in Boston or anywhere in Massachusetts. It takes about two minutes, and your numbers stay on this page unless you choose to send them.
+pageSchema:
+  "@context": "https://schema.org"
+  "@type": "WebApplication"
+  name: "Boston rent vs. buy calculator"
+  url: "https://ryancullenhomes.com/rent-vs-buy-calculator/"
+  applicationCategory: "FinanceApplication"
+  operatingSystem: "Any"
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
+  provider: { "@id": "https://ryancullenhomes.com/#agent" }
+---
+<section class="section calc-section">
+  <div class="wrap calc">
+    <form class="calc-inputs" id="calc" novalidate>
+      <fieldset>
+        <legend>Renting today</legend>
+        <div class="field"><label for="rent">Monthly rent</label><div class="pfx">$<input id="rent" name="rent" inputmode="decimal" value="3000"></div></div>
+        <div class="field"><label for="rentGrowth">Expected rent increase per year</label><div class="sfx"><input id="rentGrowth" inputmode="decimal" value="3">%</div></div>
+      </fieldset>
+      <fieldset>
+        <legend>The home you'd buy</legend>
+        <div class="field"><label for="price">Home price</label><div class="pfx">$<input id="price" inputmode="decimal" value="600000"></div></div>
+        <div class="field"><label for="down">Down payment</label><div class="sfx"><input id="down" inputmode="decimal" value="10">%</div></div>
+        <div class="field"><label for="rate">Mortgage interest rate</label><div class="sfx"><input id="rate" inputmode="decimal" value="6.5">%</div><p class="hint">Example only. Use a quote from your lender.</p></div>
+        <div class="field"><label for="term">Loan length</label>
+          <select id="term"><option value="30" selected>30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></div>
+      </fieldset>
+      <p class="calc-jump"><a class="link" href="#results">Jump to my results</a></p>
+      <fieldset>
+        <legend>Monthly costs of owning</legend>
+        <div class="field"><label for="taxRate">Property tax per year</label><div class="sfx"><input id="taxRate" inputmode="decimal" value="1.0">% of price</div><p class="hint">Rates vary by city and town. Check your town's current rate.</p></div>
+        <div class="field"><label for="insurance">Homeowners insurance per year</label><div class="pfx">$<input id="insurance" inputmode="decimal" value="1200"></div></div>
+        <div class="field"><label for="hoa">Condo or HOA fee per month</label><div class="pfx">$<input id="hoa" inputmode="decimal" value="350"></div><p class="hint">Enter 0 for a single-family home.</p></div>
+        <div class="field"><label for="maint">Maintenance and repairs per year</label><div class="sfx"><input id="maint" inputmode="decimal" value="1">% of price</div></div>
+      </fieldset>
+      <details class="calc-more">
+        <summary>Long-term assumptions</summary>
+        <div class="field"><label for="years">How long you'd stay</label><div class="sfx"><input id="years" inputmode="numeric" value="7">years</div></div>
+        <div class="field"><label for="appreciation">Home value growth per year</label><div class="sfx"><input id="appreciation" inputmode="decimal" value="3">%</div></div>
+        <div class="field"><label for="closing">Buyer closing costs</label><div class="sfx"><input id="closing" inputmode="decimal" value="3">% of price</div></div>
+        <div class="field"><label for="selling">Costs to sell later</label><div class="sfx"><input id="selling" inputmode="decimal" value="6">% of price</div></div>
+        <div class="field"><label for="invest">What your cash could earn if invested instead</label><div class="sfx"><input id="invest" inputmode="decimal" value="4">% / yr</div></div>
+      </details>
+      <p class="hint">All figures are example starting points. Replace them with your own numbers.</p>
+    </form>
+
+    <aside class="calc-results" id="results" aria-live="polite">
+      <h2 class="h-sm">Your monthly comparison</h2>
+      <div class="vs">
+        <div><span>Rent</span><b id="outRent">$0</b></div>
+        <div><span>Owning</span><b id="outOwn">$0</b></div>
+      </div>
+      <p class="verdict" id="outVerdict"></p>
+      <dl class="breakdown">
+        <div><dt>Principal and interest</dt><dd id="bPI"></dd></div>
+        <div><dt>Property tax</dt><dd id="bTax"></dd></div>
+        <div><dt>Insurance</dt><dd id="bIns"></dd></div>
+        <div><dt>Condo or HOA fee</dt><dd id="bHoa"></dd></div>
+        <div id="rowPmi"><dt>Mortgage insurance (est.)</dt><dd id="bPmi"></dd></div>
+        <div><dt>Maintenance</dt><dd id="bMaint"></dd></div>
+      </dl>
+      <p class="cash">Cash needed to buy: <b id="outCash"></b><br><span class="hint">Down payment plus estimated closing costs.</span></p>
+
+      <div class="gate" id="gate">
+        <h3>See your long-term picture</h3>
+        <p>Get your break-even year, the equity you'd build, and a year-by-year comparison of renting vs. buying.</p>
+        <form class="form" name="rent-vs-buy" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field" id="gateForm">
+          <input type="hidden" name="form-name" value="rent-vs-buy">
+          <input type="hidden" name="calculator_summary" id="summaryField" value="">
+          <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+          <div class="full"><label for="g-name">First name</label><input id="g-name" name="name" autocomplete="given-name" required></div>
+          <div class="full"><label for="g-email">Email</label><input id="g-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="full"><label for="g-when">When might you buy?</label>
+            <select id="g-when" name="timeline"><option>Within 6 months</option><option>6 to 12 months</option><option>1 to 2 years</option><option>Just exploring</option></select></div>
+          <div class="full check"><label><input type="checkbox" name="newsletter" value="yes" checked> Also send me The Morning Mortgage, a free weekly rates update</label></div>
+          <div class="full"><button class="btn" type="submit">Show my full results</button></div>
+          <p class="note full">Your numbers are sent to Ryan Cullen so he can follow up with a personalized version. No spam, and you can opt out anytime.</p>
+        </form>
+      </div>
+      <p class="note form-error" id="gateError" hidden>Something went wrong sending your details, but your results are below. You can also call or text {{ site.phone }}.</p>
+
+      <div class="unlocked" id="unlocked" hidden>
+        <h3>Over <span class="yrs"></span> years</h3>
+        <div class="vs">
+          <div><span>Total cost of renting</span><b id="outRentTotal"></b></div>
+          <div><span>Net cost of owning</span><b id="outOwnTotal"></b></div>
+        </div>
+        <p class="verdict" id="outLongVerdict"></p>
+        <p>Equity if you sold after <span class="yrs"></span> years: <b id="outEquity"></b></p>
+        <p>Break-even: <b id="outBreakeven"></b></p>
+        <div class="table-wrap">
+          <table class="yeartable">
+            <thead><tr><th scope="col">Year</th><th scope="col">Renting, total</th><th scope="col">Owning, net</th><th scope="col">Ahead</th></tr></thead>
+            <tbody id="yearRows"></tbody>
+          </table>
+        </div>
+        <a class="btn" href="/contact/">Talk through my numbers with Ryan</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap split">
+    <div class="prose">
+      <h2>How this calculator works</h2>
+      <p><strong>Monthly cost of owning</strong> adds principal and interest, property tax, homeowners insurance, condo or HOA fees, maintenance, and an estimate of mortgage insurance when you put down less than 20%.</p>
+      <p><strong>Net cost of owning</strong> over time counts everything you'd pay, including your down payment and closing costs, plus what that cash could have earned if invested. It then subtracts what you'd walk away with if you sold, after selling costs and paying off the loan.</p>
+      <p><strong>It leaves some things out</strong>, such as possible tax deductions and changes in insurance, taxes, and fees over time. Treat the result as a starting point, not financial advice.</p>
+    </div>
+    <div class="prose">
+      <h2>Next steps</h2>
+      <ul>
+        <li>Read <a href="/blog/renting-vs-buying-in-boston-run-your-own-numbers/">renting vs. buying in Boston</a></li>
+        <li>See <a href="/blog/massachusetts-first-time-homebuyer-programs/">Massachusetts first-time buyer programs</a></li>
+        <li>Learn <a href="/blog/how-mortgage-rates-are-set/">how mortgage rates are set</a></li>
+        <li><a href="/contact/">Get a real quote</a>. I'll connect you with lenders I trust.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<script src="/js/rent-vs-buy.js" defer></script>

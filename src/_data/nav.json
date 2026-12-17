@@ -2,6 +2,7 @@
   { "label": "Listings", "url": "/listings/" },
   { "label": "Buy", "url": "/buy/" },
   { "label": "Sell", "url": "/sell/" },
+  { "label": "Rent vs. Buy", "url": "/rent-vs-buy-calculator/" },
   { "label": "Blog", "url": "/blog/" },
   { "label": "Mortgage News", "url": "/mortgage-news/" },
   { "label": "About", "url": "/about/" }

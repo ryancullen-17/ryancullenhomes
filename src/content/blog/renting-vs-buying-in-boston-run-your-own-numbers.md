@@ -39,6 +39,10 @@ Buying and selling both cost money, so owning tends to make more sense the longe
 
 A lot of Boston leases turn over around September 1. If you're thinking about buying, start the conversation several months before your lease ends. That gives you time to get pre-approved, tour without pressure, and close before you'd otherwise have to renew.
 
+## Try the calculator
+
+Plug your own numbers into my [rent vs. buy calculator](/rent-vs-buy-calculator/). It compares your rent to the full monthly cost of owning and shows your break-even year.
+
 ## Want me to run it with you?
 
 I'll put your current rent next to a realistic cost of owning in the neighborhoods you like, for free, with no pressure either way. [Start here](/contact/) or call or text me.
