@@ -46,8 +46,40 @@
   "newsletter_embed": "",
   "linkedin_newsletter_url": "",
   "idx_embed": "",
-  "testimonials": [],
+  "testimonials": [
+    {
+      "name": "Hannah G.",
+      "context": "Renter",
+      "quote": "Ryan was fantastic to work with! We really appreciated the time, effort, and attention he put into helping us find a great spot. He was incredibly helpful throughout the process and made finding the right fit so much easier. We would absolutely recommend Ryan to anyone looking for a rental and a realtor who truly takes the time to understand their needs!"
+    },
+    {
+      "name": "Karsyn T.",
+      "context": "Client",
+      "quote": "Ryan is the absolute best! He’s quick to respond, organized and thorough, and always on top of things. He made the entire process feel easy and efficient, and we were lucky to have his help and expertise!"
+    },
+    {
+      "name": "Luke G.",
+      "context": "Renter",
+      "quote": "Ryan Cullen got me my last 2 apartments. Each time, he found great options based on what I told him I needed. He did all the scheduling, showed up on time, made things very easy for me. I’ll certainly be going back to him for my 3rd apartment!!"
+    },
+    {
+      "name": "Jackson B.",
+      "context": "Renter",
+      "quote": "I had very strict requirements of what I needed for a lease and within a day Ryan provided lots of great choices. He is very responsive during the search period and did all of the heavy lifting. He made the entire process go smooth. I will 100% use him in the future!"
+    },
+    {
+      "name": "Ryann S.",
+      "context": "Renter",
+      "quote": "Ryan was great to work with. Came very prepared and organized and helped us find a great place that we’ve been in and loved for years! He was also very responsive, and I have sent several friends and coworkers to him."
+    },
+    {
+      "name": "Lottie M.",
+      "context": "Renter",
+      "quote": "Ryan was a brilliant realtor. He is very prompt and professional and was knowledgeable about the area we were looking to move to. He handled everything we needed for our application as well as communication all with a short turn around time. Ryan is great- I would definitely use consider using him again if I move in the future!"
+    }
+  ],
   "linkedin": "https://www.linkedin.com/in/ryanpcullen/",
   "instagram": "https://www.instagram.com/ryancullenhomes/",
-  "facebook": "https://www.facebook.com/ryan.cullen.1088/"
+  "facebook": "https://www.facebook.com/ryan.cullen.1088/",
+  "google_reviews_url": "https://share.google/F6kV7hhq67N50TWw4"
 }

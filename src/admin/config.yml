@@ -193,6 +193,7 @@ collections:
             widget: list
             required: false
             field: { label: Neighborhood, name: area, widget: string }
+          - { label: "Google reviews link", name: google_reviews_url, widget: string, required: false }
           - label: "Client testimonials (only real ones, with permission)"
             name: testimonials
             widget: list

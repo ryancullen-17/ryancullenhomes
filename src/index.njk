@@ -57,9 +57,34 @@ permalink: /
   </div>
 </section>
 
+{%- if site.testimonials.length %}
+<section class="section tint" id="reviews">
+  <div class="wrap">
+    <div class="row-head">
+      <div>
+        <p class="rev-score"><span class="stars" aria-hidden="true">★★★★★</span> Five-star reviews on Google</p>
+        <h2>What clients say</h2>
+      </div>
+      {%- if site.google_reviews_url %}<a class="link" href="{{ site.google_reviews_url }}" target="_blank" rel="noopener">Read all reviews on Google</a>{% endif %}
+    </div>
+    <div class="reviews">
+      {%- for t in site.testimonials %}
+      <figure class="review">
+        <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+        <blockquote>{{ t.quote }}</blockquote>
+        <figcaption><span class="rev-avatar" aria-hidden="true">{{ t.name | first }}</span><span><strong>{{ t.name }}</strong>{% if t.context %}<small>{{ t.context }} · Google review</small>{% endif %}</span></figcaption>
+      </figure>
+      {%- endfor %}
+    </div>
+    {%- if site.google_reviews_url %}<p class="rev-cta"><a class="btn btn-ghost" href="{{ site.google_reviews_url }}" target="_blank" rel="noopener">See all reviews on Google</a><a class="btn" href="/contact/">Work with Ryan</a></p>{% endif %}
+  </div>
+</section>
+{%- endif %}
+
+
 {%- set featured = collections.listings | limit(3) %}
 {%- if featured.length %}
-<section class="section tint" id="listings">
+<section class="section" id="listings">
   <div class="wrap">
     <div class="row-head">
       <div><h2>Featured listings</h2></div>
@@ -72,7 +97,7 @@ permalink: /
 </section>
 {%- endif %}
 
-<section class="section{% if not featured.length %} tint{% endif %}" id="path">
+<section class="section tint" id="path">
   <div class="wrap">
     <div class="section-head">
       <h2>Ready to stop renting?</h2>
@@ -119,18 +144,7 @@ permalink: /
 {% set rwTint = false %}
 {% include "partials/rentwise.njk" %}
 
-{%- if site.testimonials.length %}
-<section class="section" id="reviews">
-  <div class="wrap">
-    <div class="section-head"><h2>What clients say</h2></div>
-    <div class="quotes">
-      {%- for t in site.testimonials %}
-      <figure class="quote"><blockquote>{{ t.quote }}</blockquote><figcaption><strong>{{ t.name }}</strong>{% if t.context %}, {{ t.context }}{% endif %}</figcaption></figure>
-      {%- endfor %}
-    </div>
-  </div>
-</section>
-{%- endif %}
+
 
 <section class="section tint" id="contact">
   <div class="wrap split">

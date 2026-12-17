@@ -19,7 +19,7 @@ function postalAddress(str) {
   };
 }
 
-const sameAs = [site.linkedin, site.instagram, site.facebook].filter(Boolean);
+const sameAs = [site.linkedin, site.instagram, site.facebook, site.google_reviews_url].filter(Boolean);
 const areaServed = [
   { "@type": "City", name: "Boston", containedInPlace: { "@type": "State", name: "Massachusetts" } },
   { "@type": "AdministrativeArea", name: "Greater Boston" },

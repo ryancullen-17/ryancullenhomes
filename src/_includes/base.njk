@@ -89,6 +89,7 @@
       <ul>
         <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
         <li><a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a></li>
+        {%- if site.google_reviews_url %}<li><a href="{{ site.google_reviews_url }}" rel="noopener" target="_blank">Google reviews</a></li>{% endif %}
         {%- if site.linkedin %}<li><a href="{{ site.linkedin }}" rel="noopener">LinkedIn</a></li>{% endif %}
         {%- if site.instagram %}<li><a href="{{ site.instagram }}" rel="noopener">Instagram</a></li>{% endif %}
         {%- if site.facebook %}<li><a href="{{ site.facebook }}" rel="noopener">Facebook</a></li>{% endif %}
