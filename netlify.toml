@@ -25,3 +25,9 @@
   from = "/newsletter/*"
   to = "/the-morning-mortgage/"
   status = 301
+
+# The Seller Handbook was removed; send old links to the Guides page
+[[redirects]]
+  from = "/downloads/ryan-cullen-seller-handbook.pdf"
+  to = "/guides/"
+  status = 301
