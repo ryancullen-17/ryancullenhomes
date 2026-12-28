@@ -41,6 +41,6 @@ description: "Studio apartment for rent at 28 L St., Unit 1, South Boston, Bosto
 mls_number: ""
 ygl_id: "203461565"
 listed_date: 2026-12-17
-checked_date: 2026-12-17
+checked_date: 2026-12-28
 ---
 Fully renovated South Boston property in an unbeatable location near restaurants, bars, shops, parks, cafés, and public transportation. Hardwood floors throughout and a granite and stainless steel kitchen with all appliances, including a dishwasher and garbage disposal. Professionally managed building with laundry. Heat and hot water are included, and tandem parking spaces are available for rent.

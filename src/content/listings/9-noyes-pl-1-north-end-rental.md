@@ -38,6 +38,6 @@ description: "5-bed apartment for rent at 9 Noyes Pl., Unit 1, North End, Boston
 mls_number: ""
 ygl_id: "256465419"
 listed_date: 2026-12-17
-checked_date: 2026-12-17
+checked_date: 2026-12-28
 ---
 Located in the historic North End, 9 Noyes Place is surrounded by Italian restaurants, shops, and historic landmarks. Unlike most apartments in the area, the building is tucked away on a private alley, which makes it a quieter place to live. Bova's Bakery and Monica's Mercato are around the corner, and Haymarket and North Station are a short walk away.

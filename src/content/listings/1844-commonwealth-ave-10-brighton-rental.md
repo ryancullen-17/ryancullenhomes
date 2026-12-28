@@ -32,6 +32,6 @@ description: "1-bed apartment for rent at 1844 Commonwealth Ave., Unit 10, Brigh
 mls_number: ""
 ygl_id: "2590114"
 listed_date: 2026-12-17
-checked_date: 2026-12-17
+checked_date: 2026-12-28
 ---
 The Bick building in Cleveland Circle offers generously sized apartments with beautiful hardwood floors. Kitchens and bathrooms have been recently updated, and heat and hot water are included in the rent. Easy access to the B, C, and D lines.

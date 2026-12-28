@@ -34,6 +34,6 @@ description: "2-bed apartment for rent at 1405 Beacon St., Unit 1, Brookline, Br
 mls_number: ""
 ygl_id: "450217257"
 listed_date: 2026-12-17
-checked_date: 2026-12-17
+checked_date: 2026-12-28
 ---
 A classic Brookline apartment building in a prime Coolidge Corner location, surrounded by restaurants, cafés, and shopping. It's right on the Green Line C branch, with easy access to downtown Boston, Boston University, and the Longwood Medical Area. Trader Joe's and the Coolidge Corner Theatre are nearby.

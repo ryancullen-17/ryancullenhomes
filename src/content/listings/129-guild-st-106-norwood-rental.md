@@ -39,6 +39,6 @@ description: "1-bed apartment for rent at 129 Guild St., Unit 106, Norwood, Norw
 mls_number: ""
 ygl_id: "450386640"
 listed_date: 2026-12-17
-checked_date: 2026-12-17
+checked_date: 2026-12-28
 ---
 A 1-bedroom apartment in Norwood with garbage, water included. Contact me for photos, details, and a showing.

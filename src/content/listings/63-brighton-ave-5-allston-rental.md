@@ -32,7 +32,7 @@ description: "1-bed apartment for rent at 63 Brighton Ave., Unit 5, Allston, Bos
 mls_number: ""
 ygl_id: "1644180"
 listed_date: 2026-12-17
-checked_date: 2026-12-17
+checked_date: 2026-12-28
 ---
 Exceptionally well-maintained bow-front townhouse buildings with upgraded common areas and newly renovated apartments. These spacious units have the feel of Back Bay apartments at attractive rents, close to shops and restaurants. Limited parking is available directly behind the building.
 

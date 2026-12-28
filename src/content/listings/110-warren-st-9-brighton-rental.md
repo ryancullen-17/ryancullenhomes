@@ -33,6 +33,6 @@ description: "Studio apartment for rent at 110 Warren St., Unit 9, Brighton, Bos
 mls_number: ""
 ygl_id: "1642772"
 listed_date: 2026-12-17
-checked_date: 2026-12-17
+checked_date: 2026-12-28
 ---
 A charming, completely refurbished brick building with appealing common spaces and roomy units. Heat and hot water are included. The building is a block from the Commonwealth Avenue Green Line stop, in a quiet, attractive setting with easy access to St. Elizabeth's Medical Center.

@@ -49,6 +49,6 @@ description: "1-bed apartment for rent at 289 Walk Hill St., Unit 417, Roslindal
 mls_number: ""
 ygl_id: "448532633"
 listed_date: 2026-12-17
-checked_date: 2026-12-17
+checked_date: 2026-12-28
 ---
 The Rozzie brings modern luxury and neighborhood charm together in one of Roslindale's premier apartment communities. Open-concept layouts, oversized windows, abundant natural light, quartz countertops, stainless steel appliances, custom cabinetry, and central air. Select apartments have private balconies or patios, and the community is pet-friendly.

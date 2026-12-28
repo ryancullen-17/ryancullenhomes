@@ -33,6 +33,6 @@ description: "1-bed apartment for rent at 1401 Beacon St., Unit 108, Brookline, 
 mls_number: ""
 ygl_id: "450267559"
 listed_date: 2026-12-17
-checked_date: 2026-12-17
+checked_date: 2026-12-28
 ---
 The Regent is a well-maintained historic building in the heart of Coolidge Corner. Apartments have large windows, lots of natural light, and a mix of classic details and updated finishes. Select residences feature renovated kitchens and baths, hardwood floors, and high ceilings.

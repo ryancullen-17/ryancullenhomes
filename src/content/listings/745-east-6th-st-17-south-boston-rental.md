@@ -36,6 +36,6 @@ description: "2-bed apartment for rent at 745 East 6th St., Unit 17, South Bosto
 mls_number: ""
 ygl_id: "411836730"
 listed_date: 2026-12-17
-checked_date: 2026-12-17
+checked_date: 2026-12-28
 ---
 Modern apartments in the heart of South Boston, near the beach. Hardwood floors, spacious closets, black fixtures, subway tile in the bathroom, lots of natural light, an open living space and kitchen, and stainless steel appliances including a dishwasher. Some upper-floor apartments have a beach view. The building has laundry on several floors and an elevator, and parking is available for rent.

@@ -3,7 +3,7 @@ title: "23 Garrison Rd., Unit 3F"
 published: true
 featured: false
 status: For Rent
-price: "$4,050/mo"
+price: "$4,000/mo"
 neighborhood: "Washington Square"
 city: "Brookline, MA"
 address: "23 Garrison Rd. #3F"
@@ -27,13 +27,13 @@ highlights:
   - "Pets: Cats Only"
   - "Parking: available to rent, outdoor, 1 space"
 fees:
-  - "First Month Rent: $4,050"
-  - "Last Month Rent: $4,050"
+  - "First Month Rent: $4,000"
+  - "Last Month Rent: $4,000"
   - "Lock & Key Fee: $250"
-description: "2.5-bed apartment for rent at 23 Garrison Rd., Unit 3F, Washington Square, Brookline, MA. $4,050/mo, heat, hot water included. Available March 1, 2027. Contact Ryan Cullen, East Coast Realty."
+description: "2.5-bed apartment for rent at 23 Garrison Rd., Unit 3F, Washington Square, Brookline, MA. $4,000/mo, heat, hot water included. Available March 1, 2027. Contact Ryan Cullen, East Coast Realty."
 mls_number: ""
 ygl_id: "277799534"
 listed_date: 2026-12-17
-checked_date: 2026-12-17
+checked_date: 2026-12-28
 ---
 Washington Square property with spacious apartments, hardwood floors, high ceilings, and plenty of space. Heat and hot water are included, there's laundry on site, and the C Line and great restaurants are close by.

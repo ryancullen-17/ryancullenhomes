@@ -34,6 +34,6 @@ description: "2-bed apartment for rent at 25 Garrison Rd., Unit 3, Brookline, Br
 mls_number: ""
 ygl_id: "263417313"
 listed_date: 2026-12-17
-checked_date: 2026-12-17
+checked_date: 2026-12-28
 ---
 Washington Square property with spacious apartments, hardwood floors, high ceilings, and plenty of space. Heat and hot water are included, there's laundry on site, and the C Line and great restaurants are close by.

@@ -35,6 +35,6 @@ description: "1-bed apartment for rent at 1298 Commonwealth Ave., Unit 12, Allst
 mls_number: ""
 ygl_id: "31379064"
 listed_date: 2026-12-17
-checked_date: 2026-12-17
+checked_date: 2026-12-28
 ---
 Recently renovated brick building at the entrance to Allston's Green District, with appealing common spaces and well-designed units in an elevator building with a fitness center and on-site laundry. The building sits directly on the Green Line, and heat and hot water are included in most units.

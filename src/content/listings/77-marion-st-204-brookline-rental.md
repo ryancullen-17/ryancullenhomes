@@ -33,6 +33,6 @@ description: "1-bed apartment for rent at 77 Marion St., Unit 204, Brookline, Br
 mls_number: ""
 ygl_id: "452799755"
 listed_date: 2026-12-17
-checked_date: 2026-12-17
+checked_date: 2026-12-28
 ---
 Marion Square offers upscale living in a well-maintained elevator building in Coolidge Corner. Apartments have contemporary finishes, modern kitchens with stainless steel appliances, central air conditioning, and in-unit laundry. Select apartments feature hardwood floors and stone countertops.
