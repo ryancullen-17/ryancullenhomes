@@ -34,11 +34,18 @@
     "South End",
     "Brighton",
     "Allston",
+    "Brookline",
+    "Newton",
     "Cambridge",
+    "Somerville",
+    "Jamaica Plain",
+    "Roslindale",
     "Beacon Hill",
     "Back Bay",
     "Fenway–Kenmore",
-    "Quincy"
+    "Quincy",
+    "Malden",
+    "Norwood"
   ],
   "newsletter_name": "The Morning Mortgage",
   "newsletter_url": "https://themorningmortgage.beehiiv.com/",
@@ -66,5 +73,7 @@
   "linkedin": "https://www.linkedin.com/in/ryanpcullen/",
   "instagram": "https://www.instagram.com/ryancullenhomes/",
   "facebook": "https://www.facebook.com/ryan.cullen.1088/",
-  "google_reviews_url": "https://share.google/F6kV7hhq67N50TWw4"
+  "google_reviews_url": "https://share.google/F6kV7hhq67N50TWw4",
+  "ga_id": "",
+  "booking_url": ""
 }

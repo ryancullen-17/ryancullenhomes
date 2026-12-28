@@ -33,6 +33,11 @@
 {%- if pageSchema %}
 <script type="application/ld+json">{{ pageSchema | dump | safe }}</script>
 {%- endif %}
+{%- if site.ga_id %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga_id }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ site.ga_id }}');
+document.addEventListener('submit',function(e){var f=e.target;if(f&&f.getAttribute&&f.getAttribute('name'))gtag('event','generate_lead',{form_name:f.getAttribute('name')});},true);</script>
+{%- endif %}
 </head>
 <body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
 <a class="skip" href="#main">Skip to content</a>
@@ -82,6 +87,7 @@
         <li><a href="/contact/">Contact</a></li>
         <li><a href="/boston-real-estate/">Boston real estate</a></li>
         <li><a href="/faq/">FAQ</a></li>
+        <li><a href="/privacy/">Privacy policy</a></li>
       </ul>
     </div>
     <div>
@@ -97,8 +103,8 @@
     </div>
   </div>
   <div class="wrap legal">
-    <p>Real estate services are provided through {{ site.brokerage_name }}. Equal Housing Opportunity. Listing information is deemed reliable but not guaranteed.</p>
-    <p>&copy; {% year %} {{ site.brand }}</p>
+    <p>Real estate services are provided through {{ site.brokerage_name }}. Equal Housing Opportunity: I am committed to the letter and spirit of federal and Massachusetts fair housing laws, and I don’t discriminate on the basis of race, color, religion, national origin, sex, disability, familial status, or any other class protected under Massachusetts law. Listing information is deemed reliable but not guaranteed.</p>
+    <p>&copy; {% year %} {{ site.brand }} · <a href="/privacy/">Privacy policy</a></p>
   </div>
 </footer>
 <script src="/js/site.js" defer></script>
