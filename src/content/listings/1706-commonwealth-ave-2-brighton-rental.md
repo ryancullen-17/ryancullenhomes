@@ -13,7 +13,7 @@ baths: 1
 sqft: 960
 property_type: Apartment
 available: "Now"
-cover: "https://ygl-photos.s3.us-west-004.backblazeb2.com/|~461dfa9e54b6.jpg"
+cover: "https://ygl-photos.s3.us-west-004.backblazeb2.com/467W461dfa9e54b6.jpg"
 gallery:
   - "https://ygl-photos.s3.us-west-004.backblazeb2.com/467W481ba0bdcf7a.jpg"
   - "https://ygl-photos.s3.us-west-004.backblazeb2.com/467Wf917c0571727.jpg"
@@ -23,8 +23,7 @@ gallery:
   - "https://ygl-photos.s3.us-west-004.backblazeb2.com/467Wc2b37552f44e.jpg"
 highlights:
   - "Heat, hot water, water included"
-  - "0"
-  - "Parking: Cats negotiable, no dogs"
+  - "Pets: Cats negotiable, no dogs"
 description: "3-bed apartment for rent at 1706 Commonwealth Ave., Unit 2, Brighton, Boston, MA. $2,500/mo, heat, hot water, water included. Available now. Contact Ryan Cullen, East Coast Realty."
 mls_number: ""
 ygl_id: "452812075"

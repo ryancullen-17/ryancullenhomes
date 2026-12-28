@@ -23,8 +23,8 @@ gallery:
   - "https://dvvjkgh94f2v6.cloudfront.net/6a24dcf8/73548653/6abf4a82.jpeg"
 highlights:
   - "Washer and dryer in unit"
-  - "Pets: No"
-  - "Parking: available"
+  - "No pets"
+  - "Parking: 2 covered spaces"
 fees:
   - "Security Deposit: $3,600"
   - "First and last month required"

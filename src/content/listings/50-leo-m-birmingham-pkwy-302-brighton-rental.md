@@ -24,7 +24,7 @@ gallery:
 highlights:
   - "Washer and dryer in unit"
   - "Pets: Cats, small dogs (under 25 lbs), small pets"
-  - "Parking: available"
+  - "Parking: 1 garage space included"
 fees:
   - "Security Deposit: $4,050"
   - "Renters insurance required"
