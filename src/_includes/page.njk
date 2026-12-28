@@ -1,10 +1,27 @@
 ---
 layout: base.njk
 ---
+{%- if hero_image %}
+<section class="page-hero">
+  <img class="page-hero-bg" src="{{ hero_image }}" alt="{{ hero_alt }}" loading="eager" fetchpriority="high" sizes="100vw">
+  <div class="wrap page-hero-inner">
+    {%- if hero_kicker %}<p class="hero-tag">{{ hero_kicker }}</p>{% endif %}
+    <h1>{{ heading or title }}</h1>
+    {% if intro %}<p class="page-hero-lede">{{ intro }}</p>{% endif %}
+    {%- if hero_buttons %}
+    <div class="actions">
+      {%- for b in hero_buttons %}<a class="btn {{ 'btn-gold' if loop.first else 'btn-light' }}" href="{{ b.url }}">{{ b.label }}</a>{% endfor %}
+    </div>
+    {%- endif %}
+  </div>
+  {%- if hero_credit %}<p class="page-hero-credit">Photo: <a href="{{ hero_credit_url }}" rel="noopener" target="_blank">{{ hero_credit }}</a> on Unsplash</p>{% endif %}
+</section>
+{%- else %}
 <section class="page-head">
   <div class="wrap">
     <h1>{{ heading or title }}</h1>
     {% if intro %}<p>{{ intro }}</p>{% endif %}
   </div>
 </section>
+{%- endif %}
 {{ content | safe }}

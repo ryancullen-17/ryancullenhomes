@@ -6,6 +6,14 @@ description: Free Boston rent vs. buy calculator. Compare your rent to the true 
 heading: Should you keep renting, or buy?
 permalink: /rent-vs-buy-calculator/
 intro: Compare your rent to the true monthly cost of owning in Boston or anywhere in Massachusetts. It takes about two minutes, and your numbers stay on this page unless you choose to send them.
+hero_kicker: Free calculator
+hero_image: "https://images.unsplash.com/photo-1663430218958-4b85113290a9?ixlib=rb-4.1.0&fm=jpg&q=70&w=2000&auto=format&fit=crop"
+hero_alt: "Brick apartment building behind summer trees on Boylston Street, Boston"
+hero_credit: Brett Wharton
+hero_credit_url: "https://unsplash.com/photos/a-building-with-trees-in-front-of-it-hOaZSk2bZ08"
+hero_buttons:
+  - { label: "Start calculating", url: "#calc" }
+  - { label: "Talk it through with Ryan", url: "/contact/" }
 pageSchema:
   "@context": "https://schema.org"
   "@type": "WebApplication"
@@ -16,6 +24,15 @@ pageSchema:
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
   provider: { "@id": "https://ryancullenhomes.com/#agent" }
 ---
+{%- from "partials/icons.njk" import icon %}
+<section class="stat-band">
+  <div class="wrap stat-grid stat-grid-3">
+    <div>{{ icon("scale") }}<b>Monthly</b><span>rent vs. the full cost of owning</span></div>
+    <div>{{ icon("wallet") }}<b>Up front</b><span>cash needed to buy</span></div>
+    <div>{{ icon("chart") }}<b>Long term</b><span>break-even year and equity</span></div>
+  </div>
+</section>
+
 <section class="section calc-section">
   <div class="wrap calc">
     <form class="calc-inputs" id="calc" novalidate>
@@ -108,21 +125,28 @@ pageSchema:
 </section>
 
 <section class="section tint">
-  <div class="wrap split">
-    <div class="prose">
+  <div class="wrap feature-split">
+    <figure class="feature-photo">
+      <img src="https://images.unsplash.com/photo-1728825445493-1a6e89164511?ixlib=rb-4.1.0&fm=jpg&q=70&w=1400&auto=format&fit=crop" alt="Calculator, house keys, and a small house model on a table" loading="lazy" sizes="(max-width: 960px) 100vw, 520px">
+      <figcaption>Photo: <a href="https://unsplash.com/photos/a-calculator-keychain-and-house-model-on-a-table-R2mMFDpe1eM" rel="noopener" target="_blank">Jakub Żerdzicki</a> on Unsplash</figcaption>
+    </figure>
+    <div class="feature-cards">
       <h2>How this calculator works</h2>
-      <p><strong>Monthly cost of owning</strong> adds principal and interest, property tax, homeowners insurance, condo or HOA fees, maintenance, and an estimate of mortgage insurance when you put down less than 20%.</p>
-      <p><strong>Net cost of owning</strong> over time counts everything you'd pay, including your down payment and closing costs, plus what that cash could have earned if invested. It then subtracts what you'd walk away with if you sold, after selling costs and paying off the loan.</p>
-      <p><strong>It leaves some things out</strong>, such as possible tax deductions and changes in insurance, taxes, and fees over time. Treat the result as a starting point, not financial advice.</p>
+      <div class="mini-card">{{ icon("home") }}<div><h3>Monthly cost of owning</h3><p>Adds principal and interest, property tax, homeowners insurance, condo or HOA fees, maintenance, and an estimate of mortgage insurance when you put down less than 20%.</p></div></div>
+      <div class="mini-card">{{ icon("chart") }}<div><h3>Net cost of owning over time</h3><p>Counts everything you'd pay, including your down payment and closing costs, plus what that cash could have earned if invested. It then subtracts what you'd walk away with if you sold, after selling costs and paying off the loan.</p></div></div>
+      <div class="mini-card">{{ icon("clipboard") }}<div><h3>What it leaves out</h3><p>Possible tax deductions and changes in insurance, taxes, and fees over time. Treat the result as a starting point, not financial advice.</p></div></div>
     </div>
-    <div class="prose">
-      <h2>Next steps</h2>
-      <ul>
-        <li>Read <a href="/blog/renting-vs-buying-in-boston-run-your-own-numbers/">renting vs. buying in Boston</a></li>
-        <li>See <a href="/blog/massachusetts-first-time-homebuyer-programs/">Massachusetts first-time buyer programs</a></li>
-        <li>Learn <a href="/blog/how-mortgage-rates-are-set/">how mortgage rates are set</a></li>
-        <li><a href="/contact/">Get a real quote</a>. I'll connect you with lenders I trust.</li>
-      </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Next steps</h2></div>
+    <div class="link-cards">
+      <a class="link-card" href="/blog/renting-vs-buying-in-boston-run-your-own-numbers/">{{ icon("scale") }}<b>Renting vs. buying in Boston</b><span>Run your own numbers</span></a>
+      <a class="link-card" href="/blog/massachusetts-first-time-homebuyer-programs/">{{ icon("badge") }}<b>First-time buyer programs</b><span>Massachusetts help with down payments</span></a>
+      <a class="link-card" href="/blog/how-mortgage-rates-are-set/">{{ icon("chart") }}<b>How mortgage rates are set</b><span>What moves your rate</span></a>
+      <a class="link-card" href="/contact/">{{ icon("phone") }}<b>Get a real quote</b><span>I'll connect you with lenders I trust</span></a>
     </div>
   </div>
 </section>

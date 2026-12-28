@@ -6,20 +6,58 @@ title: Sell your home
 heading: Sell your home with a plan
 permalink: /sell/
 intro: Pricing backed by data, a home that shows well, and steady communication from listing to closing.
+hero_kicker: Sellers
+hero_image: "https://images.unsplash.com/photo-1565886001118-d86791a57e0d?ixlib=rb-4.1.0&fm=jpg&q=70&w=2000&auto=format&fit=crop"
+hero_alt: "Brick row houses on Mount Vernon Street in Beacon Hill, Boston"
+hero_credit: Shane Guymon
+hero_credit_url: "https://unsplash.com/photos/sDHq9DSpj3I"
+hero_buttons:
+  - { label: "Get my free home value", url: "#valuation" }
+  - { label: "See how I sell", url: "#process" }
 ---
-<section class="section">
+{%- from "partials/icons.njk" import icon %}
+<section class="stat-band">
+  <div class="wrap stat-grid">
+    <div>{{ icon("tag") }}<b>Free</b><span>price opinion, no obligation</span></div>
+    <div>{{ icon("chart") }}<b>Data-backed</b><span>pricing from recent sales</span></div>
+    <div>{{ icon("camera") }}<b>Professional</b><span>listing photos</span></div>
+    <div>{{ icon("clock") }}<b>1 business day</b><span>to hear back from me</span></div>
+  </div>
+</section>
+
+<section class="section" id="process">
   <div class="wrap">
     <div class="section-head">
       <h2>How I sell homes</h2>
       <p>Every sale follows the same clear steps.</p>
     </div>
-    <ol class="steps steps-list">
-      <li><div><h3>Price it with data</h3><p>A detailed look at recent comparable sales and active competition, so your price attracts buyers without leaving money on the table.</p></div></li>
-      <li><div><h3>Prepare to show well</h3><p>A short, practical list of fixes and staging ideas worth doing, and the ones that aren't.</p></div></li>
-      <li><div><h3>Market it properly</h3><p>Professional photos, MLS exposure, and outreach to buyers and agents I'm already working with.</p></div></li>
-      <li><div><h3>Negotiate the best terms</h3><p>Price matters, but so do financing, contingencies, and timing. I'll walk you through every offer.</p></div></li>
-      <li><div><h3>Close on schedule</h3><p>I coordinate inspections, appraisal, and paperwork so nothing slips before closing day.</p></div></li>
+    <ol class="icon-steps icon-steps-5">
+      <li>{{ icon("chart") }}<div><h3>Price it with data</h3><p>A detailed look at recent comparable sales and active competition, so your price attracts buyers without leaving money on the table.</p></div></li>
+      <li>{{ icon("sparkle") }}<div><h3>Prepare to show well</h3><p>A short, practical list of fixes and staging ideas worth doing, and the ones that aren't.</p></div></li>
+      <li>{{ icon("megaphone") }}<div><h3>Market it properly</h3><p>Professional photos, MLS exposure, and outreach to buyers and agents I'm already working with.</p></div></li>
+      <li>{{ icon("scale") }}<div><h3>Negotiate the best terms</h3><p>Price matters, but so do financing, contingencies, and timing. I'll walk you through every offer.</p></div></li>
+      <li>{{ icon("clipboard") }}<div><h3>Close on schedule</h3><p>I coordinate inspections, appraisal, and paperwork so nothing slips before closing day.</p></div></li>
     </ol>
+  </div>
+</section>
+
+<section class="section navy-band">
+  <div class="wrap feature-split feature-split-rev">
+    <div class="feature-cards">
+      <h2>What you get when you list with me</h2>
+      <ul class="check-list">
+        <li>{{ icon("check") }}<span><b>A pricing plan</b> built from recent comparable sales and what's active near you</span></li>
+        <li>{{ icon("check") }}<span><b>A prep list</b> that separates fixes worth doing from ones that aren't</span></li>
+        <li>{{ icon("check") }}<span><b>Professional photos</b> and full MLS exposure</span></li>
+        <li>{{ icon("check") }}<span><b>Outreach</b> to the buyers and agents I'm already working with</span></li>
+        <li>{{ icon("check") }}<span><b>Clear offer reviews</b> covering price, financing, contingencies, and timing</span></li>
+        <li>{{ icon("check") }}<span><b>Landlord experience</b>: three years on the rental side, so I can help you weigh selling against renting it out</span></li>
+      </ul>
+    </div>
+    <figure class="feature-photo">
+      <img src="https://images.unsplash.com/photo-1613937657470-c0a312757c7f?ixlib=rb-4.1.0&fm=jpg&q=70&w=1400&auto=format&fit=crop" alt="Snow-covered street of brick row houses in Beacon Hill, Boston" loading="lazy" sizes="(max-width: 960px) 100vw, 520px">
+      <figcaption>Photo: <a href="https://unsplash.com/photos/snow-covered-road-between-brown-concrete-buildings-during-daytime--dAE0qny3nM" rel="noopener" target="_blank">Andrew Spencer</a> on Unsplash</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -28,7 +66,10 @@ intro: Pricing backed by data, a home that shows well, and steady communication 
     <div>
       <h2>What's your home worth?</h2>
       <p class="lede">Get a free, no-obligation price opinion based on recent sales near you. I'll follow up within one business day.</p>
-      <p class="muted">Owners with tenants: I've spent three years on the rental side, so I can also help you weigh selling against renting it out.</p>
+      <div class="contact-mini">
+        <img src="/images/brand/headshot.jpg" alt="Ryan Cullen" loading="lazy" sizes="72px">
+        <div><b>Ryan Cullen</b><span>East Coast Realty</span><a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a></div>
+      </div>
     </div>
     <div class="form-card">{% include "forms/valuation.njk" %}</div>
   </div>
