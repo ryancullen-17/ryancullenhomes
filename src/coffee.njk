@@ -1,0 +1,146 @@
+---
+layout: base.njk
+title: The Morning Mortgage Coffee Hour
+seoTitle: "The Morning Mortgage Coffee Hour | Ryan Cullen Homes"
+description: "A free Wednesday morning coffee for people who buy, sell, finance, fix and close on homes in Boston. 8:00–9:00 AM. Save a seat."
+permalink: /coffee/
+bodyClass: tmm
+cover: /images/brand/tmm-social.png
+---
+{%- set next = coffee.sessions | upcoming %}
+{%- set nextOpen = null %}{% for s in next %}{% if not nextOpen and s.audience == "Open Coffee" %}{% set nextOpen = s %}{% endif %}{% endfor %}
+<script type="application/ld+json">{{ coffeeSchema | dump | safe }}</script>
+<div class="tmm-page coffee">
+  <section class="cf-hero">
+    <div class="wrap cf-hero-grid">
+      <div class="cf-hero-copy">
+        <img class="cf-logo" src="/images/brand/tmm-logo.png" alt="The Morning Mortgage" eleventy:ignore>
+        <h1>Good coffee. Real numbers. The people who get Boston deals done.</h1>
+        <p class="cf-sub">The Morning Mortgage Coffee Hour is a free, one-hour meetup every Wednesday at 8:00 AM, hosted by Ryan Cullen.</p>
+        <div class="cf-actions">
+          <a class="tmm-btn" href="#rsvp">Save my seat</a>
+          <a class="tmm-btn tmm-btn-ghost" href="#schedule">See the topics</a>
+        </div>
+      </div>
+      <div class="cf-table" aria-hidden="true">
+        <svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="190" fill="#721C1F"/><circle cx="200.0" cy="58.0" r="24" fill="#FBF6EA"/><circle cx="200.0" cy="58.0" r="15" fill="#3A2418"/><circle cx="221.0" cy="65.0" r="5.5" fill="none" stroke="#FBF6EA" stroke-width="3"/><circle cx="300.4" cy="99.6" r="24" fill="#FBF6EA"/><circle cx="300.4" cy="99.6" r="15" fill="#8A5A3C"/><circle cx="321.4" cy="106.6" r="5.5" fill="none" stroke="#FBF6EA" stroke-width="3"/><circle cx="342.0" cy="200.0" r="22" fill="none" stroke="#FBF6EA" stroke-width="2.5" stroke-dasharray="5 6"/><circle cx="300.4" cy="300.4" r="24" fill="#FBF6EA"/><circle cx="300.4" cy="300.4" r="15" fill="#8A5A3C"/><circle cx="321.4" cy="307.4" r="5.5" fill="none" stroke="#FBF6EA" stroke-width="3"/><circle cx="200.0" cy="342.0" r="24" fill="#FBF6EA"/><circle cx="200.0" cy="342.0" r="15" fill="#3A2418"/><circle cx="221.0" cy="349.0" r="5.5" fill="none" stroke="#FBF6EA" stroke-width="3"/><circle cx="99.6" cy="300.4" r="22" fill="none" stroke="#FBF6EA" stroke-width="2.5" stroke-dasharray="5 6"/><circle cx="58.0" cy="200.0" r="24" fill="#FBF6EA"/><circle cx="58.0" cy="200.0" r="15" fill="#3A2418"/><circle cx="79.0" cy="207.0" r="5.5" fill="none" stroke="#FBF6EA" stroke-width="3"/><circle cx="99.6" cy="99.6" r="24" fill="#FBF6EA"/><circle cx="99.6" cy="99.6" r="15" fill="#8A5A3C"/><circle cx="120.6" cy="106.6" r="5.5" fill="none" stroke="#FBF6EA" stroke-width="3"/></svg>
+        <div class="cf-table-text">
+          <b>Wednesdays<br>8–9 AM</b>
+          <span>Starts January 20<br>in Boston. Free.</span>
+          <small>A chair is saved for you</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cf-band">
+    <div class="wrap cf-facts">
+      <div><span>When</span><b>{{ coffee.when }}</b></div>
+      <div><span>Where</span><b>{% if coffee.location_name %}{{ coffee.location_name }}{% if coffee.location_address %}, {{ coffee.location_address }}{% endif %}, Boston{% else %}Boston{% endif %}</b></div>
+      <div><span>Cost</span><b>Free. Buy your own coffee.</b></div>
+      {%- if next.length %}<div><span>Next up</span><b>{{ next[0].label }}</b></div>{% endif %}
+    </div>
+  </section>
+
+  <section class="cf-section">
+    <div class="wrap cf-two">
+      <div>
+        <p class="tmm-tag">What it is</p>
+        <h2>One table. One topic. One hour.</h2>
+        <p>Six to ten people, one table, one topic. We do quick introductions, dig into something useful, and leave time to talk. You are out by 9:00.</p>
+        <p class="cf-rules"><b>The house rules:</b> No pitches. No fee. Buy your own coffee. Everyone is welcome.</p>
+      </div>
+      <div>
+        <p class="tmm-tag">What to expect</p>
+        <ol class="cf-agenda">
+          <li><time>8:00</time><span>Coffee and hellos</span></li>
+          <li><time>8:10</time><span>Introductions: who you are, one thing you need, one thing you can offer</span></li>
+          <li><time>8:25</time><span>One topic, one short talk, open discussion</span></li>
+          <li><time>8:50</time><span>Networking</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="cf-section cf-paper">
+    <div class="wrap">
+      <p class="tmm-tag">Who it is for</p>
+      <h2>Two kinds of mornings</h2>
+      <div class="cf-who">
+        <div class="cf-who-card">
+          <h3>Most weeks: real estate pros</h3>
+          <p>For people who work in real estate: agents, lenders, attorneys, contractors, inspectors, investors and landlords. Useful introductions and local deal talk.</p>
+        </div>
+        <div class="cf-who-card cf-who-open">
+          <h3>Open Coffee: everyone</h3>
+          <p>If you are renting, thinking about buying, or wondering what your place is worth, come ask. Straight answers with no sales pitch.{% if nextOpen %} The next one is <b>{{ nextOpen.label | replace("Wed, ", "Wednesday, ") }}</b>.{% endif %}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cf-section" id="schedule">
+    <div class="wrap">
+      <p class="tmm-tag">The first 8 weeks</p>
+      <h2>Topics</h2>
+      {%- if next.length %}
+      <ul class="cf-schedule">
+        {%- for s in next %}
+        <li class="{% if s.audience == 'Open Coffee' %}is-open{% endif %}">
+          <time datetime="{{ s.date }}T08:00">{{ s.label }}</time>
+          <span class="cf-topic">{{ s.topic }}</span>
+          <span class="cf-aud">{{ "Open to everyone" if s.audience == "Open Coffee" else "Real estate pros" }}</span>
+        </li>
+        {%- endfor %}
+      </ul>
+      {%- else %}
+      <p>New dates are coming soon. <a href="#rsvp">Join the list</a> and I'll send them to you.</p>
+      {%- endif %}
+    </div>
+  </section>
+
+  <section class="cf-section cf-rsvp" id="rsvp">
+    <div class="wrap cf-two">
+      <div>
+        <h2>Save a seat</h2>
+        <p>Seats are limited to about ten, so please RSVP. I'll send the details the day before.</p>
+        <p class="cf-where"><b>Where:</b> {% if coffee.location_name %}{{ coffee.location_name }}{% if coffee.location_address %}, {{ coffee.location_address }}{% endif %}, Boston{% else %}{{ coffee.location_note }}{% endif %}<br><b>When:</b> {{ coffee.when }}, starting January 20, 2027</p>
+        <p class="cf-where">Questions? Text me at <a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a>.</p>
+      </div>
+      <form class="form cf-form" name="coffee-rsvp" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field" data-coffee-form>
+        <input type="hidden" name="form-name" value="coffee-rsvp">
+        <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
+        <div><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" required></div>
+        <div><label for="cf-email">Email</label><input id="cf-email" type="email" name="email" autocomplete="email" required></div>
+        <div><label for="cf-mobile">Mobile <span class="opt">(optional)</span></label><input id="cf-mobile" type="tel" name="mobile" autocomplete="tel"></div>
+        <div><label for="cf-role">What do you do?</label><input id="cf-role" name="role" placeholder="Lender, attorney, renter…" required></div>
+        <div class="full"><label for="cf-date">Which date?</label>
+          <select id="cf-date" name="date" required>
+            {%- for s in next %}<option value="{{ s.label }}: {{ s.topic }}">{{ s.label }}: {{ s.topic }}{% if s.audience == "Open Coffee" %} (Open Coffee){% endif %}</option>{% endfor %}
+            <option value="Keep me posted on future dates">Keep me posted on future dates</option>
+          </select>
+        </div>
+        <label class="check full"><input type="checkbox" name="newsletter" value="yes"> Send me The Morning Mortgage each week</label>
+        <label class="check full"><input type="checkbox" name="text_reminders" value="yes"> Text me event reminders</label>
+        <div class="full"><button class="tmm-btn" type="submit">Save my seat</button></div>
+        <p class="cf-fine full">By sending this, you agree I may contact you about this event. I'll only add you to the newsletter or send texts if you check those boxes.</p>
+      </form>
+      <div class="cf-done" data-coffee-done hidden tabindex="-1">
+        <h3>You are in.</h3>
+        <p>I will send the details the day before. If anything changes, text me at <a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a>.</p>
+        <p class="cf-sign">— Ryan</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cf-host">
+    <div class="wrap cf-host-grid">
+      <img src="/images/brand/headshot.jpg" alt="Ryan Cullen" loading="lazy" sizes="140px">
+      <div>
+        <h2>Your host</h2>
+        <p>Ryan Cullen is a real estate salesperson with East Coast Realty in Boston and writes <a href="/the-morning-mortgage/">The Morning Mortgage</a>, a weekly read on Massachusetts rates and housing. Over the past three years he has helped place more than 250 renters in Boston.</p>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="/js/coffee.js" defer></script>

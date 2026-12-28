@@ -68,6 +68,12 @@ export default function (eleventyConfig) {
     const cut = d.slice(0, max - 1);
     return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:.\s-]+$/, "") + "…";
   });
+  // Coffee Hour sessions that haven't happened yet (checked at build time; the site rebuilds several times a week).
+  eleventyConfig.addFilter("upcoming", (sessions) => {
+    const today = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+    today.setHours(0, 0, 0, 0);
+    return (sessions || []).filter((s) => new Date(s.date + "T12:00:00") >= today);
+  });
   eleventyConfig.addFilter("longDate", (d) =>
     new Date(d).toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
   );

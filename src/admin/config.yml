@@ -100,6 +100,30 @@ collections:
       - { label: "Closing box text", name: cta_body, widget: text, required: false }
       - { label: "Sources & methodology", name: sources, widget: markdown, required: false }
 
+  - name: coffee
+    label: Coffee Hour
+    files:
+      - name: coffee
+        label: "Coffee Hour page (/coffee/)"
+        file: src/_data/coffee.json
+        fields:
+          - { label: "Event name", name: name, widget: string }
+          - { label: "When", name: when, widget: string }
+          - { label: "First date (YYYY-MM-DD)", name: start_date, widget: string }
+          - { label: "Café name", name: location_name, widget: string, required: false, hint: "Leave blank until the café confirms. The page then says the address comes with the RSVP confirmation." }
+          - { label: "Café street address", name: location_address, widget: string, required: false }
+          - { label: "Note shown when no café is set", name: location_note, widget: string }
+          - label: Sessions
+            name: sessions
+            widget: list
+            summary: "{{fields.label}}: {{fields.topic}}"
+            hint: "Past dates drop off the page automatically."
+            fields:
+              - { label: "Date (YYYY-MM-DD)", name: date, widget: string }
+              - { label: "Label (e.g. Wed, Jan 20)", name: label, widget: string }
+              - { label: "Audience", name: audience, widget: select, options: ["Pros", "Open Coffee"] }
+              - { label: "Topic", name: topic, widget: string }
+
   - name: blog
     label: Blog posts
     label_singular: Blog post
