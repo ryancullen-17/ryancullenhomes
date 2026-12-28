@@ -2,7 +2,7 @@
 layout: base.njk
 title: The Morning Mortgage Coffee Hour
 seoTitle: "The Morning Mortgage Coffee Hour | Ryan Cullen Homes"
-description: "A free Wednesday morning coffee for people who buy, sell, finance, fix and close on homes in Boston. 8:00–9:00 AM. Save a seat."
+description: "A free Wednesday coffee at Caffè Nero in South Boston for people who buy, sell, finance, fix and close on homes. 8–9 AM. Coffee and pastries on me."
 permalink: /coffee/
 bodyClass: tmm
 cover: /images/brand/tmm-social.png
@@ -26,7 +26,7 @@ cover: /images/brand/tmm-social.png
         <svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="190" fill="#721C1F"/><circle cx="200.0" cy="58.0" r="24" fill="#FBF6EA"/><circle cx="200.0" cy="58.0" r="15" fill="#3A2418"/><circle cx="221.0" cy="65.0" r="5.5" fill="none" stroke="#FBF6EA" stroke-width="3"/><circle cx="300.4" cy="99.6" r="24" fill="#FBF6EA"/><circle cx="300.4" cy="99.6" r="15" fill="#8A5A3C"/><circle cx="321.4" cy="106.6" r="5.5" fill="none" stroke="#FBF6EA" stroke-width="3"/><circle cx="342.0" cy="200.0" r="22" fill="none" stroke="#FBF6EA" stroke-width="2.5" stroke-dasharray="5 6"/><circle cx="300.4" cy="300.4" r="24" fill="#FBF6EA"/><circle cx="300.4" cy="300.4" r="15" fill="#8A5A3C"/><circle cx="321.4" cy="307.4" r="5.5" fill="none" stroke="#FBF6EA" stroke-width="3"/><circle cx="200.0" cy="342.0" r="24" fill="#FBF6EA"/><circle cx="200.0" cy="342.0" r="15" fill="#3A2418"/><circle cx="221.0" cy="349.0" r="5.5" fill="none" stroke="#FBF6EA" stroke-width="3"/><circle cx="99.6" cy="300.4" r="22" fill="none" stroke="#FBF6EA" stroke-width="2.5" stroke-dasharray="5 6"/><circle cx="58.0" cy="200.0" r="24" fill="#FBF6EA"/><circle cx="58.0" cy="200.0" r="15" fill="#3A2418"/><circle cx="79.0" cy="207.0" r="5.5" fill="none" stroke="#FBF6EA" stroke-width="3"/><circle cx="99.6" cy="99.6" r="24" fill="#FBF6EA"/><circle cx="99.6" cy="99.6" r="15" fill="#8A5A3C"/><circle cx="120.6" cy="106.6" r="5.5" fill="none" stroke="#FBF6EA" stroke-width="3"/></svg>
         <div class="cf-table-text">
           <b>Wednesdays<br>8–9 AM</b>
-          <span>Starts January 20<br>in Boston. Free.</span>
+          <span>Starts January 20<br>at Caffè Nero, South Boston</span>
           <small>A chair is saved for you</small>
         </div>
       </div>
@@ -36,8 +36,8 @@ cover: /images/brand/tmm-social.png
   <section class="cf-band">
     <div class="wrap cf-facts">
       <div><span>When</span><b>{{ coffee.when }}</b></div>
-      <div><span>Where</span><b>{% if coffee.location_name %}{{ coffee.location_name }}{% if coffee.location_address %}, {{ coffee.location_address }}{% endif %}, Boston{% else %}Boston{% endif %}</b></div>
-      <div><span>Cost</span><b>Free. Buy your own coffee.</b></div>
+      <div><span>Where</span><b>{% if coffee.location_name %}{{ coffee.location_name }}{% if coffee.location_address %}, {{ coffee.location_address }}{% endif %}, South Boston{% else %}Boston{% endif %}</b></div>
+      <div><span>Cost</span><b>Free. Coffee and pastries are on me.</b></div>
       {%- if next.length %}<div><span>Next up</span><b>{{ next[0].label }}</b></div>{% endif %}
     </div>
   </section>
@@ -48,7 +48,7 @@ cover: /images/brand/tmm-social.png
         <p class="tmm-tag">What it is</p>
         <h2>One table. One topic. One hour.</h2>
         <p>Six to ten people, one table, one topic. We do quick introductions, dig into something useful, and leave time to talk. You are out by 9:00.</p>
-        <p class="cf-rules"><b>The house rules:</b> No pitches. No fee. Buy your own coffee. Everyone is welcome.</p>
+        <p class="cf-rules"><b>The house rules:</b> No pitches. No fee. Coffee and pastries are on me. Everyone is welcome.</p>
       </div>
       <div>
         <p class="tmm-tag">What to expect</p>
@@ -104,7 +104,7 @@ cover: /images/brand/tmm-social.png
       <div>
         <h2>Save a seat</h2>
         <p>Seats are limited to about ten, so please RSVP. I'll send the details the day before.</p>
-        <p class="cf-where"><b>Where:</b> {% if coffee.location_name %}{{ coffee.location_name }}{% if coffee.location_address %}, {{ coffee.location_address }}{% endif %}, Boston{% else %}{{ coffee.location_note }}{% endif %}<br><b>When:</b> {{ coffee.when }}, starting January 20, 2027</p>
+        <p class="cf-where"><b>Where:</b> {% if coffee.location_name %}{{ coffee.location_name }}{% if coffee.location_address %}, {{ coffee.location_address }}{% endif %}, South Boston (<a href="https://www.google.com/maps/search/?api=1&query={{ (coffee.location_name + ' ' + coffee.location_address + ' South Boston MA') | urlencode }}" rel="noopener" target="_blank">map</a>){% else %}{{ coffee.location_note }}{% endif %}<br><b>When:</b> {{ coffee.when }}, starting January 20, 2027</p>
         <p class="cf-where">Questions? Text me at <a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a>.</p>
       </div>
       <form class="form cf-form" name="coffee-rsvp" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field" data-coffee-form>

@@ -7,7 +7,7 @@ export default function () {
     "@type": "Place",
     name: coffee.location_name || "Café in Boston",
     address: coffee.location_address
-      ? { "@type": "PostalAddress", streetAddress: coffee.location_address, addressLocality: "Boston", addressRegion: "MA", addressCountry: "US" }
+      ? { "@type": "PostalAddress", streetAddress: coffee.location_address, addressLocality: "Boston", addressRegion: "MA", postalCode: "02127", addressCountry: "US" }
       : { "@type": "PostalAddress", addressLocality: "Boston", addressRegion: "MA", addressCountry: "US" },
   };
   return {

@@ -2,17 +2,57 @@
   "name": "The Morning Mortgage Coffee Hour",
   "when": "Wednesdays, 8:00–9:00 AM",
   "start_date": "2027-01-20",
-  "location_name": "",
-  "location_address": "",
-  "location_note": "A café in Boston. I'll send the exact address with your RSVP confirmation.",
+  "location_name": "Caffè Nero",
+  "location_address": "416 W Broadway",
+  "location_note": "Caffè Nero, 416 W Broadway, South Boston.",
   "sessions": [
-    { "date": "2027-01-20", "label": "Wed, Jan 20", "audience": "Pros", "topic": "What 2027 looks like from where you sit" },
-    { "date": "2027-01-27", "label": "Wed, Jan 27", "audience": "Pros", "topic": "Offer to closing: where deals stall" },
-    { "date": "2027-02-03", "label": "Wed, Feb 3", "audience": "Open Coffee", "topic": "What it really costs to buy in Boston" },
-    { "date": "2027-02-10", "label": "Wed, Feb 10", "audience": "Pros", "topic": "Which repairs are worth doing before listing" },
-    { "date": "2027-02-17", "label": "Wed, Feb 17", "audience": "Pros", "topic": "Condo documents: what buyers miss" },
-    { "date": "2027-02-24", "label": "Wed, Feb 24", "audience": "Pros", "topic": "Getting clients ready for spring" },
-    { "date": "2027-03-03", "label": "Wed, Mar 3", "audience": "Open Coffee", "topic": "From renting to owning: ask anything" },
-    { "date": "2027-03-10", "label": "Wed, Mar 10", "audience": "Pros", "topic": "Buying a two- or three-family" }
+    {
+      "date": "2027-01-20",
+      "label": "Wed, Jan 20",
+      "audience": "Pros",
+      "topic": "What 2027 looks like from where you sit"
+    },
+    {
+      "date": "2027-01-27",
+      "label": "Wed, Jan 27",
+      "audience": "Pros",
+      "topic": "Offer to closing: where deals stall"
+    },
+    {
+      "date": "2027-02-03",
+      "label": "Wed, Feb 3",
+      "audience": "Open Coffee",
+      "topic": "What it really costs to buy in Boston"
+    },
+    {
+      "date": "2027-02-10",
+      "label": "Wed, Feb 10",
+      "audience": "Pros",
+      "topic": "Which repairs are worth doing before listing"
+    },
+    {
+      "date": "2027-02-17",
+      "label": "Wed, Feb 17",
+      "audience": "Pros",
+      "topic": "Condo documents: what buyers miss"
+    },
+    {
+      "date": "2027-02-24",
+      "label": "Wed, Feb 24",
+      "audience": "Pros",
+      "topic": "Getting clients ready for spring"
+    },
+    {
+      "date": "2027-03-03",
+      "label": "Wed, Mar 3",
+      "audience": "Open Coffee",
+      "topic": "From renting to owning: ask anything"
+    },
+    {
+      "date": "2027-03-10",
+      "label": "Wed, Mar 10",
+      "audience": "Pros",
+      "topic": "Buying a two- or three-family"
+    }
   ]
 }
