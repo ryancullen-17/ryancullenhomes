@@ -2,7 +2,7 @@
 layout: base.njk
 title: The Morning Mortgage Coffee Hour
 seoTitle: "The Morning Mortgage Coffee Hour | Ryan Cullen Homes"
-description: "A free Wednesday coffee at Caffè Nero in South Boston for people who buy, sell, finance, fix and close on homes. 8–9 AM. Coffee and pastries on me."
+description: "Free drop-in coffee at Caffè Nero in South Boston, Wednesdays 7:30–9 AM, for people who buy, sell, finance, fix and close on homes. Coffee and pastries on me."
 permalink: /coffee/
 bodyClass: tmm
 cover: /images/brand/tmm-social.png
@@ -16,7 +16,7 @@ cover: /images/brand/tmm-social.png
       <div class="cf-hero-copy">
         <img class="cf-logo" src="/images/brand/tmm-logo.png" alt="The Morning Mortgage" eleventy:ignore>
         <h1>Good coffee. Real numbers. The people who get Boston deals done.</h1>
-        <p class="cf-sub">The Morning Mortgage Coffee Hour is a free, one-hour meetup every Wednesday at 8:00 AM, hosted by Ryan Cullen.</p>
+        <p class="cf-sub">The Morning Mortgage Coffee Hour is a free drop-in coffee every Wednesday from 7:30 to 9:00 AM, hosted by Ryan Cullen. Come and go as you please.</p>
         <div class="cf-actions">
           <a class="tmm-btn" href="#rsvp">Save my seat</a>
           <a class="tmm-btn tmm-btn-ghost" href="#schedule">See the topics</a>
@@ -25,7 +25,7 @@ cover: /images/brand/tmm-social.png
       <div class="cf-table" aria-hidden="true">
         <svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="190" fill="#721C1F"/><circle cx="200.0" cy="58.0" r="24" fill="#FBF6EA"/><circle cx="200.0" cy="58.0" r="15" fill="#3A2418"/><circle cx="221.0" cy="65.0" r="5.5" fill="none" stroke="#FBF6EA" stroke-width="3"/><circle cx="300.4" cy="99.6" r="24" fill="#FBF6EA"/><circle cx="300.4" cy="99.6" r="15" fill="#8A5A3C"/><circle cx="321.4" cy="106.6" r="5.5" fill="none" stroke="#FBF6EA" stroke-width="3"/><circle cx="342.0" cy="200.0" r="22" fill="none" stroke="#FBF6EA" stroke-width="2.5" stroke-dasharray="5 6"/><circle cx="300.4" cy="300.4" r="24" fill="#FBF6EA"/><circle cx="300.4" cy="300.4" r="15" fill="#8A5A3C"/><circle cx="321.4" cy="307.4" r="5.5" fill="none" stroke="#FBF6EA" stroke-width="3"/><circle cx="200.0" cy="342.0" r="24" fill="#FBF6EA"/><circle cx="200.0" cy="342.0" r="15" fill="#3A2418"/><circle cx="221.0" cy="349.0" r="5.5" fill="none" stroke="#FBF6EA" stroke-width="3"/><circle cx="99.6" cy="300.4" r="22" fill="none" stroke="#FBF6EA" stroke-width="2.5" stroke-dasharray="5 6"/><circle cx="58.0" cy="200.0" r="24" fill="#FBF6EA"/><circle cx="58.0" cy="200.0" r="15" fill="#3A2418"/><circle cx="79.0" cy="207.0" r="5.5" fill="none" stroke="#FBF6EA" stroke-width="3"/><circle cx="99.6" cy="99.6" r="24" fill="#FBF6EA"/><circle cx="99.6" cy="99.6" r="15" fill="#8A5A3C"/><circle cx="120.6" cy="106.6" r="5.5" fill="none" stroke="#FBF6EA" stroke-width="3"/></svg>
         <div class="cf-table-text">
-          <b>Wednesdays<br>8–9 AM</b>
+          <b>Wednesdays<br>7:30–9 AM</b>
           <span>Starts January 20<br>at Caffè Nero, South Boston</span>
           <small>A chair is saved for you</small>
         </div>
@@ -46,17 +46,17 @@ cover: /images/brand/tmm-social.png
     <div class="wrap cf-two">
       <div>
         <p class="tmm-tag">What it is</p>
-        <h2>One table. One topic. One hour.</h2>
-        <p>Six to ten people, one table, one topic. We do quick introductions, dig into something useful, and leave time to talk. You are out by 9:00.</p>
+        <h2>Swing by for free coffee.</h2>
+        <p>Stop in any time between 7:30 and 9:00 AM, grab a coffee and a pastry on me, and meet the people who get Boston deals done. Each week has one topic to talk through, but there is no schedule to keep. Come and go as you please.</p>
         <p class="cf-rules"><b>The house rules:</b> No pitches. No fee. Coffee and pastries are on me. Everyone is welcome.</p>
       </div>
       <div>
         <p class="tmm-tag">What to expect</p>
         <ol class="cf-agenda">
-          <li><time>8:00</time><span>Coffee and hellos</span></li>
-          <li><time>8:10</time><span>Introductions: who you are, one thing you need, one thing you can offer</span></li>
-          <li><time>8:25</time><span>One topic, one short talk, open discussion</span></li>
-          <li><time>8:50</time><span>Networking</span></li>
+          <li><time>7:30</time><span>Doors open. Coffee and pastries are on me.</span></li>
+          <li><time>Any time</time><span>Come and go as you please. Stay five minutes or the whole time.</span></li>
+          <li><time>Each week</time><span>One topic to talk through, plus easy introductions: who you are, what you need, what you can offer</span></li>
+          <li><time>9:00</time><span>Wrap up</span></li>
         </ol>
       </div>
     </div>
@@ -87,7 +87,7 @@ cover: /images/brand/tmm-social.png
       <ul class="cf-schedule">
         {%- for s in next %}
         <li class="{% if s.audience == 'Open Coffee' %}is-open{% endif %}">
-          <time datetime="{{ s.date }}T08:00">{{ s.label }}</time>
+          <time datetime="{{ s.date }}T07:30">{{ s.label }}</time>
           <span class="cf-topic">{{ s.topic }}</span>
           <span class="cf-aud">{{ "Open to everyone" if s.audience == "Open Coffee" else "Real estate pros" }}</span>
         </li>
@@ -103,7 +103,7 @@ cover: /images/brand/tmm-social.png
     <div class="wrap cf-two">
       <div>
         <h2>Save a seat</h2>
-        <p>Seats are limited to about ten, so please RSVP. I'll send the details the day before.</p>
+        <p>Drop-ins are welcome, but an RSVP helps me order enough coffee and pastries. I'll send a reminder the day before.</p>
         <p class="cf-where"><b>Where:</b> {% if coffee.location_name %}{{ coffee.location_name }}{% if coffee.location_address %}, {{ coffee.location_address }}{% endif %}, South Boston (<a href="https://www.google.com/maps/search/?api=1&query={{ (coffee.location_name + ' ' + coffee.location_address + ' South Boston MA') | urlencode }}" rel="noopener" target="_blank">map</a>){% else %}{{ coffee.location_note }}{% endif %}<br><b>When:</b> {{ coffee.when }}, starting January 20, 2027</p>
         <p class="cf-where">Questions? Text me at <a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a>.</p>
       </div>

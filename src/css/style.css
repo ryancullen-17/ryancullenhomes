@@ -821,7 +821,7 @@ strong, b { font-weight: 700; }
 .cf-two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
 .cf-rules { margin-top: 22px; padding: 18px 22px; background: var(--tmm-paper); border-left: 5px solid var(--tmm-red); border-radius: 3px; font-size: 18px !important; }
 .cf-agenda { list-style: none; margin: 6px 0 0; padding: 0; border-top: 1.5px solid var(--tmm-line); }
-.cf-agenda li { display: grid; grid-template-columns: 72px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1.5px solid var(--tmm-line); font-size: 18.5px; line-height: 1.45; }
+.cf-agenda li { display: grid; grid-template-columns: 100px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1.5px solid var(--tmm-line); font-size: 18.5px; line-height: 1.45; }
 .cf-agenda time { font: 800 19px var(--tmm-sans); color: var(--tmm-red); }
 .cf-who { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 12px; }
 .cf-who-card { background: var(--tmm-cream); border: 1.5px solid var(--tmm-line); border-radius: 6px; padding: 30px; }

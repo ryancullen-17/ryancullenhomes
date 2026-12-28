@@ -16,9 +16,9 @@ export default function () {
       "@type": "Event",
       name: `${coffee.name}: ${s.topic}`,
       description: s.audience === "Open Coffee"
-        ? "Open Coffee: a free morning meetup open to renters, buyers, sellers, and owners in Boston. Bring your questions."
-        : "A free morning meetup for Boston real estate professionals: agents, lenders, attorneys, contractors, inspectors, and investors.",
-      startDate: `${s.date}T08:00:00-05:00`,
+        ? "Open Coffee: a free drop-in morning coffee open to renters, buyers, sellers, and owners in Boston. Bring your questions."
+        : "A free drop-in morning coffee for Boston real estate professionals: agents, lenders, attorneys, contractors, inspectors, and investors.",
+      startDate: `${s.date}T07:30:00-05:00`,
       endDate: `${s.date}T09:00:00-05:00`,
       eventStatus: "https://schema.org/EventScheduled",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
