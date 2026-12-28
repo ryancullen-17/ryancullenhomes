@@ -960,3 +960,42 @@ strong, b { font-weight: 700; }
   .icon-steps-5 li { flex: 0 1 calc((100% - 44px) / 3); }
 }
 @media (max-width: 960px) { .calc-inputs fieldset, .calc-more[open] { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===== Lighter version: photo header + simple icons, mostly white space ===== */
+.page-hero { min-height: 380px; }
+.page-hero-inner { padding-top: 72px; padding-bottom: 76px; }
+/* Fact strip: white with a thin rule instead of a navy band */
+.stat-band { background: #fff; color: var(--ink); border-top: 0; border-bottom: 1px solid var(--line); }
+.stat-grid > div { border-left: 1px solid var(--line); padding: 26px 22px; }
+.stat-grid > div:first-child { border-left: 0; }
+.stat-grid .ico { width: 36px; height: 36px; padding: 7px; border-radius: 50%; background: var(--gold-soft); color: var(--gold-ink); }
+.stat-grid b { font-size: 19px; color: var(--navy); }
+.stat-grid span { color: var(--muted); font-size: 14.5px; }
+/* Steps: open layout, no boxes or number badges */
+.icon-steps { gap: 40px 48px; }
+.icon-steps li { padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; gap: 12px; }
+.icon-steps li::after { content: none; }
+.icon-steps .ico { width: 44px; height: 44px; padding: 10px; border-radius: 50%; background: var(--gold-soft); color: var(--navy); }
+.icon-steps h3 { font-size: 19px; }
+.icon-steps h3::before { content: counter(istep) ". "; color: var(--gold-ink); }
+/* Feature cards: plain rows */
+.mini-card { padding: 16px 0; margin: 0; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+.mini-card:last-child { border-bottom: 0; }
+.mini-card .ico { width: 40px; height: 40px; padding: 9px; border-radius: 50%; }
+.feature-photo img { box-shadow: none; border-radius: 12px; }
+/* Sell checklist on white */
+.check-list li { color: var(--muted); border-bottom-color: var(--line); }
+.check-list b { color: var(--ink); }
+.check-list .ico { background: var(--gold-soft); color: var(--navy); }
+/* Next-step links and contact card: lighter */
+.link-card { box-shadow: none; padding: 20px 0 0; border: 0; border-top: 2px solid var(--line); border-radius: 0; background: none; }
+.link-card:hover { box-shadow: none; transform: none; border-top-color: var(--gold); }
+.link-card .ico { width: 38px; height: 38px; padding: 8px; border-radius: 50%; background: var(--gold-soft); color: var(--navy); }
+.contact-mini { background: none; border: 0; padding: 0; }
+@media (max-width: 960px) {
+  .stat-grid > div { border-left: 0; border-top: 1px solid var(--line); padding: 18px 0; }
+  .stat-grid > div:nth-child(-n+2) { border-top: 0; }
+}
+@media (max-width: 620px) {
+  .stat-grid > div:nth-child(2) { border-top: 1px solid var(--line); }
+}
