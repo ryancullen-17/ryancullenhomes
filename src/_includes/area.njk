@@ -2,6 +2,18 @@
 layout: base.njk
 ---
 {%- set areaListings = collections.listings | byNeighborhood(title) %}
+{%- set hero = photos[0] if photos and photos.length else null %}
+{%- if hero %}
+<section class="page-hero area-hero">
+  <img class="page-hero-bg" src="{{ hero.src }}" alt="{{ hero.alt }}" loading="eager" fetchpriority="high" sizes="100vw">
+  <div class="wrap page-hero-inner">
+    <p class="crumb crumb-light"><a href="/boston-real-estate/">Neighborhood guides</a></p>
+    <h1>{{ title }} real estate</h1>
+    {% if summary %}<p class="page-hero-lede">{{ summary }}</p>{% endif %}
+  </div>
+  <p class="page-hero-credit">{{ hero.caption }}. Photo: {% include "partials/photo-credit.njk" %}</p>
+</section>
+{%- else %}
 <section class="page-head">
   <div class="wrap">
     <p class="crumb"><a href="/boston-real-estate/">Boston real estate</a></p>
@@ -9,6 +21,7 @@ layout: base.njk
     {% if summary %}<p>{{ summary }}</p>{% endif %}
   </div>
 </section>
+{%- endif %}
 <section class="section">
   <div class="wrap split">
     <div>
@@ -24,6 +37,21 @@ layout: base.njk
     </div>
   </div>
 </section>
+{%- if photos and photos.length > 1 %}
+<section class="section area-photos-section">
+  <div class="wrap">
+    <h2 class="h-sm">Around {{ title }}</h2>
+    <div class="area-photos">
+      {%- for ph in photos.slice(1) %}{% set hero = ph %}
+      <figure>
+        <img src="{{ ph.src }}" alt="{{ ph.alt }}" loading="lazy" sizes="(max-width: 720px) 100vw, 50vw">
+        <figcaption>{{ ph.caption }} <span>Photo: {% include "partials/photo-credit.njk" %}</span></figcaption>
+      </figure>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
 {%- if areaListings.length %}
 <section class="section tint">
   <div class="wrap">

@@ -31,6 +31,8 @@ export default function (eleventyConfig) {
     formats: ["webp", "auto"],
     widths: [480, 960, 1600],
     failOnError: false,
+    // Wikimedia asks downloaders to identify themselves
+    cacheOptions: { fetchOptions: { headers: { "user-agent": "RyanCullenHomesSiteBuild/1.0 (https://ryancullenhomes.com; ryan@ryancullenhomes.com)" } } },
     htmlOptions: {
       imgAttributes: { loading: "lazy", decoding: "async", sizes: "(max-width: 960px) 100vw, 960px" },
     },

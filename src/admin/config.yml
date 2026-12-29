@@ -166,6 +166,20 @@ collections:
         widget: list
         required: false
         field: { label: Highlight, name: highlight, widget: string }
+      - label: "Photos (the first one is the big header photo)"
+        name: photos
+        widget: list
+        required: false
+        summary: "{{fields.caption}}"
+        fields:
+          - { label: "Photo", name: src, widget: image, hint: "Upload your own photo, or paste a link to a free-to-use photo." }
+          - { label: "Description for screen readers", name: alt, widget: string }
+          - { label: "Caption", name: caption, widget: string }
+          - { label: "Photographer", name: by, widget: string, required: false }
+          - { label: "Photo page link", name: credit_url, widget: string, required: false }
+          - { label: "License", name: license, widget: string, required: false, hint: "e.g. CC BY-SA 4.0, Unsplash License. Leave blank for your own photos." }
+          - { label: "License link", name: license_url, widget: string, required: false }
+          - { label: "Source", name: source, widget: select, options: ["Unsplash", "Wikimedia Commons", "My own photo"], default: "My own photo", required: false }
       - { label: "Guide", name: body, widget: markdown, hint: "Write from your own experience: what it's like to live there, housing types, getting around, and who it suits." }
 
   - name: faq

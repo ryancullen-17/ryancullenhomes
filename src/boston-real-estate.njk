@@ -32,9 +32,12 @@ intro: I help renters, buyers, and sellers across Boston and Greater Boston, wit
 <section class="section tint" id="areas">
   <div class="wrap">
     <div class="section-head"><h2>Neighborhoods and towns</h2><p>Local guides to the places I work most.</p></div>
-    <ul class="area-list">
-      {%- for a in collections.areas %}<li><a href="{{ a.url }}">{{ a.data.title }}</a></li>{% endfor %}
+    <ul class="area-cards">
+      {%- for a in collections.areas %}{% set ph = a.data.photos[0] if a.data.photos and a.data.photos.length else null %}
+      <li><a href="{{ a.url }}">{% if ph %}<img src="{{ ph.src }}" alt="" loading="lazy" sizes="(max-width: 620px) 50vw, 25vw">{% endif %}<span>{{ a.data.title }}</span></a></li>
+      {%- endfor %}
     </ul>
+    <p class="small muted area-cards-credit">Photos by Unsplash and Wikimedia Commons contributors; credits on each guide.</p>
   </div>
 </section>
 {%- endif %}
