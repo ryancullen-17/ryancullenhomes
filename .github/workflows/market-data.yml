@@ -1,70 +1,50 @@
-name: Massachusetts market data
+name: Town map coordinates (one-time)
 
+# Redfin download removed: Redfin's data is for non-commercial use only.
+# This only fetches public Census town center points for the market map and saves them to the market-log branch.
 on:
-  schedule:
-    - cron: "17 13 * * 1"   # Mondays ~8-9 AM Eastern; commits only when Redfin posts a new month
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - ".github/workflows/market-data.yml"
-      - "scripts/build_market_data.py"
 
 permissions:
   contents: write
 
-concurrency:
-  group: market-data
-  cancel-in-progress: false
-
 jobs:
-  update:
+  coords:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Download Redfin data and keep Massachusetts rows
+      - name: Download Census gazetteer and keep Massachusetts towns
         shell: bash --noprofile --norc {0}
         run: |
-          set -u
-          mkdir -p /tmp/mkt
-          D=/tmp/mkt/download.log
-          touch $D
-          base=https://redfin-public-data.s3.us-west-2.amazonaws.com/redfin_market_tracker
-          for f in city_market_tracker neighborhood_market_tracker; do
-            echo "== $f" >> $D
-            curl -sS -o /dev/null -w "probe %{http_code} size %{size_download} type %{content_type}\n" -r 0-1000 "$base/$f.tsv000.gz" >> $D 2>&1; echo "probe exit $?" >> $D
-            curl -fsSL --retry 3 "$base/$f.tsv000.gz" 2>>$D | gunzip -c 2>>$D | awk -F'\t' 'NR==1 || index($0, "\t\"MA\"\t") || index($0, "\tMA\t")' > /tmp/mkt/$f.ma.tsv
-            echo "exit ${PIPESTATUS[*]}" >> $D
-            wc -l /tmp/mkt/$f.ma.tsv >> $D
-            head -c 600 /tmp/mkt/$f.ma.tsv >> $D; echo >> $D
-          done
-          for kind in cousubs place; do
-            for y in 2025 2024 2023; do
-              if curl -fsSL "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/${y}_Gazetteer/${y}_Gaz_${kind}_national.zip" -o /tmp/mkt/$kind.zip; then echo "gazetteer $kind $y" >> $D; break; fi
-            done
-          done
-          mv /tmp/mkt/place.zip /tmp/mkt/places.zip 2>/dev/null || true
-          cat $D
-      - name: Build JSON
-        if: always()
-        run: python scripts/build_market_data.py /tmp/mkt src/_data/marketMA.json /tmp/mkt/build.log
-      - name: Save diagnostics to the market-log branch (not deployed)
-        if: always()
+          mkdir -p /tmp/g && cd /tmp/g
+          curl -fsSL "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_cousubs_national.zip" -o c.zip
+          unzip -o -q c.zip
+          python3 - <<'PY'
+          import csv, glob, json, re
+          f = glob.glob('/tmp/g/*cousubs*.txt')[0]
+          text = open(f, encoding='latin-1').read()
+          first = text.split('\n', 1)[0]
+          d = '|' if first.count('|') > first.count('\t') else '\t'
+          rows = list(csv.reader(text.splitlines(), delimiter=d))
+          h = [x.strip().lstrip('\ufeff') for x in rows[0]]; ix = {k: i for i, k in enumerate(h)}
+          out = {}
+          for r in rows[1:]:
+              r = [x.strip() for x in r]
+              if len(r) < len(h) or r[ix['USPS']] != 'MA': continue
+              name = re.sub(r'\s+(Town city|city|town)$', '', r[ix['NAME']]).strip()
+              if name.lower().startswith('county subdivisions not defined'): continue
+              out[name] = [round(float(r[ix['INTPTLAT']]), 4), round(float(r[ix['INTPTLONG']]), 4)]
+          json.dump(out, open('/tmp/g/maTownCoords.json', 'w'), separators=(',', ':'), sort_keys=True)
+          print(len(out), 'towns')
+          PY
+      - name: Save to market-log branch (not deployed)
         run: |
-          cat /tmp/mkt/download.log /tmp/mkt/build.log > /tmp/run.log 2>/dev/null || true
-          git config user.name "market-data-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git fetch origin market-log || true
-          git worktree add -B market-log /tmp/logbranch origin/market-log 2>/dev/null || git worktree add -B market-log /tmp/logbranch
-          cp /tmp/run.log /tmp/logbranch/run.log
-          cd /tmp/logbranch && git add run.log && (git commit -m "Market data run log" || true) && git push -f origin market-log
-      - name: Commit data to main if it changed
-        run: |
-          git add src/_data/marketMA.json
-          if git diff --cached --quiet; then echo "No change"; exit 0; fi
-          git commit -m "Update Massachusetts market data from Redfin"
-          git push
+          git init -q /tmp/b && cd /tmp/b
+          git config user.name "market-data-bot"; git config user.email "actions@users.noreply.github.com"
+          cp /tmp/g/maTownCoords.json .
+          git add . && git commit -q -m "MA town coordinates from Census gazetteer"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:market-log
