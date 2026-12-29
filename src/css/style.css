@@ -1052,6 +1052,10 @@ strong, b { font-weight: 700; }
 /* Neighborhood guide photos */
 .area-hero { min-height: 420px; }
 .area-hero h1 { max-width: 20ch; }
+/* Lighter shading than other page heroes so the neighborhood photo stays bright; shade only behind the text */
+.area-hero::after { background: linear-gradient(90deg, rgba(10,19,33,.74) 0%, rgba(10,19,33,.46) 38%, rgba(10,19,33,.12) 68%, rgba(10,19,33,0) 100%); }
+.area-hero h1, .area-hero .page-hero-lede, .area-hero .crumb { text-shadow: 0 1px 14px rgba(5,12,24,.55), 0 0 2px rgba(5,12,24,.35); }
+.area-hero .page-hero-credit { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
 .crumb-light, .crumb-light a { color: #E6EBF2; }
 .area-photos-section { padding-top: 0; }
 .area-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 14px; }
@@ -1061,6 +1065,16 @@ strong, b { font-weight: 700; }
 .area-photos figcaption span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 .area-photos figcaption a { color: inherit; }
 @media (max-width: 720px) { .area-photos { grid-template-columns: minmax(0, 1fr); } .area-hero { min-height: 0; } }
+/* Phones and tablets: show the photo in full above the title instead of behind dark shading */
+@media (max-width: 960px) {
+  .area-hero { display: block; }
+  .area-hero::after { display: none; }
+  .area-hero picture { position: relative; inset: auto; display: block; }
+  .area-hero .page-hero-bg, .area-hero picture img { position: relative; inset: auto; display: block; width: 100%; height: 58vw; max-height: 440px; object-position: center 55%; }
+  .area-hero .page-hero-inner { padding-top: 28px; padding-bottom: 56px; }
+  .area-hero h1, .area-hero .page-hero-lede, .area-hero .crumb { text-shadow: none; }
+  .area-hero .page-hero-credit { position: static; padding: 0 16px 14px; text-align: right; color: rgba(255,255,255,.75); text-shadow: none; }
+}
 .area-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .area-cards a { display: block; text-decoration: none; color: var(--navy); background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; transition: transform .15s ease, box-shadow .15s ease; }
 .area-cards a:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(15,28,46,.1); }
