@@ -95,6 +95,7 @@ collections:
           - { label: "Number box style", name: stats_style, widget: select, options: [{ label: "Row of cards", value: cards }, { label: "2 by 2 grid", value: grid }], default: cards, required: false }
           - { label: "Small source note", name: note, widget: text, required: false }
           - { label: "Text after the numbers", name: body_after, widget: markdown, required: false }
+          - { label: "What this means for you (one line for buyers, one for owners)", name: for_you, widget: markdown, required: false }
           - { label: "Bottom line box", name: bottom_line, widget: text, required: false }
       - { label: "Closing box heading", name: cta_heading, widget: string, required: false }
       - { label: "Closing box text", name: cta_body, widget: text, required: false }

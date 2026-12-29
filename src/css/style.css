@@ -614,6 +614,10 @@ strong, b { font-weight: 700; }
 .tmm-paper { background: var(--tmm-cream); box-shadow: 0 18px 50px rgba(60,40,20,.14); border-radius: 4px; overflow: hidden; }
 .tmm-masthead { padding: 48px 40px 36px; text-align: center; border-bottom: 2px solid var(--tmm-line); }
 .tmm-masthead img { width: min(380px, 80%); height: auto; margin: 0 auto; }
+.tmm-byline { margin: 14px 0 0; font: 600 15px var(--tmm-sans); color: var(--tmm-muted); }
+.tmm-masthead img.tmm-brokerage { width: auto; max-width: 180px; max-height: 48px; margin: 14px auto 0; display: block; }
+.tmm-foryou { margin: 22px 0 0; padding: 18px 22px; background: var(--tmm-paper); border: 1.5px solid var(--tmm-line); border-radius: 3px; }
+.tmm-foryou p:last-child { margin-bottom: 0; }
 .tmm-dateline { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px 48px; font: 700 13.5px var(--tmm-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--tmm-muted); }
 .tmm-dateline span { color: var(--tmm-red); }
 .tmm-hero { background: var(--tmm-red); color: #fff; padding: 52px 48px 56px; }

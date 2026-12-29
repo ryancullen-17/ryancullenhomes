@@ -7,6 +7,8 @@ layout: base.njk
     <div class="tmm-paper">
       <header class="tmm-masthead">
         <a href="/the-morning-mortgage/"><img src="/images/brand/tmm-logo.png" alt="The Morning Mortgage" width="420" eleventy:ignore></a>
+        <p class="tmm-byline">From {{ site.name }}, a Boston real estate agent with {{ site.brokerage_name }}</p>
+        {%- if site.brokerage_logo %}<img class="tmm-brokerage" src="{{ site.brokerage_logo }}" alt="{{ site.brokerage_name }}" eleventy:ignore>{% endif %}
       </header>
       <div class="tmm-dateline"><time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time><span>MA &amp; Boston weekly</span></div>
       <div class="tmm-hero">
@@ -27,6 +29,7 @@ layout: base.njk
           {%- endif %}
           {%- if s.note %}<p class="tmm-note">{{ s.note }}</p>{% endif %}
           {%- if s.body_after %}<div class="tmm-prose">{{ s.body_after | markdown | safe }}</div>{% endif %}
+          {%- if s.for_you %}<aside class="tmm-foryou"><p class="tmm-bottom-label">What this means for you</p>{{ s.for_you | markdown | safe }}</aside>{% endif %}
           {%- if s.bottom_line %}<aside class="tmm-bottom"><p class="tmm-bottom-label">Bottom line</p><p>{{ s.bottom_line }}</p></aside>{% endif %}
         </section>
         {%- endfor %}
