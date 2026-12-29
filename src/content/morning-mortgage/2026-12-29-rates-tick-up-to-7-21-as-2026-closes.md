@@ -1,6 +1,6 @@
 ---
 title: Rates tick up to 7.21% as 2026 closes, with daily rates near 7.4%
-published: false
+published: true
 date: 2026-12-29
 kicker: Massachusetts real estate & mortgage update
 dek: A clear, honest weekly read on Massachusetts and Boston housing and
