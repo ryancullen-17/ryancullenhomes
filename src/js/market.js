@@ -6,7 +6,6 @@
   var countEl = document.querySelector('[data-mk-count]');
   var search = document.querySelector('[data-mk-search]');
   var kindSel = document.querySelector('[data-mk-kind]');
-  var metroSel = document.querySelector('[data-mk-metro]');
   var mapEl = document.querySelector('[data-mk-map]');
   var mapNote = document.querySelector('[data-mk-mapnote]');
   var tableWrap = document.querySelector('[data-mk-tablewrap]');
@@ -21,11 +20,10 @@
 
   function rows() {
     var q = (search.value || '').trim().toLowerCase();
-    var k = kindSel.value, mt = metroSel.value;
+    var k = kindSel.value;
     return areas.filter(function (a) {
       if (!a.t[state.type]) return false;
       if (k && a.kind !== k) return false;
-      if (mt && a.metro !== mt) return false;
       if (q && (a.name + ' ' + a.parent).toLowerCase().indexOf(q) < 0) return false;
       return true;
     }).sort(function (x, y) {
@@ -50,7 +48,7 @@
         '<td data-label="Median days on market">' + num(r.dom) + '</td>' +
         '<td data-label="Months of inventory">' + num(r.mos, 1) + '</td>' +
         '<td data-label="Median $/sq ft">' + usd(r.ppsf) + '</td>' +
-        '<td data-label="Avg. sale-to-list">' + pct(r.stl) + '</td></tr>';
+        '<td data-label="Sale-to-list">' + pct(r.stl) + '</td></tr>';
     });
     body.innerHTML = html || '<tr><td colspan="8" class="muted">No areas match. Try another search or property type.</td></tr>';
     countEl.textContent = list.length + ' ' + (list.length === 1 ? 'area' : 'areas') + ' shown';
@@ -118,13 +116,10 @@
     th.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
   sortSel.addEventListener('change', function () { var v = sortSel.value.split(':'); state.sort = v[0]; state.dir = +v[1]; render(); });
-  [search, kindSel, metroSel].forEach(function (el) { el.addEventListener('input', render); });
+  [search, kindSel].forEach(function (el) { el.addEventListener('input', render); });
 
   fetch('/data/market-ma.json').then(function (r) { return r.json(); }).then(function (d) {
     areas = (d.areas || []).map(function (a) { a.label = a.name + ' ' + (a.parent || ''); return a; });
-    var metros = {};
-    areas.forEach(function (a) { if (a.metro) metros[a.metro] = 1; });
-    Object.keys(metros).sort().forEach(function (m) { var o = document.createElement('option'); o.value = m; o.textContent = m + ' metro'; metroSel.appendChild(o); });
     render();
   }).catch(function () {});
 })();
