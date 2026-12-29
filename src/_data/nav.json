@@ -20,6 +20,11 @@
     "url": "/guides/",
     "children": [
       {
+        "label": "Market data",
+        "url": "/market-data/",
+        "note": "Home sales by Massachusetts town and Boston neighborhood"
+      },
+      {
         "label": "Guides",
         "url": "/guides/",
         "note": "Free buyer and seller guides"
