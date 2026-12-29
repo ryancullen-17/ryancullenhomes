@@ -49,8 +49,11 @@ def coords():
             with zipfile.ZipFile(p) as zf:
                 name = [n for n in zf.namelist() if n.endswith(".txt")][0]
                 text = zf.read(name).decode("latin-1")
-            rd = csv.reader(io.StringIO(text), delimiter="\t")
-            head = [h.strip() for h in next(rd)]
+            first = text.split("\n", 1)[0]
+            delim = "|" if first.count("|") > first.count("\t") else "\t"
+            rd = csv.reader(io.StringIO(text), delimiter=delim)
+            head = [h.strip().lstrip("\ufeff") for h in next(rd)]
+            log.append(f"{label}: header {head[:8]}")
             ix = {h: i for i, h in enumerate(head)}
             for rec in rd:
                 rec = [x.strip() for x in rec]
