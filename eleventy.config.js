@@ -23,6 +23,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/downloads": "downloads" });
   eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
   eleventyConfig.addPassthroughCopy({ "src/static": "/" });
+  eleventyConfig.addPassthroughCopy({ "src/_data/marketMA.json": "data/market-ma.json" });
 
   // Resizes photos (including big phone photos uploaded in the editor) into fast, web-sized versions.
   // Logos opt out with the eleventy:ignore attribute.
@@ -74,6 +75,10 @@ export default function (eleventyConfig) {
     today.setHours(0, 0, 0, 0);
     return (sessions || []).filter((s) => new Date(s.date + "T12:00:00") >= today);
   });
+  eleventyConfig.addFilter("monthYear", (d) => d ? new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" }) : "");
+  eleventyConfig.addFilter("usd", (n) => (n === null || n === undefined) ? "\u2013" : "$" + Math.round(n).toLocaleString("en-US"));
+  eleventyConfig.addFilter("pct1", (n) => (n === null || n === undefined) ? "\u2013" : (n * 100).toFixed(1) + "%");
+  eleventyConfig.addFilter("numOrDash", (n, d = 0) => (n === null || n === undefined) ? "\u2013" : Number(n).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d }));
   eleventyConfig.addFilter("longDate", (d) =>
     new Date(d).toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
   );

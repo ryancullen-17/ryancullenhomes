@@ -1,0 +1,53 @@
+name: Massachusetts market data
+
+on:
+  schedule:
+    - cron: "17 13 * * 1"   # Mondays ~8-9 AM Eastern; commits only when Redfin posts a new month
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/market-data.yml"
+      - "scripts/build_market_data.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download Redfin data and keep Massachusetts rows
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/mkt
+          base=https://redfin-public-data.s3.us-west-2.amazonaws.com/redfin_market_tracker
+          for f in city_market_tracker neighborhood_market_tracker; do
+            curl -fsSL --retry 3 "$base/$f.tsv000.gz" | gunzip -c | awk -F'\t' 'NR==1 || /\t"?MA"?\t/' > /tmp/mkt/$f.ma.tsv || true
+            wc -l /tmp/mkt/$f.ma.tsv || true
+          done
+          for y in 2025 2024 2023; do
+            if curl -fsSL "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/${y}_Gazetteer/${y}_Gaz_cousubs_national.zip" -o /tmp/mkt/cousubs.zip; then echo "gazetteer $y"; break; fi
+          done
+          for y in 2025 2024 2023; do
+            if curl -fsSL "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/${y}_Gazetteer/${y}_Gaz_place_national.zip" -o /tmp/mkt/places.zip; then echo "places $y"; break; fi
+          done
+      - name: Build JSON
+        run: python scripts/build_market_data.py /tmp/mkt src/_data/marketMA.json src/_data/marketMA.log.txt
+      - name: Commit if the data changed
+        run: |
+          git config user.name "market-data-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add src/_data/marketMA.json src/_data/marketMA.log.txt
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "Update Massachusetts market data from Redfin"
+          git push

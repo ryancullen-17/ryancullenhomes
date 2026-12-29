@@ -1,0 +1,126 @@
+---
+layout: page.njk
+title: Massachusetts housing market data
+heading: Massachusetts housing market data
+seoTitle: Massachusetts Housing Market Data by City, Town & Neighborhood | Ryan Cullen Homes
+description: Monthly Massachusetts housing market data for every city and town with sales, plus Boston neighborhoods. Median sold price, homes for sale, days on market, months of inventory, price per square foot and sale-to-list ratio.
+permalink: /market-data/
+intro: Median sold prices, inventory, days on market and more for cities and towns across Massachusetts and Boston's neighborhoods. Updated monthly.
+---
+{%- set m = marketMA -%}
+{%- set towns = m.areas | selectattr("kind", "equalto", "town") -%}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org", "@type": "Dataset",
+  "name": "Massachusetts housing market data by city, town and neighborhood",
+  "description": "Monthly median sold price, homes for sale, homes sold, median days on market, months of inventory, median price per square foot and average sale-to-list ratio for Massachusetts cities, towns and Boston neighborhoods.",
+  "url": site.url + "/market-data/",
+  "creator": {"@id": site.url + "/#agent"},
+  "isBasedOn": m.source_url,
+  "spatialCoverage": {"@type": "Place", "name": "Massachusetts, United States"},
+  "temporalCoverage": (m.period_begin + "/" + m.period_end) if m.period_end else "2026",
+  "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": site.url + "/data/market-ma.json"}
+} | dump | safe }}</script>
+
+<section class="section mk-section">
+  <div class="wrap">
+    {%- if m.period_end %}
+    <p class="mk-asof"><strong>{{ m.period_end | monthYear }} data</strong> · {{ m.areas.length }} areas · Source: <a href="{{ m.source_url }}" rel="noopener" target="_blank">{{ m.source }}</a></p>
+    {%- else %}
+    <p class="mk-asof"><strong>The first data load is running.</strong> Check back shortly, or <a href="/contact/">ask me for numbers on any town</a>.</p>
+    {%- endif %}
+
+    <div class="mk-controls" data-mk-controls{% if not m.areas.length %} hidden{% endif %}>
+      <div class="mk-tabs" role="tablist" aria-label="Property type">
+        <button type="button" role="tab" aria-selected="true" data-type="all">All homes</button>
+        <button type="button" role="tab" aria-selected="false" data-type="sf">Single-family</button>
+        <button type="button" role="tab" aria-selected="false" data-type="condo">Condos</button>
+        <button type="button" role="tab" aria-selected="false" data-type="multi">Multi-family</button>
+      </div>
+      <div class="mk-filters">
+        <label class="mk-search"><span class="sr-only">Search a city, town or neighborhood</span><input type="search" placeholder="Search a city, town or neighborhood" data-mk-search></label>
+        <label><span class="sr-only">Area type</span><select data-mk-kind>
+          <option value="town">Cities and towns</option>
+          <option value="neighborhood">Boston-area neighborhoods</option>
+          <option value="">Everything</option>
+        </select></label>
+        <label><span class="sr-only">Metro area</span><select data-mk-metro><option value="">All metro areas</option></select></label>
+        <label class="mk-sortsel"><span class="sr-only">Sort by</span><select data-mk-sort>
+          <option value="name:1">Sort: A to Z</option>
+          <option value="price:-1">Highest median price</option>
+          <option value="price:1">Lowest median price</option>
+          <option value="sold:-1">Most sales</option>
+          <option value="forsale:-1">Most for sale</option>
+          <option value="dom:1">Fastest selling</option>
+          <option value="mos:1">Tightest inventory</option>
+          <option value="stl:-1">Highest sale-to-list</option>
+        </select></label>
+        <div class="mk-view" role="group" aria-label="View">
+          <button type="button" aria-pressed="true" data-view="table">Table</button>
+          <button type="button" aria-pressed="false" data-view="map">Map</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mk-map" data-mk-map hidden></div>
+    <p class="mk-mapnote small muted" data-mk-mapnote hidden>Dots mark each town's center and are colored by median sold price. Neighborhoods are listed in the table only. Map data &copy; OpenStreetMap contributors.</p>
+
+    <div class="mk-tablewrap" data-mk-tablewrap>
+      <table class="mk-table" data-mk-table>
+        <thead><tr>
+          <th scope="col" data-sort="name" aria-sort="ascending">Area</th>
+          <th scope="col" data-sort="price">Median sold price</th>
+          <th scope="col" data-sort="forsale">For sale</th>
+          <th scope="col" data-sort="sold">Sold</th>
+          <th scope="col" data-sort="dom">Median days on market</th>
+          <th scope="col" data-sort="mos">Months of inventory</th>
+          <th scope="col" data-sort="ppsf">Median $/sq ft</th>
+          <th scope="col" data-sort="stl">Avg. sale-to-list</th>
+        </tr></thead>
+        <tbody data-mk-body>
+        {%- for a in towns %}{% set r = a.t.all %}{% if r %}
+          <tr><th scope="row">{{ a.name }}</th><td>{{ r.price | usd }}</td><td>{{ r.forsale | numOrDash }}</td><td>{{ r.sold | numOrDash }}</td><td>{{ r.dom | numOrDash }}</td><td>{{ r.mos | numOrDash(1) }}</td><td>{{ r.ppsf | usd }}</td><td>{{ r.stl | pct1 }}</td></tr>
+        {%- endif %}{% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted mk-count" data-mk-count></p>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap split">
+    <div>
+      <h2>How to read these numbers</h2>
+      <dl class="mk-defs">
+        <dt>Median sold price</dt><dd>The middle sale price of homes that closed during the month. The small figure underneath is the change from a year earlier.</dd>
+        <dt>For sale</dt><dd>Homes actively listed at the end of the month.</dd>
+        <dt>Months of inventory</dt><dd>How long the current listings would last at the current pace of sales. Under about 3 months usually favors sellers; above about 6 usually favors buyers.</dd>
+        <dt>Median days on market</dt><dd>How long homes that went under contract were listed first.</dd>
+        <dt>Avg. sale-to-list</dt><dd>Sale price as a share of the final list price. Above 100% means homes are selling over asking on average.</dd>
+      </dl>
+      <p class="small muted">Small towns and neighborhoods can swing a lot month to month. Rows marked <span class="mk-thin">*</span> had fewer than 8 sales, so treat those medians with caution. A dash means there wasn't enough activity to report.</p>
+    </div>
+    <div class="form-card">
+      <h2 class="h3">What would your home sell for?</h2>
+      <p class="muted">Town-wide medians are a starting point. I'll pull recent sales on your street and send you a real number.</p>
+      {% include "forms/valuation.njk" %}
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div>
+      <h2>Want this for one town, every month?</h2>
+      <p>The Morning Mortgage covers Massachusetts rates and housing news every Tuesday. Or ask me about any town and I'll send you the latest.</p>
+    </div>
+    <a class="btn btn-gold" href="/the-morning-mortgage/">Read The Morning Mortgage</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="small muted">Data: <a href="{{ m.source_url }}" rel="noopener" target="_blank">{{ m.source }}</a>, monthly market tracker{% if m.period_end %}, period {{ m.period_begin }} to {{ m.period_end }}{% endif %}. Redfin's figures come from MLS and public records and cover residential sales in each city, town or neighborhood as Redfin defines it, which may not match town lines or MLS areas exactly. Information is deemed reliable but not guaranteed, and it isn't an appraisal. For decisions about a specific home, ask for a comparative market analysis.</p>
+  </div>
+</section>
+<script src="/js/market.js" defer></script>

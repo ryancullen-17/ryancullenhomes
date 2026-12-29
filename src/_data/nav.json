@@ -20,6 +20,11 @@
     "url": "/guides/",
     "children": [
       {
+        "label": "Market data",
+        "url": "/market-data/",
+        "note": "Prices and inventory for every Massachusetts town"
+      },
+      {
         "label": "Guides",
         "url": "/guides/",
         "note": "Free buyer and seller guides"
