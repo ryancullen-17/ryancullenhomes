@@ -27,14 +27,16 @@ jobs:
         with:
           python-version: "3.12"
       - name: Download Redfin data and keep Massachusetts rows
+        shell: bash --noprofile --norc {0}
         run: |
-          set -uo pipefail
+          set -u
           mkdir -p /tmp/mkt
           D=/tmp/mkt/download.log
+          touch $D
           base=https://redfin-public-data.s3.us-west-2.amazonaws.com/redfin_market_tracker
           for f in city_market_tracker neighborhood_market_tracker; do
             echo "== $f" >> $D
-            curl -sS -o /dev/null -w "HEAD %{http_code} size %{size_download} type %{content_type}\n" -r 0-1000 "$base/$f.tsv000.gz" >> $D 2>&1
+            curl -sS -o /dev/null -w "probe %{http_code} size %{size_download} type %{content_type}\n" -r 0-1000 "$base/$f.tsv000.gz" >> $D 2>&1; echo "probe exit $?" >> $D
             curl -fsSL --retry 3 "$base/$f.tsv000.gz" 2>>$D | gunzip -c 2>>$D | awk -F'\t' 'NR==1 || index($0, "\t\"MA\"\t") || index($0, "\tMA\t")' > /tmp/mkt/$f.ma.tsv
             echo "exit ${PIPESTATUS[*]}" >> $D
             wc -l /tmp/mkt/$f.ma.tsv >> $D
@@ -48,10 +50,12 @@ jobs:
           mv /tmp/mkt/place.zip /tmp/mkt/places.zip 2>/dev/null || true
           cat $D
       - name: Build JSON
+        if: always()
         run: python scripts/build_market_data.py /tmp/mkt src/_data/marketMA.json /tmp/mkt/build.log
       - name: Save diagnostics to the market-log branch (not deployed)
+        if: always()
         run: |
-          cat /tmp/mkt/download.log /tmp/mkt/build.log > /tmp/run.log
+          cat /tmp/mkt/download.log /tmp/mkt/build.log > /tmp/run.log 2>/dev/null || true
           git config user.name "market-data-bot"
           git config user.email "actions@users.noreply.github.com"
           git fetch origin market-log || true
