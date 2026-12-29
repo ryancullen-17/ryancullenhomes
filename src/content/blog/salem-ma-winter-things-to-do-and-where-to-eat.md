@@ -40,6 +40,9 @@ Plan around those closed days. If you're going midweek, swap the museum for the 
 
 ## Midday: the waterfront and Salem Maritime
 
+![Derby Wharf Lighthouse in Salem Harbor, Massachusetts](https://commons.wikimedia.org/wiki/Special:FilePath/Derby_Wharf_Lighthouse_MA.JPG?width=1280)
+*Derby Wharf Light in Salem Harbor. Photo: U.S. Coast Guard, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Derby_Wharf_Lighthouse_MA.JPG).*
+
 Walk down to the harbor and **Salem Maritime National Historical Park**. The National Park Service says all of its buildings and programs are free. In winter (November 15 to April 30), the park's page lists:
 
 - **Derby Wharf and the park grounds** open around the clock. On a clear day, the walk out the wharf is a great way to see the harbor.
@@ -58,6 +61,9 @@ Salem has plenty of good food downtown. Two that show up in local visitor guides
 Reservations are a good idea on weekends, even in winter.
 
 ## Afternoon: the Witch Museum and some chocolate
+
+![The Salem Witch Museum at dusk in January, with holiday decorations](https://commons.wikimedia.org/wiki/Special:FilePath/Salem_Witch_Museum,_January_2021.jpg?width=1280)
+*The Salem Witch Museum in January 2021. Photo: Fletcher, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Salem_Witch_Museum,_January_2021.jpg).*
 
 You can't really skip the history Salem is known for. The **Salem Witch Museum** (19 1/2 Washington Square North) tells the story of the 1692 witch trials. Its site lists year-round hours of 10 a.m. to 5 p.m., with presentations every half hour, and admission of $19 for adults, $17.50 for seniors 62+, and $16 for kids 6 to 14.
 
