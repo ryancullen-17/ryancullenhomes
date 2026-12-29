@@ -1,0 +1,6 @@
+city: file missing or empty
+neighborhood: file missing or empty
+cousub: error 'USPS'
+place: error 'USPS'
+latest period (None, None, None); areas 0 (towns 0, neighborhoods 0); with coords 0
+No data produced; leaving existing JSON untouched
