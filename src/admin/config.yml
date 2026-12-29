@@ -140,7 +140,7 @@ collections:
       - label: Category
         name: category
         widget: select
-        options: ["Mortgage news", "Market update", "Buying", "Selling", "Renting", "Neighborhoods"]
+        options: ["Mortgage news", "Market update", "Buying", "Selling", "Renting", "Neighborhoods", "Local life"]
         default: "Buying"
         hint: "Mortgage news and Market update posts also appear on The Morning Mortgage page under Mortgage explainers."
       - { label: Summary, name: summary, widget: text, hint: "One or two sentences. Shows on the blog page and in Google results." }
