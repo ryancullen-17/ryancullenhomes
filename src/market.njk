@@ -3,30 +3,32 @@ layout: page.njk
 title: Massachusetts housing market data
 heading: Massachusetts housing market data
 seoTitle: Massachusetts Home Sales Data by City, Town & Neighborhood | Ryan Cullen Homes
-description: Massachusetts home sales data for 347 cities and towns and 23 Boston neighborhoods. Median sold price, year-over-year change, sales, days on market, price per square foot and sale-to-list ratio, from MLS PIN.
+description: Massachusetts home sales data for 347 cities and towns and 23 Boston neighborhoods since 2021. Median sold price and its change since 2022, sales, days on market, price per square foot and sale-to-list ratio, from MLS PIN.
 permalink: /market-data/
-intro: Median sold prices, sales, days on market and more for 347 Massachusetts cities and towns and 23 Boston neighborhoods, from MLS PIN closed sales.
+intro: Median sold prices, price trends since 2021, sales, days on market and more for 347 Massachusetts cities and towns and 23 Boston neighborhoods, from MLS PIN closed sales.
 ---
 {%- set m = marketMA -%}
 {%- set P = m.default_period -%}
 {%- set st = (m.areas | first).p[P].all -%}
 {%- set towns = m.areas | selectattr("kind", "equalto", "town") -%}
+{%- set str = (m.areas | first).tr.all -%}
+{%- set s22 = str[0][0] -%}{%- set s26 = str[str.length - 1][0] -%}
 <script type="application/ld+json">{{ {
   "@context": "https://schema.org", "@type": "Dataset",
   "name": "Massachusetts home sales data by city, town and Boston neighborhood",
-  "description": "Median sold price, year-over-year change, number of sales, median days on market, median price per square foot, median sale-to-list ratio and share sold over asking for Massachusetts cities and towns and Boston neighborhoods, by property type.",
+  "description": "Monthly and yearly median sold price, year-over-year change, change since 2022, number of sales, median days on market, median price per square foot, median sale-to-list ratio and share sold over asking for Massachusetts cities and towns and Boston neighborhoods, by property type.",
   "url": site.url + "/market-data/",
   "creator": {"@id": site.url + "/#agent"},
   "isBasedOn": "MLS Property Information Network, Inc.",
   "spatialCoverage": {"@type": "Place", "name": "Massachusetts, United States"},
-  "temporalCoverage": "2025-01-01/" + m.asof,
+  "temporalCoverage": m.first + "/" + m.asof,
   "dateModified": m.asof,
   "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": site.url + "/data/market-ma.json"}
 } | dump | safe }}</script>
 
 <section class="section mk-section">
   <div class="wrap">
-    <p class="mk-asof">Closed sales through <strong>{{ m.asof | readableDate }}</strong> · {{ m.total_sales | numOrDash }} sales since January 2025 · Source: {{ m.source }}</p>
+    <p class="mk-asof">Closed sales from <strong>July 2021</strong> through <strong>{{ m.asof | readableDate }}</strong> · {{ m.total_sales | numOrDash }} sales · Source: {{ m.source }}</p>
 
     <div class="mk-summary" data-mk-summary>
       <div><span class="mk-k">Statewide median sold price</span><b>{{ st.price | usd }}</b><small>{% if st.price_yoy is not none %}{{ "+" if st.price_yoy >= 0 }}{{ (st.price_yoy * 100) | round(1) }}% vs. same period last year{% endif %}</small></div>
@@ -35,6 +37,15 @@ intro: Median sold prices, sales, days on market and more for 347 Massachusetts 
       <div><span class="mk-k">Sold over asking</span><b>{{ (st.above * 100) | round(0) }}%</b><small>Median sale-to-list {{ st.stl | pct1 }}</small></div>
     </div>
     <p class="small muted mk-summary-note" data-mk-summary-note>{{ m.periods[P] }}, single-family, condo and 2–4 family combined.</p>
+
+    <figure class="mk-trend" data-mk-trend>
+      <figcaption>
+        <h2 class="h3" data-mk-trend-title>Massachusetts median sold price, month by month</h2>
+        <p class="mk-trend-lede" data-mk-trend-lede>{% if s22 and s26 %}The statewide median was {{ s22 | usd }} in 2022 and is {{ s26 | usd }} in 2026 so far, {{ "up" if s26 >= s22 else "down" }} {{ ((s26 / s22 - 1) * 100) | abs | round(1) }}%.{% endif %}</p>
+      </figcaption>
+      <div class="mk-chart" data-mk-chart role="img" aria-label="Line chart of the Massachusetts median sold price each month from July 2021 to December 2026, with the number of sales as bars"></div>
+      <p class="small muted mk-chart-note">Line: median sold price. Bars: homes sold that month. Follows the property type you pick below. December 2026 runs through the 29th.</p>
+    </figure>
 
     <div class="mk-controls" data-mk-controls>
       <div class="mk-tabs" role="tablist" aria-label="Property type">
@@ -59,6 +70,8 @@ intro: Median sold prices, sales, days on market and more for 347 Massachusetts 
           <option value="price:1">Lowest median price</option>
           <option value="price_yoy:-1">Biggest price increase</option>
           <option value="price_yoy:1">Biggest price drop</option>
+          <option value="since:-1">Biggest gain since 2022</option>
+          <option value="since:1">Smallest gain since 2022</option>
           <option value="sold:-1">Most sales</option>
           <option value="dom:1">Fastest selling</option>
           <option value="stl:-1">Highest sale-to-list</option>
@@ -79,6 +92,7 @@ intro: Median sold prices, sales, days on market and more for 347 Massachusetts 
         <thead><tr>
           <th scope="col" data-sort="name" aria-sort="ascending">Area</th>
           <th scope="col" data-sort="price">Median sold price</th>
+          <th scope="col" data-sort="since">Since 2022</th>
           <th scope="col" data-sort="sold">Sold</th>
           <th scope="col" data-sort="dom">Median days on market</th>
           <th scope="col" data-sort="ppsf">Median $/sq ft</th>
@@ -87,13 +101,13 @@ intro: Median sold prices, sales, days on market and more for 347 Massachusetts 
         </tr></thead>
         <tbody data-mk-body>
         {%- for a in towns %}{% set r = a.p[P].all if a.p[P] else null %}{% if r %}
-          <tr><th scope="row">{{ a.name }}{% if a.partial %}<span class="mk-thin" title="Partial MLS PIN coverage">&dagger;</span>{% endif %}</th><td>{{ r.price | usd }}{% if r.price_yoy is not none %}<small class="{{ 'up' if r.price_yoy >= 0 else 'down' }}">{{ "+" if r.price_yoy >= 0 }}{{ (r.price_yoy * 100) | round(1) }}% yr</small>{% endif %}</td><td>{{ r.sold | numOrDash }}</td><td>{{ r.dom | numOrDash }}</td><td>{{ r.ppsf | usd }}</td><td>{{ r.stl | pct1 }}</td><td>{{ r.above | pct1 }}</td></tr>
+          <tr><th scope="row">{{ a.name }}{% if a.partial %}<span class="mk-thin" title="Partial MLS PIN coverage">&dagger;</span>{% endif %}</th><td>{{ r.price | usd }}{% if r.price_yoy is not none %}<small class="{{ 'up' if r.price_yoy >= 0 else 'down' }}">{{ "+" if r.price_yoy >= 0 }}{{ (r.price_yoy * 100) | round(1) }}% yr</small>{% endif %}</td>{% set tr = a.tr.all if a.tr else null %}<td>{% if tr and tr[0][0] and tr[tr.length - 1][0] %}{% set ch = tr[tr.length - 1][0] / tr[0][0] - 1 %}<span class="{{ 'up' if ch >= 0 else 'down' }}">{{ "+" if ch >= 0 }}{{ (ch * 100) | round(1) }}%</span>{% else %}&ndash;{% endif %}</td><td>{{ r.sold | numOrDash }}</td><td>{{ r.dom | numOrDash }}</td><td>{{ r.ppsf | usd }}</td><td>{{ r.stl | pct1 }}</td><td>{{ r.above | pct1 }}</td></tr>
         {%- endif %}{% endfor %}
         </tbody>
       </table>
     </div>
     <p class="small muted mk-count" data-mk-count></p>
-    <p class="small muted"><span class="mk-thin">*</span> Fewer than 8 sales in the period, so the medians can swing a lot. <span class="mk-thin">&dagger;</span> Cape Cod, the Islands and the Berkshires are partly covered by other MLSs, so MLS PIN shows only some of the sales there. A dash means no sales of that type in the period.</p>
+    <p class="small muted"><span class="mk-thin">*</span> Fewer than 8 sales in the period (or in 2022 or 2026 for the since-2022 change), so the medians can swing a lot. <span class="mk-thin">&dagger;</span> Cape Cod, the Islands and the Berkshires are partly covered by other MLSs, so MLS PIN shows only some of the sales there. A dash means no sales of that type in the period.</p>
   </div>
 </section>
 
@@ -103,6 +117,7 @@ intro: Median sold prices, sales, days on market and more for 347 Massachusetts 
       <h2>How to read these numbers</h2>
       <dl class="mk-defs">
         <dt>Median sold price</dt><dd>The middle sale price of homes that closed in the period. The small figure underneath compares it with the same dates a year earlier.</dd>
+        <dt>Since 2022</dt><dd>The 2026 median so far compared with the full-year 2022 median, for the same property type. The small line shows each year's median from 2022 to 2026. Tap an area's name to see the yearly numbers. When you sort by it, areas with fewer than 25 sales in 2022 or in 2026 go to the end, since a handful of sales can swing a median a lot. A shift in the mix of homes sold, such as more condos one year, can also move a median.</dd>
         <dt>Sold</dt><dd>Closed sales in the period, counted by settlement date.</dd>
         <dt>Median days on market</dt><dd>MLS market time for the homes that sold.</dd>
         <dt>Median $/sq ft</dt><dd>Sale price divided by living area, for sales that list square footage.</dd>
@@ -131,7 +146,7 @@ intro: Median sold prices, sales, days on market and more for 347 Massachusetts 
 
 <section class="section">
   <div class="wrap">
-    <p class="small muted">Based on information from MLS Property Information Network, Inc. for single-family, condominium and 2–4 family sales that closed January 1, 2025 through {{ m.asof | readableDate }}. Sales not entered in MLS PIN aren't included, and recent sales may still be added. Calculated by Ryan Cullen Homes. Information is deemed reliable but not guaranteed and isn't an appraisal. For a specific home, ask for a comparative market analysis.</p>
+    <p class="small muted">Based on information from MLS Property Information Network, Inc. for single-family, condominium and 2–4 family sales that closed July 1, 2021 through {{ m.asof | readableDate }}. Sales not entered in MLS PIN aren't included, and recent sales may still be added. Calculated by Ryan Cullen Homes. Information is deemed reliable but not guaranteed and isn't an appraisal. For a specific home, ask for a comparative market analysis.</p>
   </div>
 </section>
 <script src="/js/market.js" defer></script>

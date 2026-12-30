@@ -1,9 +1,17 @@
 """Build src/_data/marketMA.json from MLS PIN statewide monthly sold exports (Pinergy custom download, layout "All").
 
-Usage (from the repo root):  python3 -I scripts/build_market_data.py "<folder with massachusetts_sold_YYYY-MM.csv>"
-Each month: add the new month's file, then update PER (periods) and "asof" below.
+Usage (from the repo root):  python3 -I scripts/build_market_data.py "<folder with massachusetts_sold_YYYY-MM.csv>" [out.json]
+Each month: add the new month's file, then update PER (periods), YEARS and "asof" below.
+If src/_data/maTownCoords.json is not beside the script's working folder, map points are left out
+and can be added afterwards with:  python3 -I scripts/build_market_data.py --coords out.json
 Only medians and counts are written; agent, office, showing and remark fields are never read."""
-import sys, json, re, glob
+import sys, json, re, glob, os
+if sys.argv[1] == "--coords":  # add town map points to a JSON built elsewhere, then write it to src/_data
+    d = json.load(open(sys.argv[2])); c = json.load(open("src/_data/maTownCoords.json"))
+    for a in d["areas"]:
+        if a["kind"] == "town" and a["name"] in c: a["lat"], a["lon"] = c[a["name"]]
+    json.dump(d, open("src/_data/marketMA.json", "w"), separators=(",", ":"), ensure_ascii=False)
+    print("coords added", sum("lat" in a for a in d["areas"]), "bytes", os.path.getsize("src/_data/marketMA.json")); sys.exit()
 import pandas as pd, numpy as np
 cols = ["LIST_NO","PROP_TYPE","STATUS","TOWN","AREA","ZIP_CODE","SALE_PRICE","LIST_PRICE","ORIG_PRICE","SETTLED_DATE","MARKET_TIME","SQUARE_FEET"]
 dfs = []
@@ -46,8 +54,15 @@ PER = {  # key: (label, start, end_exclusive, yoy_start, yoy_end_exclusive)
   "ytd": ("2026 so far (Jan 1–Dec 29)", "2026-01-01", "2026-12-30", "2025-01-01", "2025-12-30"),
   "q":   ("Sep–Nov 2026", "2026-09-01", "2026-12-01", "2025-09-01", "2025-12-01"),
   "m":   ("November 2026", "2026-11-01", "2026-12-01", "2025-11-01", "2025-12-01"),
-  "y25": ("2025 (full year)", "2025-01-01", "2026-01-01", None, None),
+  "y25": ("2025 (full year)", "2025-01-01", "2026-01-01", "2024-01-01", "2025-01-01"),
+  "y24": ("2024 (full year)", "2024-01-01", "2025-01-01", "2023-01-01", "2024-01-01"),
+  "y23": ("2023 (full year)", "2023-01-01", "2024-01-01", "2022-01-01", "2023-01-01"),
+  "y22": ("2022 (full year)", "2022-01-01", "2023-01-01", None, None),
 }
+# Yearly trend points for each area (the last year is year to date)
+YEARS = [("2022", "2022-01-01", "2023-01-01"), ("2023", "2023-01-01", "2024-01-01"), ("2024", "2024-01-01", "2025-01-01"),
+         ("2025", "2025-01-01", "2026-01-01"), ("2026", "2026-01-01", "2026-12-30")]
+FIRST, ASOF = "2021-07-01", "2026-12-29"
 def stats(g):
     p = g["SALE_PRICE"].where(g["SALE_PRICE"] >= 10000)
     sq = g["SQUARE_FEET"].where(g["SQUARE_FEET"] >= 200)
@@ -77,26 +92,51 @@ def block(sub):
             per[tk] = s
         if per: out[k] = per
     return out
-coords = json.load(open("src/_data/maTownCoords.json"))
-areas = [{"name": "Massachusetts", "kind": "state", "parent": "", "p": block(df)}]
+def med(g):
+    p = g["SALE_PRICE"].where(g["SALE_PRICE"] >= 10000).dropna()
+    return int(round(p.median())) if len(p) else None
+def trend(sub):
+    out = {}
+    for tk in ["all", "sf", "condo", "multi"]:
+        g0 = sub if tk == "all" else sub[sub["t"] == tk]
+        pts = []
+        for y, a, z in YEARS:
+            g = g0[(S.loc[g0.index] >= a) & (S.loc[g0.index] < z)]
+            pts.append([med(g), int(len(g))] if len(g) else [None, 0])
+        if any(n for _, n in pts): out[tk] = pts
+    return out
+coords = json.load(open("src/_data/maTownCoords.json")) if os.path.exists("src/_data/maTownCoords.json") else {}
+areas = [{"name": "Massachusetts", "kind": "state", "parent": "", "p": block(df), "tr": trend(df)}]
 for town, sub in df.groupby("town"):
-    a = {"name": town, "kind": "town", "parent": "", "p": block(sub)}
+    a = {"name": town, "kind": "town", "parent": "", "p": block(sub), "tr": trend(sub)}
     if town in coords: a["lat"], a["lon"] = coords[town]
     areas.append(a)
 for h, sub in df[b & (df["hood"] != "")].groupby("hood"):
-    areas.append({"name": h, "kind": "neighborhood", "parent": "Boston", "p": block(sub)})
+    areas.append({"name": h, "kind": "neighborhood", "parent": "Boston", "p": block(sub), "tr": trend(sub)})
 
 # Cape Cod, the Islands and the Berkshires are partly covered by other MLSs
 PARTIAL = set("""Barnstable|Bourne|Brewster|Chatham|Dennis|Eastham|Falmouth|Harwich|Mashpee|Orleans|Provincetown|Sandwich|Truro|Wellfleet|Yarmouth|Aquinnah|Chilmark|Edgartown|Gosnold|Oak Bluffs|Tisbury|West Tisbury|Nantucket|Adams|Alford|Becket|Cheshire|Clarksburg|Dalton|Egremont|Florida|Great Barrington|Hancock|Hinsdale|Lanesborough|Lee|Lenox|Monterey|Mount Washington|New Ashford|New Marlborough|North Adams|Otis|Peru|Pittsfield|Richmond|Sandisfield|Savoy|Sheffield|Stockbridge|Tyringham|Washington|West Stockbridge|Williamstown|Windsor""".split("|"))
 for a in areas:
     if a["kind"] == "town" and a["name"] in PARTIAL: a["partial"] = 1
-data = {"source": "MLS Property Information Network, Inc.", "asof": "2026-12-29",
+# Statewide month by month, by property type
+mk = S.dt.strftime("%Y-%m")
+months = sorted(m for m in mk.dropna().unique() if m >= FIRST[:7])
+monthly = {"months": months}
+for tk in ["all", "sf", "condo", "multi"]:
+    g0 = df if tk == "all" else df[df["t"] == tk]
+    by = {m: g for m, g in g0.groupby(mk.loc[g0.index])}
+    monthly[tk] = [[med(by[m]), int(len(by[m]))] if m in by else [None, 0] for m in months]
+data = {"source": "MLS Property Information Network, Inc.", "asof": ASOF, "first": FIRST,
         "periods": {k: v[0] for k, v in PER.items()}, "default_period": "ytd",
-        "has_active": False, "total_sales": int(len(df)), "areas": areas}
-json.dump(data, open("src/_data/marketMA.json", "w"), separators=(",", ":"), ensure_ascii=False)
-import os
+        "years": [y for y, _, _ in YEARS], "monthly": monthly,
+        "has_active": False, "total_sales": int(((S >= FIRST) & (S <= ASOF)).sum()), "areas": areas}
+OUT = sys.argv[2] if len(sys.argv) > 2 else "src/_data/marketMA.json"
+json.dump(data, open(OUT, "w"), separators=(",", ":"), ensure_ascii=False)
 print("areas", len(areas), "towns", sum(a["kind"]=="town" for a in areas), "hoods", sum(a["kind"]=="neighborhood" for a in areas),
-      "no coords", [a["name"] for a in areas if a["kind"]=="town" and "lat" not in a], "bytes", os.path.getsize("src/_data/marketMA.json"))
+      "no coords", sum(a["kind"]=="town" and "lat" not in a for a in areas), "bytes", os.path.getsize(OUT))
 print("Boston hood assigned", int((b & (df["hood"]!="")).sum()), "of", int(b.sum()))
 st = areas[0]["p"]
 for k in st: print(k, st[k]["all"])
+print("months", months[0], "to", months[-1], len(months))
+print("trend MA all", areas[0]["tr"]["all"])
+print("settled outside files' range", int(((S < FIRST) | (S > ASOF) | S.isna()).sum()))

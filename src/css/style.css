@@ -1085,3 +1085,40 @@ strong, b { font-weight: 700; }
 @media (max-width: 620px) { .area-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
 .rev-write { text-align: center; margin: 16px 0 0; font-size: 15px; color: var(--muted); }
 .rev-write a { color: var(--navy); font-weight: 600; }
+/* Market data: statewide trend chart, since-2022 column, yearly detail */
+.mk-trend{margin:6px 0 28px;padding:20px 20px 14px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.mk-trend figcaption h2{margin:0 0 6px}
+.mk-trend-lede{margin:0 0 12px;color:var(--ink,#1B2B44);font-size:16px}
+.mk-chart{position:relative;min-height:240px;color:var(--navy)}
+.mk-chart svg{display:block;max-width:100%;touch-action:pan-y}
+.mk-chart .mk-grid{stroke:#E6EAF0;stroke-width:1}
+.mk-chart .mk-yr{stroke:#D5DBE4;stroke-width:1;stroke-dasharray:3 3}
+.mk-chart .mk-ax{fill:var(--muted);font:12px var(--sans)}
+.mk-chart .mk-bar{fill:#E7D9B8}
+.mk-chart .mk-line{fill:none;stroke:var(--navy);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.mk-chart .mk-cursor{stroke:var(--navy);stroke-width:1;opacity:.35}
+.mk-chart .mk-dot{fill:#fff;stroke:var(--navy);stroke-width:2.4}
+.mk-tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;font:13px/1.4 var(--sans);padding:7px 10px;border-radius:8px;white-space:nowrap;box-shadow:0 4px 14px rgba(15,28,46,.18)}
+.mk-tip b{display:block;font-weight:700}
+.mk-chart-note{margin:8px 0 0}
+.mk-table .up{color:#2F6B3A}.mk-table .down{color:#9B2C2C}
+.mk-since{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end}
+.mk-spark{color:var(--navy);flex:none}
+.mk-name{all:unset;cursor:pointer;color:var(--navy);font-weight:600;border-bottom:1px dashed #B9C2CF}
+.mk-name:hover{border-bottom-color:var(--navy)}
+.mk-name:focus-visible{outline:2px solid var(--gold,#C8A96A);outline-offset:2px;border-radius:3px}
+.mk-table tr.is-open{background:#F6F8FB}
+.mk-detail td{text-align:left!important;white-space:normal!important;background:#F6F8FB;padding:14px 16px 16px!important}
+.mk-years{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:8px}
+.mk-years>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.mk-years .mk-k{display:block;font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.mk-years b{display:block;font-size:17px;color:var(--navy);margin:3px 0 1px;font-variant-numeric:tabular-nums}
+.mk-table .mk-years small{display:block;margin:0;font-size:12.5px}.mk-years em{display:block;font-style:normal;font-size:12.5px;color:var(--muted)}
+@media (max-width:900px){
+  .mk-trend{padding:16px 14px 12px}
+  .mk-years{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mk-detail{border:0!important;margin-top:-14px!important;padding:0!important;background:none!important}
+  .mk-detail td{display:block!important;border-radius:0 0 12px 12px;border:1px solid var(--line);border-top:0}
+  .mk-detail td::before{content:none!important}
+  .mk-since{gap:6px}
+}
