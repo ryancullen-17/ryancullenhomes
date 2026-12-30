@@ -77,6 +77,7 @@ permalink: /
       {%- endfor %}
     </div>
     {%- if site.google_reviews_url %}<p class="rev-cta"><a class="btn btn-ghost" href="{{ site.google_reviews_url }}" target="_blank" rel="noopener">See all reviews on Google</a><a class="btn" href="/contact/">Work with Ryan</a></p>{% endif %}
+    {%- if site.google_review_write_url %}<p class="rev-write">Worked with me? <a href="{{ site.google_review_write_url }}" target="_blank" rel="noopener">Leave a Google review</a>. It takes a minute and helps other renters and buyers find me.</p>{% endif %}
   </div>
 </section>
 {%- endif %}

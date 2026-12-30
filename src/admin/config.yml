@@ -235,6 +235,13 @@ collections:
             required: false
             field: { label: Neighborhood, name: area, widget: string }
           - { label: "Google reviews link", name: google_reviews_url, widget: string, required: false }
+          - { label: "Google \"leave a review\" link", name: google_review_write_url, widget: string, required: false, hint: "From your Business Profile: Ask for reviews > Copy link." }
+          - label: "Other agent profiles (Homes.com, Zillow, Realtor.com)"
+            name: profiles
+            widget: list
+            required: false
+            hint: "Full links to your agent profile pages on other sites. Search engines use these to connect them to you."
+            field: { label: Link, name: link, widget: string }
           - label: "Client testimonials (only real ones, with permission)"
             name: testimonials
             widget: list
