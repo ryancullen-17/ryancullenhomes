@@ -1,0 +1,151 @@
+{%- set m = marketMA -%}
+{%- set P = m.default_period -%}
+{%- set sa = (m.areas | first) -%}
+{%- set st = sa.p[P].all -%}
+{%- set str = sa.tr.all -%}
+<div class="mkd" data-mkd data-rate="{{ site.mortgage_rate or 7 }}" data-rate-note="{{ site.mortgage_rate_note }}">
+
+  <div class="mkd-bar" data-mkd-bar>
+    <div class="mkd-pick">
+      <label for="mkd-area" class="mkd-lab">Area</label>
+      <input id="mkd-area" type="search" list="mkd-areas" autocomplete="off" placeholder="Type a city, town or Boston neighborhood" value="Massachusetts (statewide)" data-mkd-area>
+      <datalist id="mkd-areas">
+        <option value="Massachusetts (statewide)"></option>
+        {%- for a in m.areas %}{% if a.kind != "state" and a.p[P] %}<option value="{{ a.name }}{% if a.kind == 'neighborhood' %} (Boston neighborhood){% endif %}"></option>{% endif %}{% endfor %}
+      </datalist>
+    </div>
+    <div class="mkd-cmp">
+      <span class="mkd-lab">Compare with</span>
+      <div class="mkd-chips" data-mkd-chips></div>
+      <input type="search" list="mkd-areas" autocomplete="off" placeholder="Add an area" aria-label="Add an area to compare" data-mkd-add>
+    </div>
+    <div class="mkd-row2">
+      <div class="mk-tabs" role="tablist" aria-label="Property type">
+        <button type="button" role="tab" aria-selected="true" data-type="all">All homes</button>
+        <button type="button" role="tab" aria-selected="false" data-type="sf">Single-family</button>
+        <button type="button" role="tab" aria-selected="false" data-type="condo">Condos</button>
+        <button type="button" role="tab" aria-selected="false" data-type="multi">Multi-family</button>
+      </div>
+      <label class="mkd-per"><span class="sr-only">Time period</span><select data-mk-period>
+        {%- for k, label in m.periods %}<option value="{{ k }}"{% if k == P %} selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select></label>
+    </div>
+  </div>
+
+  <section class="mkd-snap" aria-labelledby="mkd-title">
+    <h2 id="mkd-title" data-mkd-title>Massachusetts housing market</h2>
+    <p class="mkd-lede" data-mkd-lede>In {{ m.periods[P] | lower }}, the median Massachusetts home sold for {{ st.price | usd }}{% if st.price_yoy is not none %}, {{ "up" if st.price_yoy >= 0 else "down" }} {{ (st.price_yoy * 100) | abs | round(1) }}% from a year earlier{% endif %}{% if str[0][0] %} and {{ ((str[str.length - 1][0] / str[0][0] - 1) * 100) | round(1) }}% above 2022{% endif %}. Homes got an accepted offer in a median of {{ st.dto }} days, {{ (st.above * 100) | round(0) }}% sold over asking, and {{ (st.cut * 100) | round(0) }}% had a price cut first.</p>
+    <div class="mkd-kpis" data-mkd-kpis>
+      <div><span>Median sold price</span><b>{{ st.price | usd }}</b><small>{% if st.price_yoy is not none %}{{ "+" if st.price_yoy >= 0 }}{{ (st.price_yoy * 100) | round(1) }}% vs. a year earlier{% endif %}</small></div>
+      <div><span>Homes sold</span><b>{{ st.sold | numOrDash }}</b><small>{% if st.sold_yoy is not none %}{{ "+" if st.sold_yoy >= 0 }}{{ (st.sold_yoy * 100) | round(1) }}% vs. a year earlier{% endif %}</small></div>
+      <div><span>Median price per sq ft</span><b>{{ st.ppsf | usd }}</b><small></small></div>
+      <div><span>Median days to offer</span><b>{{ st.dto }}</b><small>List date to accepted offer</small></div>
+      <div><span>Sold over asking</span><b>{{ (st.above * 100) | round(0) }}%</b><small></small></div>
+      <div><span>Median sale-to-list</span><b>{{ st.stl | pct1 }}</b><small></small></div>
+      <div><span>Sales with a price cut</span><b>{{ (st.cut * 100) | round(0) }}%</b><small>Before going under agreement</small></div>
+      <div><span>Median price change since 2022</span><b>{% if str[0][0] %}{{ "+" if str[str.length - 1][0] >= str[0][0] }}{{ ((str[str.length - 1][0] / str[0][0] - 1) * 100) | round(1) }}%{% else %}&ndash;{% endif %}</b><small>2026 so far vs. 2022</small></div>
+    </div>
+    <div class="mkd-temp" data-mkd-temp hidden></div>
+    <ul class="mkd-facts" data-mkd-facts></ul>
+  </section>
+
+  <section class="mkd-card mkd-trend" aria-labelledby="mkd-trend-h">
+    <div class="mkd-card-head">
+      <div>
+        <h3 id="mkd-trend-h">Trend over time</h3>
+        <p class="small muted" data-mkd-trend-sub>Monthly, July 2021 to December 2026</p>
+      </div>
+      <div class="mkd-tools">
+        <label><span class="sr-only">Measure</span><select data-mkd-metric>
+          <option value="price">Median sold price</option>
+          <option value="ppsf">Median price per sq ft</option>
+          <option value="n">Homes sold</option>
+          <option value="dto">Median days to offer</option>
+          <option value="stl">Median sale-to-list</option>
+          <option value="over">Sold over asking</option>
+          <option value="cut">Sales with a price cut</option>
+        </select></label>
+        <div class="mk-view" role="group" aria-label="Time step">
+          <button type="button" aria-pressed="true" data-grain="m">Monthly</button>
+          <button type="button" aria-pressed="false" data-grain="q">Quarterly</button>
+          <button type="button" aria-pressed="false" data-grain="y">Yearly</button>
+        </div>
+      </div>
+    </div>
+    <div class="mkd-legend" data-mkd-legend></div>
+    <div class="mkd-chart" data-mkd-trend role="img" aria-label="Line chart of the chosen measure over time for the chosen areas"></div>
+    <p class="small muted mkd-note" data-mkd-trend-note></p>
+  </section>
+
+  <div class="mkd-grid">
+    <section class="mkd-card" aria-labelledby="mkd-bands-h">
+      <h3 id="mkd-bands-h">What homes sold for</h3>
+      <p class="mkd-insight" data-mkd-bands-ins></p>
+      <div data-mkd-bands></div>
+    </section>
+    <section class="mkd-card" aria-labelledby="mkd-beds-h">
+      <h3 id="mkd-beds-h">Price by bedrooms</h3>
+      <p class="mkd-insight" data-mkd-beds-ins></p>
+      <div class="mkd-tablewrap" data-mkd-beds></div>
+    </section>
+    <section class="mkd-card" aria-labelledby="mkd-speed-h">
+      <h3 id="mkd-speed-h">How fast homes got an offer</h3>
+      <p class="mkd-insight" data-mkd-speed-ins></p>
+      <div data-mkd-speed></div>
+    </section>
+    <section class="mkd-card" aria-labelledby="mkd-neg-h">
+      <h3 id="mkd-neg-h">Bidding and negotiation</h3>
+      <p class="mkd-insight" data-mkd-neg-ins></p>
+      <div data-mkd-neg></div>
+    </section>
+  </div>
+
+  <section class="mkd-card" aria-labelledby="mkd-season-h">
+    <h3 id="mkd-season-h">Best time to list</h3>
+    <p class="mkd-insight" data-mkd-season-ins></p>
+    <div class="mkd-chart mkd-chart-s" data-mkd-season role="img" aria-label="Column chart of how far above or below the year's median price homes sold, by the month they were listed, with median days to offer"></div>
+    <p class="small muted mkd-note" data-mkd-season-note>By the month a home was listed, for listings from 2022 through 2025. Columns: price compared with that year's median. Dots: median days to an accepted offer.</p>
+  </section>
+
+  <section class="mkd-card" aria-labelledby="mkd-years-h">
+    <h3 id="mkd-years-h">Year by year</h3>
+    <div class="mkd-tablewrap"><table class="mkd-years" data-mkd-years></table></div>
+    <p class="small muted mkd-note">2026 runs through {{ m.asof | readableDate }}. Medians are for the property type picked above. Condo fees are monthly; tax bills are the annual amount listed in MLS PIN.</p>
+  </section>
+
+  <div class="mkd-grid">
+    <section class="mkd-card" aria-labelledby="mkd-cost-h">
+      <h3 id="mkd-cost-h">What the median home costs per month</h3>
+      <form class="mkd-cost" data-mkd-cost onsubmit="return false">
+        <label>Home price<input type="text" inputmode="numeric" id="mkd-price" data-mkd-c="price"></label>
+        <label>Down payment<span class="mkd-suffix"><input type="text" inputmode="decimal" id="mkd-down" value="20" data-mkd-c="down">%</span></label>
+        <label>Interest rate<span class="mkd-suffix"><input type="text" inputmode="decimal" id="mkd-rate" value="{{ site.mortgage_rate or 7 }}" data-mkd-c="rate">%</span></label>
+        <label>Loan term<select id="mkd-term" data-mkd-c="term"><option value="30" selected>30 years</option><option value="15">15 years</option></select></label>
+      </form>
+      <div class="mkd-costout" data-mkd-costout></div>
+      <p class="small muted mkd-note" data-mkd-cost-note>Rate: {{ site.mortgage_rate_note or "editable" }}. Taxes use the area's median tax bill for this property type, scaled to the price. Leaves out homeowners insurance and mortgage insurance. An estimate, not a loan quote.</p>
+    </section>
+    <section class="mkd-card" aria-labelledby="mkd-rank-h">
+      <h3 id="mkd-rank-h">Rankings</h3>
+      <div class="mkd-tools mkd-rank-tools">
+        <label><span class="sr-only">Ranking</span><select data-mkd-rank>
+          <option value="price_yoy:-1">Biggest price gain in a year</option>
+          <option value="since:-1">Biggest price gain since 2022</option>
+          <option value="above:-1">Most competitive (sold over asking)</option>
+          <option value="dto:1">Fastest to an accepted offer</option>
+          <option value="price:1">Lowest median price</option>
+          <option value="price:-1">Highest median price</option>
+          <option value="ppsf:1">Lowest price per sq ft</option>
+          <option value="cut:-1">Most price cuts</option>
+          <option value="sold:-1">Most homes sold</option>
+        </select></label>
+        <label><span class="sr-only">Areas</span><select data-mkd-rank-kind>
+          <option value="town">Cities and towns</option>
+          <option value="neighborhood">Boston neighborhoods</option>
+        </select></label>
+      </div>
+      <ol class="mkd-rank" data-mkd-ranklist></ol>
+      <p class="small muted mkd-note">Areas with at least 25 sales of the chosen type in the period (in both 2022 and 2026 for the since-2022 list). Towns only partly covered by MLS PIN are left out. Tap one to open it above.</p>
+    </section>
+  </div>
+</div>

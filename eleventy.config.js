@@ -24,6 +24,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
   eleventyConfig.addPassthroughCopy({ "src/static": "/" });
   eleventyConfig.addPassthroughCopy({ "src/_data/marketMA.json": "data/market-ma.json" });
+  eleventyConfig.addPassthroughCopy({ "src/data": "data" });
 
   // Resizes photos (including big phone photos uploaded in the editor) into fast, web-sized versions.
   // Logos opt out with the eleventy:ignore attribute.

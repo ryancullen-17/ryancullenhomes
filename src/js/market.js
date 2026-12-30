@@ -84,7 +84,7 @@
       return '<div><span class="mk-k">' + esc(yrs[i] || '') + (i === t.length - 1 ? ' so far' : '') + '</span><b>' + usd(p[0]) + (p[1] && p[1] < 8 ? '<span class="mk-thin" title="Fewer than 8 sales">*</span>' : '') + '</b>' + c + '<em>' + num(p[1]) + ' sold</em></div>';
     }).join('');
     return '<tr class="mk-detail"><td colspan="8"><div class="mk-years">' + (cells || '<p class="muted">No yearly figures for this property type.</p>') +
-      '</div><p class="small muted">Median sold price by year for ' + TYPE_LABEL[state.type] + ' in ' + esc(a.name) + '. The small figure is the change from the year before.</p></td></tr>';
+      '</div><p class="small muted">Median sold price by year for ' + TYPE_LABEL[state.type] + ' in ' + esc(a.name) + '. The small figure is the change from the year before. <button type="button" class="mkd-linkbtn mk-open-dash" data-area="' + esc(a.kind + '|' + a.name) + '">Open the full dashboard for ' + esc(a.name) + '</button></p></td></tr>';
   }
 
   function render() {
@@ -210,10 +210,10 @@
     var s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; s.onload = cb; document.head.appendChild(s);
   }
 
-  root.querySelectorAll('[data-type]').forEach(function (b) {
+  document.querySelectorAll('[data-type]').forEach(function (b) {
     b.addEventListener('click', function () {
       state.type = b.dataset.type;
-      root.querySelectorAll('[data-type]').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      document.querySelectorAll('[data-type]').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
       render();
     });
   });

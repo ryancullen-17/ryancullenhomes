@@ -13,7 +13,7 @@ if sys.argv[1] == "--coords":  # add town map points to a JSON built elsewhere, 
     json.dump(d, open("src/_data/marketMA.json", "w"), separators=(",", ":"), ensure_ascii=False)
     print("coords added", sum("lat" in a for a in d["areas"]), "bytes", os.path.getsize("src/_data/marketMA.json")); sys.exit()
 import pandas as pd, numpy as np
-cols = ["LIST_NO","PROP_TYPE","STATUS","TOWN","AREA","ZIP_CODE","SALE_PRICE","LIST_PRICE","ORIG_PRICE","SETTLED_DATE","MARKET_TIME","SQUARE_FEET"]
+cols = ["LIST_NO","PROP_TYPE","STATUS","TOWN","AREA","ZIP_CODE","SALE_PRICE","LIST_PRICE","ORIG_PRICE","SETTLED_DATE","MARKET_TIME","DAYS_TO_OFFER","SQUARE_FEET"]
 dfs = []
 for f in sorted(glob.glob(sys.argv[1].rstrip("/") + "/massachusetts_sold_*.csv")):
     d = pd.read_csv(f, dtype=str, encoding="latin-1", keep_default_na=False, usecols=cols)
@@ -21,7 +21,7 @@ for f in sorted(glob.glob(sys.argv[1].rstrip("/") + "/massachusetts_sold_*.csv")
     dfs.append(d)
 df = pd.concat(dfs, ignore_index=True)
 num = lambda s: pd.to_numeric(s.str.replace(r"[^0-9.]", "", regex=True), errors="coerce")
-for c in ["SALE_PRICE","LIST_PRICE","ORIG_PRICE","MARKET_TIME","SQUARE_FEET"]: df[c] = num(df[c])
+for c in ["SALE_PRICE","LIST_PRICE","ORIG_PRICE","MARKET_TIME","DAYS_TO_OFFER","SQUARE_FEET"]: df[c] = num(df[c])
 df["SETTLED"] = pd.to_datetime(df["SETTLED_DATE"].str.split().str[0], errors="coerce")
 
 FIX = {"Foxboro": "Foxborough", "Manchester": "Manchester-by-the-Sea", "Middleboro": "Middleborough",
@@ -67,12 +67,15 @@ def stats(g):
     p = g["SALE_PRICE"].where(g["SALE_PRICE"] >= 10000)
     sq = g["SQUARE_FEET"].where(g["SQUARE_FEET"] >= 200)
     lp = g["LIST_PRICE"].where(g["LIST_PRICE"] > 0)
-    ppsf = (p / sq).dropna(); stl = (p / lp).dropna(); dom = g["MARKET_TIME"].dropna()
+    ppsf = (p / sq).dropna(); stl = (p / lp).dropna(); dom = g["MARKET_TIME"].dropna(); dto = g["DAYS_TO_OFFER"].dropna()
+    op = g["ORIG_PRICE"].where(g["ORIG_PRICE"] > 0); cut = (lp < op)[lp.notna() & op.notna()]
     return {"sold": int(len(g)), "price": int(round(p.median())) if p.notna().any() else None,
             "dom": int(round(dom.median())) if len(dom) else None,
             "ppsf": int(round(ppsf.median())) if len(ppsf) else None,
             "stl": round(float(stl.median()), 4) if len(stl) else None,
-            "above": round(float((stl > 1).mean()), 3) if len(stl) else None}
+            "above": round(float((stl > 1).mean()), 3) if len(stl) else None,
+            "dto": int(round(dto.median())) if len(dto) else None,
+            "cut": round(float(cut.mean()), 3) if len(cut) else None}
 def block(sub):
     out = {}
     for k, (lab, a, z, ya, yz) in PER.items():

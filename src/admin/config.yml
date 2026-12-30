@@ -236,6 +236,8 @@ collections:
             field: { label: Neighborhood, name: area, widget: string }
           - { label: "Google reviews link", name: google_reviews_url, widget: string, required: false }
           - { label: "Google \"leave a review\" link", name: google_review_write_url, widget: string, required: false, hint: "From your Business Profile: Ask for reviews > Copy link." }
+          - { label: "Mortgage rate for the market page payment estimate (%)", name: mortgage_rate, widget: number, value_type: float, required: false, hint: "Update when you publish The Morning Mortgage, e.g. 7.21" }
+          - { label: "Where that rate comes from", name: mortgage_rate_note, widget: string, required: false, hint: "e.g. Freddie Mac 30-year fixed average, Dec. 24, 2026" }
           - label: "Other agent profiles (Homes.com, Zillow, Realtor.com)"
             name: profiles
             widget: list
