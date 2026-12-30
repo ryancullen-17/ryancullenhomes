@@ -1,6 +1,7 @@
 ---
 category: Buying
 title: "Your lease ends in a few months. Here's how to buy before it does."
+seoTitle: "How to Buy a Home Before Your Lease Ends | Ryan Cullen Homes"
 published: true
 date: 2026-12-09
 summary: "A simple timeline for renters who want to move straight from their lease into a home they own, without paying double."

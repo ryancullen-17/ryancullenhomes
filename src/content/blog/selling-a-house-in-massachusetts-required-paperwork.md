@@ -1,6 +1,7 @@
 ---
 category: Selling
 title: "Selling a house in Massachusetts: the inspections and paperwork sellers must handle"
+seoTitle: "Selling a House in Massachusetts: Inspections and Paperwork"
 published: true
 date: 2026-12-18
 summary: "Smoke and CO certificates, Title 5, lead paint forms, deed stamps: a plain-English checklist of what Massachusetts sellers have to take care of."

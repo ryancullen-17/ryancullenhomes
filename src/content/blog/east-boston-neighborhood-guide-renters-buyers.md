@@ -1,6 +1,7 @@
 ---
 category: Neighborhoods
 title: "Living in East Boston: a neighborhood guide for renters and buyers"
+seoTitle: "Living in East Boston: A Guide for Renters and Buyers"
 published: true
 date: 2026-12-30
 summary: "East Boston rents, 2026 sale prices, the Blue Line, and the waterfront parks: a practical guide for renters and buyers looking at Eastie."

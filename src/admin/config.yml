@@ -72,6 +72,7 @@ collections:
     sortable_fields: [date, title]
     fields:
       - { label: "Headline", name: title, widget: string }
+      - { label: "Google title (optional)", name: shortTitle, widget: string, required: false, hint: "A shorter headline for Google search results, 60 characters or fewer. Leave blank to use the headline." }
       - { label: "Show on site", name: published, widget: boolean, default: false, hint: "Switch on and click Publish to put this issue live." }
       - { label: "Issue date", name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
       - { label: "Small label above the headline", name: kicker, widget: string, default: "Massachusetts real estate & mortgage update" }
@@ -135,6 +136,7 @@ collections:
     sortable_fields: [date, title]
     fields:
       - { label: Title, name: title, widget: string }
+      - { label: "Google title (optional)", name: seoTitle, widget: string, required: false, hint: "What shows as the blue link in Google, 60 characters or fewer. Leave blank to use the title." }
       - { label: "Show on site", name: published, widget: boolean, default: true }
       - { label: "Publish date", name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
       - label: Category

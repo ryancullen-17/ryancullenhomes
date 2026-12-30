@@ -1,6 +1,7 @@
 ---
 category: Renting
 title: "Who pays the broker fee in Massachusetts? A renter's guide to the 2025 law"
+seoTitle: "Who Pays the Broker Fee in Massachusetts? The 2025 Law"
 published: true
 date: 2026-12-23
 summary: "Since August 2025, whoever hires the broker pays the fee. Here's how the Massachusetts rule works for Boston renters and what to do if you're asked to pay."

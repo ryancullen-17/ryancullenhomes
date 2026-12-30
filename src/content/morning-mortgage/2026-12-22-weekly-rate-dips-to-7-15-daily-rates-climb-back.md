@@ -1,5 +1,6 @@
 ---
 title: The weekly rate dips to 7.15%, but daily rates climb back toward 7.4%
+shortTitle: "Weekly Rate Dips to 7.15% as Daily Rates Climb Toward 7.4%"
 published: true
 date: 2026-12-22
 kicker: Massachusetts real estate & mortgage update

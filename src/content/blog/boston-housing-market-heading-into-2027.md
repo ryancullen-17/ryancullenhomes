@@ -1,6 +1,7 @@
 ---
 category: Market update
 title: "Boston housing market heading into 2027: what the latest numbers mean for buyers and sellers"
+seoTitle: "Boston Housing Market Heading Into 2027: What It Means"
 published: true
 date: 2026-12-25
 summary: "Prices are still edging up, sales are down, and rates sit above 7%. Here's what the latest Massachusetts and Boston data means if you're buying or selling."

@@ -8,7 +8,7 @@ export default {
   cover: "/images/brand/tmm-social.png",
   eleventyComputed: {
     permalink: (data) => (data.published === false ? false : `/the-morning-mortgage/${iso(data.page.date)}-${data.page.fileSlug}/`),
-    seoTitle: (data) => `${data.title} | The Morning Mortgage, ${new Date(data.page.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}`,
+    seoTitle: (data) => `${data.shortTitle || data.title} | The Morning Mortgage, ${new Date(data.page.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}`,
     description: (data) => data.summary,
     pageSchema: (data) => {
       if (data.published === false) return null;

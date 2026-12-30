@@ -1,6 +1,7 @@
 ---
 category: Buying
 title: "Closing costs for buyers in Massachusetts: what you'll pay and how to plan for it"
+seoTitle: "Massachusetts Closing Costs for Buyers: What You'll Pay"
 published: true
 date: 2026-12-28
 summary: "What Massachusetts buyers pay at closing, what the seller covers, and how to budget your cash to close when buying in Boston."

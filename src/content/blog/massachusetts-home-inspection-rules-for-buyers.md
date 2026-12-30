@@ -1,6 +1,7 @@
 ---
 category: Buying
 title: "Home inspections in Massachusetts: what buyers need to know about the waiver rule"
+seoTitle: "Massachusetts Home Inspections: The Buyer Waiver Rule"
 published: true
 date: 2026-12-21
 summary: "Massachusetts sellers can't make you waive a home inspection. Here's how the rule works, what an inspection covers, and what to ask for in your offer."
